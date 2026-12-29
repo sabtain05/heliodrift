@@ -165,3 +165,8 @@ void GameUpdate(GameWorld *w, float dt) {
     float baseCruise = SPEED_CRUISE_KMH + w->difficulty * 240.0f;
 
     if (throttle > 0) {
+        w->targetSpeedKmh = SPEED_MAX_KMH;
+        w->afterburnerActive = true;
+    } else if (throttle < 0) {
+        w->targetSpeedKmh = SPEED_MIN_KMH;
+        w->afterburnerActive = false;
