@@ -308,3 +308,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
 
 #if !defined(PLATFORM_WEB) && !defined(__EMSCRIPTEN__)
         DrawText(TextFormat("%d KM/H", (int)(world->displaySpeedKmh + 0.5f)), w - 190, h - 54, 28, (Color){ 34, 211, 238, 255 });
+#endif
+    EndDrawing();
+}
+
+void RendererUnload(GameRenderer *r) {
