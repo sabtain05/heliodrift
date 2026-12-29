@@ -113,3 +113,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
 
     Vector3 zCol = Vector3Lerp(a->skyZenith, b->skyZenith, t);
     Vector3 mCol = Vector3Lerp(a->skyMid, b->skyMid, t);
+    Vector3 hCol = Vector3Lerp(a->skyHorizon, b->skyHorizon, t);
+    Vector3 sCol = Vector3Lerp(a->sunColor, b->sunColor, t);
+    Vector3 gCol = Vector3Lerp(a->sunGlow, b->sunGlow, t);
+    Vector3 aCol = Vector3Lerp(a->ambient, b->ambient, t);
+    Vector3 fCol = Vector3Lerp(a->fog, b->fog, t);
