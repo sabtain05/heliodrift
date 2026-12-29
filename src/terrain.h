@@ -23,3 +23,5 @@ void TerrainUpdate(HimalayanTerrain *t, float worldOffsetZ);
 void TerrainDraw(const HimalayanTerrain *t);
 void TerrainUnload(HimalayanTerrain *t);
 float TerrainSampleHeight(float worldX, float worldZ);
+
+#endif
