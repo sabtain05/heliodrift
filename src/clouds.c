@@ -68,3 +68,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
     img.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
 
     Texture2D tex = LoadTextureFromImage(img);
+    SetTextureFilter(tex, TEXTURE_FILTER_BILINEAR);
+    SetTextureWrap(tex, TEXTURE_WRAP_CLAMP);
+    UnloadImage(img);
+    return tex;
+}
