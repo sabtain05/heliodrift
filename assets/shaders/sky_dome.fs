@@ -33,3 +33,8 @@ void main() {
     sky += uSunColor * (disc * 1.45 + halo) * max(uSunIntensity, uMoonIntensity);
 
     if (elev < 0.0) {
+        sky = mix(uSkyHorizon, uSkyHorizon * 0.78, clamp(-elev * 4.0, 0.0, 1.0));
+    }
+
+    gl_FragColor = vec4(sky, 1.0);
+}
