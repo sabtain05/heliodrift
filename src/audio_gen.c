@@ -23,3 +23,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             // High-altitude wind rush
             lp1 += (noise - lp1) * 0.09f;
             hp = noise - lp1;
+            lp2 += (hp - lp2) * 0.16f;
+            val = lp1 * 0.36f + lp2 * 0.24f;
+        } else if (mode == 1) {
+            // Deep afterburner exhaust crackle & roar
+            lp1 += (noise - lp1) * 0.24f;
