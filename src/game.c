@@ -95,3 +95,8 @@ void GameUpdate(GameWorld *w, float dt) {
         return;
     }
     if (hudAction == 2 || IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
+        if (w->state == STATE_PLAYING) w->state = STATE_PAUSED;
+        else if (w->state == STATE_PAUSED) w->state = STATE_PLAYING;
+    }
+
+    if (w->state == STATE_TITLE || w->state == STATE_CRASHED) {
