@@ -54,3 +54,8 @@ EM_JS(double, js_get_local_hours, (void), {
                 if (parts[i].type === "minute") mm = parseInt(parts[i].value, 10);
                 if (parts[i].type === "second") ss = parseInt(parts[i].value, 10);
             }
+            return hh + mm / 60.0 + ss / 3600.0;
+        }
+    } catch (e) {}
+    return now.getHours() + now.getMinutes() / 60.0 + now.getSeconds() / 3600.0;
+});
