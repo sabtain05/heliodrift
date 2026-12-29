@@ -193,3 +193,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
         SetShaderValue(cr->cloudShader, cr->locSunDir, &w->tod.sunDir, SHADER_UNIFORM_VEC3);
         SetShaderValue(cr->cloudShader, cr->locCloudLit, &w->tod.cloudLitColor, SHADER_UNIFORM_VEC3);
         SetShaderValue(cr->cloudShader, cr->locCloudShadow, &w->tod.cloudShadowColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(cr->cloudShader, cr->locSunGlow, &w->tod.sunGlowColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(cr->cloudShader, cr->locFogColor, &w->tod.fogColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(cr->cloudShader, cr->locFogStart, &w->tod.fogStart, SHADER_UNIFORM_FLOAT);
+        SetShaderValue(cr->cloudShader, cr->locFogEnd, &w->tod.fogEnd, SHADER_UNIFORM_FLOAT);
+        BeginShaderMode(cr->cloudShader);
