@@ -113,3 +113,8 @@ static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, roll });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(pos.x, pos.y, pos.z));
+
+    Color hullLight = (Color){ 178, 186, 196, 255 };
+    Color hullMid   = (Color){ 132, 140, 152, 255 };
+    Color darkGrey  = (Color){ 66, 74, 86, 255 };
+    Color canopyCol = (Color){ 28, 48, 76, 255 };
