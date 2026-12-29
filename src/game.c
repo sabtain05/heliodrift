@@ -25,3 +25,8 @@ static void SpawnObstacle(Obstacle *o, float z, float difficulty) {
 }
 
 static void SpawnExplosion(GameWorld *w, Vector3 origin) {
+    for (int i = 0; i < MAX_PARTICLES; i++) {
+        Particle *p = &w->particles[i];
+        p->active = true;
+        p->pos = origin;
+        p->vel = (Vector3){ RandRange(-22.0f, 22.0f), RandRange(-16.0f, 22.0f), RandRange(-20.0f, 20.0f) };
