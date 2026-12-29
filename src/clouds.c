@@ -118,3 +118,8 @@ void CloudsInitWorld(GameWorld *w) {
     w->cloudImmersion = 0.0f;
 }
 
+void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt) {
+    float maxImmersion = 0.0f;
+
+    for (int i = 0; i < MAX_CLOUD_CLUSTERS; i++) {
+        CloudCluster *c = &w->clouds[i];
