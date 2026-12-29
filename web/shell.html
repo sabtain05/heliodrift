@@ -85,3 +85,8 @@
             }
 
             return {
+                triggerAction: function (a) {
+                    pendingAction = a;
+                    var c = document.getElementById("canvas");
+                    if (c) c.focus();
+                },
