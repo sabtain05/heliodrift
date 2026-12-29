@@ -30,3 +30,8 @@ static void SpawnExplosion(GameWorld *w, Vector3 origin) {
         p->active = true;
         p->pos = origin;
         p->vel = (Vector3){ RandRange(-22.0f, 22.0f), RandRange(-16.0f, 22.0f), RandRange(-20.0f, 20.0f) };
+        p->maxLife = RandRange(0.45f, 1.15f);
+        p->life = p->maxLife;
+        p->size = RandRange(0.45f, 1.35f);
+        p->color = (i % 2 == 0) ? COLOR_HAZARD_AMBER : COLOR_HAZARD_RED;
+    }
