@@ -21,3 +21,8 @@ typedef enum {
     PHASE_NOON = 1,
     PHASE_EVENING = 2,
     PHASE_NIGHT = 3
+} TimePhase;
+
+typedef struct {
+    float localHours;
+    int hour;
