@@ -8,3 +8,8 @@ typedef struct {
     Model model;
     float baseWorldZ;
     float renderZ;
+    bool initialized;
+} TerrainChunk;
+
+typedef struct {
+    TerrainChunk chunks[TERRAIN_CHUNKS];
