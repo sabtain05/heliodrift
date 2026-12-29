@@ -53,3 +53,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     w.sampleRate = (unsigned int)sampleRate;
     w.sampleSize = 16;
     w.channels = 1;
+    w.data = data;
+
+    Sound s = LoadSoundFromWave(w);
+    UnloadWave(w);
+    return s;
