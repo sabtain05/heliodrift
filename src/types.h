@@ -41,3 +41,8 @@ typedef struct {
     float fogStart;
     float fogEnd;
     float sunIntensity;
+    float moonIntensity;
+    float starAlpha;
+    float navLightIntensity;
+} TimeOfDayState;
+
