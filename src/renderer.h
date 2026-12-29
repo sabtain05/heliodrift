@@ -42,3 +42,8 @@ typedef struct {
     int locSkyMoonIntensity;
 } GameRenderer;
 
+GameRenderer RendererInit(void);
+void RendererDraw(GameRenderer *r, const GameWorld *world);
+void RendererUnload(GameRenderer *r);
+
+#endif
