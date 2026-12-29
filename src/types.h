@@ -91,3 +91,8 @@ typedef struct {
     Vector3 playerVel;
     float speedKmh;
     float targetSpeedKmh;
+    float displaySpeedKmh;
+    float bankAngle;
+    float pitchAngle;
+    float yawAngle;
+    float distance;
