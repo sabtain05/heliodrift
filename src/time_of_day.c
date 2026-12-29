@@ -68,3 +68,8 @@ static const SkyKeyframe SKY_KEYS[] = {
       { 0.56f, 0.68f, 0.92f }, { 0.32f, 0.45f, 0.72f }, { 0.11f, 0.15f, 0.24f },
       { 0.055f, 0.088f, 0.165f }, { 0.26f, 0.33f, 0.48f }, { 0.07f, 0.10f, 0.18f },
       90.0f, 520.0f, 0.18f, 0.85f, 1.00f, 1.00f }
+};
+
+static const int SKY_KEY_COUNT = (int)(sizeof(SKY_KEYS) / sizeof(SKY_KEYS[0]));
+
+static TimePhase ClassifyPhase(float h) {
