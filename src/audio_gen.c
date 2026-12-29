@@ -98,3 +98,8 @@ GameAudio AudioSystemInit(void) {
     InitAudioDevice();
     a.initialized = IsAudioDeviceReady();
     a.masterFade = 0.0f;
+    a.abFade = 0.0f;
+    a.prevSpeedKmh = SPEED_CRUISE_KMH;
+    if (!a.initialized) return a;
+
+    if (FileExists("assets/audio/engine.ogg")) {
