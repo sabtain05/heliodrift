@@ -18,3 +18,8 @@ uniform float uFogEnd;
 void main() {
     vec4 tex = texture2D(texture0, fragTexCoord);
     float density = tex.a * fragColor.a;
+    if (density < 0.015) discard;
+
+    vec3 viewDir = normalize(fragWorldPos - uCameraPos);
+    vec3 sunD = normalize(uSunDir);
+    float forwardScatter = pow(max(dot(viewDir, sunD), 0.0), 4.0);
