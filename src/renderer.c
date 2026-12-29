@@ -223,3 +223,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
         camPos.x += ((float)GetRandomValue(-100, 100) / 100.0f) * mag;
         camPos.y += ((float)GetRandomValue(-100, 100) / 100.0f) * mag;
     }
+
+    Camera3D cam = { 0 };
+    cam.position = camPos;
+    cam.target = world->camTarget;
+    cam.up = (Vector3){ sinf(world->camRoll), cosf(world->camRoll), 0.0f };
