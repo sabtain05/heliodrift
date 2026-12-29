@@ -9,3 +9,8 @@ EM_JS(void, js_update_hud, (int kmh, int altMeters, int state, int afterburner, 
         window.HelioHUD.update(kmh, altMeters, state, afterburner, hour, minute, phase);
     }
 });
+
+EM_JS(int, js_poll_action, (void), {
+    if (window.HelioHUD && window.HelioHUD.pollAction) {
+        return window.HelioHUD.pollAction();
+    }
