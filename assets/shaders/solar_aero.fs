@@ -39,3 +39,6 @@ void main() {
     float valleyMist = clamp((-fragPosition.y - 8.0) / 38.0, 0.0, 1.0) * 0.34;
     float fogFactor = clamp(distFog * distFog + valleyMist * distFog, 0.0, 1.0);
 
+    vec3 finalCol = mix(lit, uFogColor, fogFactor);
+    gl_FragColor = vec4(finalCol, base.a);
+}
