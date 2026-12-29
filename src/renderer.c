@@ -298,3 +298,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
         // Atmospheric mist veil when flying directly inside a dense cloud formation
         if (world->cloudImmersion > 0.02f) {
             Color mist = {
+                (unsigned char)(Clamp(world->tod.cloudLitColor.x, 0.0f, 1.0f) * 255.0f),
+                (unsigned char)(Clamp(world->tod.cloudLitColor.y, 0.0f, 1.0f) * 255.0f),
+                (unsigned char)(Clamp(world->tod.cloudLitColor.z, 0.0f, 1.0f) * 255.0f),
+                (unsigned char)(Clamp(world->cloudImmersion * 0.48f, 0.0f, 0.48f) * 255.0f)
+            };
