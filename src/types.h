@@ -16,60 +16,8 @@ typedef enum {
     OBS_RADAR_BALLOON = 1
 } ObstacleType;
 
-typedef struct {
-    Vector3 pos;
-    Vector3 size;
-    ObstacleType type;
-    bool active;
-} Obstacle;
-
-typedef struct {
-    Vector3 pos;
-    Vector3 scale;
-    float alpha;
-} CloudPuff;
-
-typedef struct {
-    Vector3 pos;
-    float radius;
-    float height;
-    float snowLine;
-} MountainPeak;
-
-typedef struct {
-    Vector3 pos;
-    Vector3 vel;
-    float life;
-    float maxLife;
-    float size;
-    Color color;
-    bool active;
-} Particle;
-
-typedef struct {
-    GameState state;
-    Vector3 playerPos;
-    Vector3 playerVel;
-    float speedKmh;
-    float targetSpeedKmh;
-    float displaySpeedKmh;
-    float bankAngle;
-    float pitchAngle;
-    float yawAngle;
-    float throttleInput;
-    float distance;
-    float elapsed;
-    float shakeTimer;
-    float difficulty;
-    bool afterburnerActive;
-
-    Vector3 camPos;
-    Vector3 camTarget;
-
-    Obstacle obstacles[MAX_OBSTACLES];
-    CloudPuff clouds[MAX_CLOUDS];
-    MountainPeak peaks[MAX_PEAKS];
-    Particle particles[MAX_PARTICLES];
-} GameWorld;
-
-#endif
+typedef enum {
+    PHASE_MORNING = 0,
+    PHASE_NOON = 1,
+    PHASE_EVENING = 2,
+    PHASE_NIGHT = 3
