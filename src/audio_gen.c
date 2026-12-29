@@ -33,3 +33,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             val = lp2 * 0.85f + lp1 * 0.25f + rumble;
         } else {
             // Turbofan jet engine loop (exhaust + compressor turbine harmonics)
+            lp1 += (noise - lp1) * 0.15f;
+            lp2 += (lp1 - lp2) * 0.07f;
+            float turbine = sinf(2.0f * PI * 165.0f * t) * 0.12f
+                          + sinf(2.0f * PI * 330.0f * t) * 0.07f
+                          + sinf(2.0f * PI * 660.0f * t) * 0.03f;
