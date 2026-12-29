@@ -273,3 +273,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
             // Playable JF-17 Thunder flying physically inside the 3D world
             if (world->state != STATE_CRASHED) {
                 float vib = (world->afterburnerActive ? 0.055f : 0.018f) * sinf(world->elapsed * 58.0f);
+                Vector3 jetPos = { world->playerPos.x, world->playerPos.y + vib, world->playerPos.z };
+
+                if (r->hasExternalJet) {
+                    r->jetModel.transform = MatrixRotateXYZ((Vector3){ world->pitchAngle, world->yawAngle + PI, world->bankAngle });
+                    DrawModel(r->jetModel, jetPos, 0.35f, WHITE);
