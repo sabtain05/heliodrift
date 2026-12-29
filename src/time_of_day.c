@@ -138,3 +138,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     tod->cloudLitColor = Vector3Lerp(tod->cloudLitColor, cLit, blend);
     tod->cloudShadowColor = Vector3Lerp(tod->cloudShadowColor, cShd, blend);
 
+    tod->fogStart = Lerp(tod->fogStart, Lerp(a->fogStart, b->fogStart, t), blend);
+    tod->fogEnd = Lerp(tod->fogEnd, Lerp(a->fogEnd, b->fogEnd, t), blend);
+    tod->sunIntensity = Lerp(tod->sunIntensity, Lerp(a->sunIntensity, b->sunIntensity, t), blend);
+    tod->moonIntensity = Lerp(tod->moonIntensity, Lerp(a->moonIntensity, b->moonIntensity, t), blend);
+    tod->starAlpha = Lerp(tod->starAlpha, Lerp(a->starAlpha, b->starAlpha, t), blend);
