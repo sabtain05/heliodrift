@@ -3,3 +3,8 @@
 
 #include "types.h"
 
+void TimeOfDayInit(TimeOfDayState *tod);
+void TimeOfDayUpdate(TimeOfDayState *tod, float dt);
+const char *TimeOfDayPhaseName(TimePhase phase);
+
+#endif
