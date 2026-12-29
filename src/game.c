@@ -120,3 +120,8 @@ void GameUpdate(GameWorld *w, float dt) {
         p->life -= dt;
         if (p->life <= 0.0f) {
             p->active = false;
+            continue;
+        }
+        p->pos = Vector3Add(p->pos, Vector3Scale(p->vel, dt));
+        p->pos.z += moveZ * 0.4f;
+    }
