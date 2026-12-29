@@ -103,3 +103,8 @@ static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
     Vector3 base = Vector3Lerp(valleyCol, graniteCol, rockBlend);
     Vector3 col = Vector3Lerp(base, snowCol, snowFactor);
 
+    return (Color){
+        (unsigned char)Clamp(col.x, 0.0f, 255.0f),
+        (unsigned char)Clamp(col.y, 0.0f, 255.0f),
+        (unsigned char)Clamp(col.z, 0.0f, 255.0f),
+        255
