@@ -48,3 +48,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
             float fbm = CloudNoise(nx * 2.4f + 4.0f, ny * 2.4f + 4.0f) * 0.55f
                       + CloudNoise(nx * 5.2f + 9.0f, ny * 5.2f - 2.0f) * 0.30f
                       + CloudNoise(nx * 10.5f - 3.0f, ny * 10.5f + 7.0f) * 0.15f;
+
+            float radial = Clamp(1.0f - dist, 0.0f, 1.0f);
+            float billow = Clamp((radial * 1.15f + (fbm - 0.45f) * 0.48f), 0.0f, 1.0f);
+            float alpha = billow * billow * Clamp((1.0f - dist) * 2.4f, 0.0f, 1.0f);
+
