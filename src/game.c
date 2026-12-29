@@ -115,3 +115,8 @@ void GameUpdate(GameWorld *w, float dt) {
     CloudsUpdateWorld(w, moveZ, dt);
 
     for (int i = 0; i < MAX_PARTICLES; i++) {
+        Particle *p = &w->particles[i];
+        if (!p->active) continue;
+        p->life -= dt;
+        if (p->life <= 0.0f) {
+            p->active = false;
