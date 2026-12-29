@@ -178,3 +178,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
         for (int ix = 0; ix < gx - 1; ix++) {
             unsigned short a = (unsigned short)(iz * gx + ix);
             unsigned short b = (unsigned short)(iz * gx + ix + 1);
+            unsigned short c = (unsigned short)((iz + 1) * gx + ix);
+            unsigned short d = (unsigned short)((iz + 1) * gx + ix + 1);
+
+            m.indices[k++] = a;
+            m.indices[k++] = b;
