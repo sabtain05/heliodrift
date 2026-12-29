@@ -88,3 +88,8 @@ static Vector3 ComputeCelestialDir(float h) {
     }
     float nightH = (h >= 19.0f) ? (h - 19.0f) : (h + 5.0f);
     float nightT = nightH / 10.0f;
+    float elev = sinf(nightT * PI) * 0.62f + 0.16f;
+    float azim = Lerp(0.65f, -0.65f, nightT);
+    return Vector3Normalize((Vector3){ azim, elev, -0.88f });
+}
+
