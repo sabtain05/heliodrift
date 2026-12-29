@@ -138,3 +138,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
 
     // Tinted teardrop bubble canopy
     r->sphereModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.30f, 0.26f, 0.98f), MatrixTranslate(0.0f, 0.30f, -1.12f)), base);
+    DrawModel(r->sphereModel, (Vector3){ 0 }, 1.0f, canopyCol);
+
+    // DSI side air intakes & LERX strakes
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.30f, 0.32f, 1.75f), MatrixTranslate(-0.48f, -0.02f, -0.52f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
