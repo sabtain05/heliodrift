@@ -193,3 +193,6 @@ void AudioSystemUnload(GameAudio *a) {
     UnloadSound(a->windLoop);
     if (a->hasAccel) UnloadSound(a->accelSfx);
     if (a->hasDecel) UnloadSound(a->decelSfx);
+    if (a->hasStartup) UnloadSound(a->startupSfx);
+    CloseAudioDevice();
+}
