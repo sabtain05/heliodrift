@@ -38,3 +38,8 @@ static float RidgedFBM(float x, float z) {
         ridge = ridge * ridge * weight;
         weight = Clamp(ridge * 1.85f, 0.2f, 1.0f);
         sum += ridge * amp;
+        freq *= 2.12f;
+        amp *= 0.48f;
+    }
+    return sum;
+}
