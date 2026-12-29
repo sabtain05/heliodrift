@@ -43,3 +43,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
         float ny = ((float)y / (float)(size - 1)) * 2.0f - 1.0f;
         for (int x = 0; x < size; x++) {
             float nx = ((float)x / (float)(size - 1)) * 2.0f - 1.0f;
+            float dist = sqrtf(nx * nx + ny * ny);
+
+            float fbm = CloudNoise(nx * 2.4f + 4.0f, ny * 2.4f + 4.0f) * 0.55f
+                      + CloudNoise(nx * 5.2f + 9.0f, ny * 5.2f - 2.0f) * 0.30f
+                      + CloudNoise(nx * 10.5f - 3.0f, ny * 10.5f + 7.0f) * 0.15f;
