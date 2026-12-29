@@ -22,3 +22,8 @@ typedef struct {
     CloudRenderer clouds;
     SkyStar stars[MAX_STARS];
 
+    int locSunDir;
+    int locSunColor;
+    int locAmbientColor;
+    int locCamPos;
+    int locFogColor;
