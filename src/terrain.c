@@ -168,3 +168,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
     m.vertexCount = vCount;
     m.triangleCount = tCount;
     m.vertices = (float *)RL_CALLOC((size_t)(vCount * 3), sizeof(float));
+    m.normals = (float *)RL_CALLOC((size_t)(vCount * 3), sizeof(float));
+    m.texcoords = (float *)RL_CALLOC((size_t)(vCount * 2), sizeof(float));
+    m.colors = (unsigned char *)RL_CALLOC((size_t)(vCount * 4), sizeof(unsigned char));
+    m.indices = (unsigned short *)RL_CALLOC((size_t)(tCount * 3), sizeof(unsigned short));
+
