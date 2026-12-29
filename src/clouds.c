@@ -183,3 +183,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
             rp->radius = c->puffs[p].radius;
             rp->alpha = c->puffs[p].alpha;
             rp->distSq = Vector3DistanceSqr(cam.position, wp);
+        }
+    }
+
+    qsort(list, (size_t)count, sizeof(RenderPuff), ComparePuffsBackToFront);
+
