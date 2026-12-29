@@ -13,3 +13,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     float hp = 0.0f;
     unsigned int seed = (mode == 0) ? 135791u : ((mode == 1) ? 442917u : 918273u);
 
+    for (int i = 0; i < frames; i++) {
+        seed = seed * 1664525u + 1013904223u;
+        float noise = ((float)(seed & 0xFFFF) / 32768.0f) - 1.0f;
+        float t = (float)i / (float)sampleRate;
+        float val = 0.0f;
