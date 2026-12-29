@@ -195,3 +195,8 @@ void GameUpdate(GameWorld *w, float dt) {
     w->yawAngle = Lerp(w->yawAngle, -steerX * 0.16f, Clamp(dt * 5.0f, 0.0f, 1.0f));
 
     // Smooth cinematic third-person chase camera
+    Vector3 desiredCamPos = {
+        w->playerPos.x - w->bankAngle * 3.8f,
+        w->playerPos.y + 3.8f - w->pitchAngle * 2.6f,
+        13.2f + (w->afterburnerActive ? 1.8f : 0.0f)
+    };
