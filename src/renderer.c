@@ -8,3 +8,8 @@ static void InitStarfield(SkyStar *stars) {
     for (int i = 0; i < MAX_STARS; i++) {
         seed = seed * 1664525u + 1013904223u;
         float u = (float)(seed & 0xFFFF) / 65535.0f;
+        seed = seed * 1664525u + 1013904223u;
+        float v = (float)(seed & 0xFFFF) / 65535.0f;
+        seed = seed * 1664525u + 1013904223u;
+        float w = (float)(seed & 0xFFFF) / 65535.0f;
+
