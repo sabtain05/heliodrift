@@ -88,3 +88,8 @@ static Sound CreateTransitionSfx(bool isAccel) {
     w.channels = 1;
     w.data = data;
 
+    Sound s = LoadSoundFromWave(w);
+    UnloadWave(w);
+    return s;
+}
+
