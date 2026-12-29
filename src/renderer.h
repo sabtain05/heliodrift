@@ -32,3 +32,8 @@ typedef struct {
     int locSunIntensity;
     int locTime;
 
+    int locSkyZenith;
+    int locSkyMid;
+    int locSkyHorizon;
+    int locSkySunDir;
+    int locSkySunColor;
