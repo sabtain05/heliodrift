@@ -218,3 +218,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
     float fov = 62.0f + speedNorm * 15.0f + (world->afterburnerActive ? 5.0f : 0.0f);
 
     Vector3 camPos = world->camPos;
+    if (world->shakeTimer > 0.0f) {
+        float mag = world->shakeTimer * 0.65f;
+        camPos.x += ((float)GetRandomValue(-100, 100) / 100.0f) * mag;
+        camPos.y += ((float)GetRandomValue(-100, 100) / 100.0f) * mag;
+    }
