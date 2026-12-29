@@ -21,3 +21,8 @@ emcc `
     src/time_of_day.c `
     src/terrain.c `
     src/clouds.c `
+    src/renderer.c `
+    src/audio_gen.c `
+    src/storage.c `
+    -o dist/index.html `
+    -O3 `
