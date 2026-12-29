@@ -19,3 +19,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 ## Controls
 
 | Action | Desktop | Mobile |
+| :--- | :--- | :--- |
