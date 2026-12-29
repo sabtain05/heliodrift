@@ -163,3 +163,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     // Horizontal stabilators
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(2.75f, 0.06f, 0.82f), MatrixTranslate(0.0f, -0.02f, 2.06f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
+
+    // Vertical tail fin with PAF crest stripe
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.09f, 1.38f, 1.28f), MatrixTranslate(0.0f, 0.80f, 1.72f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.105f, 0.28f, 0.44f), MatrixTranslate(0.0f, 1.08f, 1.78f)), base);
