@@ -73,3 +73,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
     UnloadImage(img);
     return tex;
 }
+
+static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
+    c->layer = layer;
+    float x = CloudRand(-260.0f, 260.0f);
+    float y = 26.0f;
