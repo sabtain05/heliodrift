@@ -253,3 +253,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
     BeginDrawing();
         ClearBackground(clearCol);
 
+        BeginMode3D(cam);
+            DrawSkyDome(r, world, cam);
+            TerrainDraw(&r->terrain);
+
+            // Aviation hazards integrated into the Himalayan valley
