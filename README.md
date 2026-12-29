@@ -50,3 +50,4 @@ npx serve dist
 
 `vercel.json` serves the compiled WebAssembly bundle directly from `dist/`:
 
+```bash
