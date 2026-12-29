@@ -113,3 +113,8 @@ static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
 
 static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload) {
     chunk->baseWorldZ = baseWorldZ;
+    int gx = TERRAIN_GRID_X;
+    int gz = TERRAIN_GRID_Z;
+    float stepZ = TERRAIN_CHUNK_LEN / (float)(gz - 1);
+
+    for (int iz = 0; iz < gz; iz++) {
