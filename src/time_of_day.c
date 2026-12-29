@@ -108,3 +108,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     const SkyKeyframe *a = &SKY_KEYS[idx];
     const SkyKeyframe *b = &SKY_KEYS[idx + 1];
     float span = b->hour - a->hour;
+    float t = (span > 0.0001f) ? Clamp((h - a->hour) / span, 0.0f, 1.0f) : 0.0f;
+    t = t * t * (3.0f - 2.0f * t);
+
+    Vector3 zCol = Vector3Lerp(a->skyZenith, b->skyZenith, t);
+    Vector3 mCol = Vector3Lerp(a->skyMid, b->skyMid, t);
