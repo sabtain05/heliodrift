@@ -10,3 +10,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
   - **Morning (05:00–10:59):** Soft golden sunrise, light-blue sky, morning valley mist, and warm mountain shadows.
   - **Noon (11:00–15:59):** Bright cerulean Himalayan sky, crisp daylight, clear long-range visibility, and bright white clouds.
   - **Evening (16:00–18:59):** Golden-hour amber/orange horizon, warm sunset cloud illumination, and dramatic mountain shadows.
+  - **Night (19:00–04:59):** Deep navy sky, moonlight, twinkling 3D starfield, dark Himalayan silhouettes, and glowing aircraft navigation lights.
