@@ -205,3 +205,8 @@ void GameUpdate(GameWorld *w, float dt) {
         w->playerPos.y + 0.9f + steerY * 3.4f,
         -52.0f
     };
+    w->camPos = Vector3Lerp(w->camPos, desiredCamPos, Clamp(dt * 6.8f, 0.0f, 1.0f));
+    w->camTarget = Vector3Lerp(w->camTarget, desiredTarget, Clamp(dt * 7.8f, 0.0f, 1.0f));
+    w->camRoll = Lerp(w->camRoll, w->bankAngle * 0.24f, Clamp(dt * 5.5f, 0.0f, 1.0f));
+
+    // Endless obstacle dodging & collision
