@@ -238,3 +238,8 @@ void TerrainUpdate(HimalayanTerrain *t, float worldOffsetZ) {
 void TerrainDraw(const HimalayanTerrain *t) {
     for (int i = 0; i < TERRAIN_CHUNKS; i++) {
         const TerrainChunk *c = &t->chunks[i];
+        if (!c->initialized) continue;
+        DrawModel(c->model, (Vector3){ 0.0f, 0.0f, c->renderZ }, 1.0f, WHITE);
+    }
+}
+
