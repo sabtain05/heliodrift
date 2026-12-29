@@ -213,3 +213,8 @@ HimalayanTerrain TerrainInit(Shader terrainShader, bool useShader) {
     }
     return t;
 }
+
+void TerrainUpdate(HimalayanTerrain *t, float worldOffsetZ) {
+    t->lastWorldOffsetZ = worldOffsetZ;
+
+    float minBaseZ = t->chunks[0].baseWorldZ;
