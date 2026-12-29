@@ -104,3 +104,8 @@ int BridgeGetTouchThrottle(void) {
 }
 
 float BridgeGetLocalHours(void) {
+#if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
+    return (float)js_get_local_hours();
+#else
+    time_t now = time(NULL);
+    struct tm *lt = localtime(&now);
