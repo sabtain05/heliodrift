@@ -17,3 +17,8 @@ typedef struct {
     Model coneModel;
     Model cubeModel;
     Model sphereModel;
+
+    HimalayanTerrain terrain;
+    CloudRenderer clouds;
+    SkyStar stars[MAX_STARS];
+
