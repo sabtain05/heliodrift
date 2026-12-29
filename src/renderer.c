@@ -18,3 +18,8 @@ static void InitStarfield(SkyStar *stars) {
         float cosE = cosf(elev * PI * 0.5f);
         stars[i].dir = Vector3Normalize((Vector3){
             cosf(azim) * cosE,
+            sinf(elev * PI * 0.5f),
+            sinf(azim) * cosE
+        });
+        stars[i].size = 0.65f + w * 1.35f;
+        stars[i].phase = u * 12.0f;
