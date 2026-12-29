@@ -123,3 +123,8 @@ GameAudio AudioSystemInit(void) {
         a.accelSfx = CreateTransitionSfx(true);
     }
     a.hasAccel = true;
+
+    a.decelSfx = CreateTransitionSfx(false);
+    a.hasDecel = true;
+
+    if (FileExists("assets/audio/startup.ogg")) {
