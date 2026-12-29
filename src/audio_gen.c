@@ -68,3 +68,8 @@ static Sound CreateTransitionSfx(bool isAccel) {
     float phase = 0.0f;
     unsigned int seed = isAccel ? 771231u : 552197u;
 
+    for (int i = 0; i < frames; i++) {
+        float u = (float)i / (float)frames;
+        seed = seed * 1664525u + 1013904223u;
+        float noise = ((float)(seed & 0xFFFF) / 32768.0f) - 1.0f;
+        lp += (noise - lp) * (isAccel ? 0.18f : 0.10f);
