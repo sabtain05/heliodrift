@@ -73,3 +73,8 @@ static const SkyKeyframe SKY_KEYS[] = {
 static const int SKY_KEY_COUNT = (int)(sizeof(SKY_KEYS) / sizeof(SKY_KEYS[0]));
 
 static TimePhase ClassifyPhase(float h) {
+    if (h >= 5.0f && h < 11.0f) return PHASE_MORNING;
+    if (h >= 11.0f && h < 16.0f) return PHASE_NOON;
+    if (h >= 16.0f && h < 19.0f) return PHASE_EVENING;
+    return PHASE_NIGHT;
+}
