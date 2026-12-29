@@ -148,3 +148,8 @@ CloudRenderer CloudRendererInit(void) {
     cr.cloudShader = LoadShader("assets/shaders/cloud.vs", "assets/shaders/cloud.fs");
     cr.useCloudShader = (cr.cloudShader.id > 0);
 
+    if (cr.useCloudShader) {
+        cr.locCamPos = GetShaderLocation(cr.cloudShader, "uCameraPos");
+        cr.locSunDir = GetShaderLocation(cr.cloudShader, "uSunDir");
+        cr.locCloudLit = GetShaderLocation(cr.cloudShader, "uCloudLit");
+        cr.locCloudShadow = GetShaderLocation(cr.cloudShader, "uCloudShadow");
