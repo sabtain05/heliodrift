@@ -1,1 +1,142 @@
-<!doctypehtml><html lang=en><head><meta charset=utf-8><meta content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"name=viewport><title>HELIODRIFT — JF-17 Thunder</title><link href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230c3476'/><polygon points='32,10 50,50 32,42 14,50' fill='%2322d3ee'/></svg>"rel=icon><link href=styles.css rel=stylesheet></head><body><canvas id=canvas oncontextmenu=event.preventDefault() tabindex=-1></canvas><button id=pauseBtn class=pause-btn onclick=window.HelioHUD.triggerAction(2)>PAUSE</button><div class=hud-speed><div class=hud-label>SPEED</div><div class=hud-value><span id=speedVal>820</span><span class=hud-unit>KM/H</span></div><div class=hud-sub>ALT <span id=altVal>4760</span> M <span id=abTag class=hud-ab></span></div></div><div class=overlay id=overlay><div class=card><img alt="JF-17 Thunder"class=jet-banner id=jetBanner src=jf17_card.jpg><h1 id=overlayTitle>JF-17 THUNDER</h1><p id=overlayDesc>High-altitude endless flight across the Himalayas. Weave past mountain spires and radar beacons.</p><button id=actionBtn>LAUNCH SORTIE</button><div class=controls-hint>WASD / Arrows: Fly • Shift: Afterburner • Ctrl: Airbrake • B: Sky • P: Pause</div></div></div><script>window.HelioHUD=function(){var t=0,e=0,n=0,o=document.getElementById("speedVal"),i=document.getElementById("altVal"),c=document.getElementById("abTag"),d=document.getElementById("overlay"),a=document.getElementById("overlayTitle"),r=document.getElementById("overlayDesc"),l=document.getElementById("actionBtn");return l.onclick=function(){t="RESUME"===l.textContent?2:1;var e=document.getElementById("canvas");e&&e.focus()},window.addEventListener("touchstart",function(t){var o=t.touches[0];e=o.clientX<.45*window.innerWidth?-1:o.clientX>.55*window.innerWidth?1:0,n=o.clientY<.45*window.innerHeight?1:o.clientY>.55*window.innerHeight?-1:0},{passive:!0}),window.addEventListener("touchend",function(){e=0,n=0},{passive:!0}),{triggerAction:function(e){t=e;var n=document.getElementById("canvas");n&&n.focus()},pollAction:function(){var e=t;return t=0,e},getTouchX:function(){return e},getTouchY:function(){return n},getTouchThrottle:function(){return 0},update:function(t,e,n,s){o.textContent=t,i.textContent=e,c.textContent=s?" • A/B":"",1===n?d.classList.add("hidden"):2===n?(d.classList.remove("hidden"),a.textContent="PAUSED",r.textContent="Press P or click Resume to continue flight.",l.textContent="RESUME"):3===n?(d.classList.remove("hidden"),a.textContent="AIRCRAFT LOST",r.textContent="Impact detected. Press Space or click below for immediate relaunch.",l.textContent="RELAUNCH"):(d.classList.remove("hidden"),a.textContent="JF-17 THUNDER",r.textContent="High-altitude endless flight across the Himalayas. Weave past mountain spires and radar beacons.",l.textContent="LAUNCH SORTIE")}}}();var Module={canvas:document.getElementById("canvas"),locateFile:function(t){return t+"?v=4"}}</script><script async src=index.js></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HELIODRIFT — JF-17 Thunder</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230c3476'/><polygon points='32,10 50,50 32,42 14,50' fill='%2322d3ee'/></svg>">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+
+    <div class="hud-time">
+        <span id="timePhase" class="time-phase">NOON</span>
+        <span class="time-sep">&bull;</span>
+        <span id="timeClock" class="time-clock">12:00</span>
+    </div>
+
+    <button id="pauseBtn" class="pause-btn" onclick="window.HelioHUD.triggerAction(2)">PAUSE</button>
+
+    <div class="hud-speed">
+        <div class="hud-label">AIRSPEED</div>
+        <div class="hud-value"><span id="speedVal">840</span><span class="hud-unit">KM/H</span></div>
+        <div class="hud-sub">ALT <span id="altVal">4968</span> M <span id="abTag" class="hud-ab"></span></div>
+    </div>
+
+    <div class="mobile-throttle" id="mobileThrottle">
+        <button class="touch-btn boost" id="touchBoost">A/B</button>
+        <button class="touch-btn brake" id="touchBrake">BRK</button>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div class="card">
+            <img id="jetBanner" class="jet-banner" src="jf17_card.jpg" alt="JF-17 Thunder">
+            <h1 id="overlayTitle">JF-17 THUNDER</h1>
+            <p id="overlayDesc">Dynamic 3D flight across the Himalayas synced to your real-time local sky. Weave past mountain spires and radar beacons.</p>
+            <button id="actionBtn">LAUNCH SORTIE</button>
+            <div class="controls-hint">WASD / Arrows: Fly &bull; Shift: Afterburner &bull; Ctrl: Airbrake &bull; P: Pause</div>
+        </div>
+    </div>
+
+    <script>
+        window.HelioHUD = (function () {
+            var pendingAction = 0;
+            var touchX = 0, touchY = 0, touchThrottle = 0;
+            var debugHour = null;
+            try {
+                var hp = new URLSearchParams(window.location.search).get("hour");
+                if (hp !== null && hp !== "" && !isNaN(Number(hp))) debugHour = Number(hp);
+            } catch (e) {}
+            var phases = ["MORNING", "NOON", "EVENING", "NIGHT"];
+            var speedEl = document.getElementById("speedVal");
+            var altEl = document.getElementById("altVal");
+            var abEl = document.getElementById("abTag");
+            var phaseEl = document.getElementById("timePhase");
+            var clockEl = document.getElementById("timeClock");
+            var overlay = document.getElementById("overlay");
+            var titleEl = document.getElementById("overlayTitle");
+            var descEl = document.getElementById("overlayDesc");
+            var btnEl = document.getElementById("actionBtn");
+            var boostBtn = document.getElementById("touchBoost");
+            var brakeBtn = document.getElementById("touchBrake");
+
+            btnEl.onclick = function () {
+                pendingAction = (btnEl.textContent === "RESUME") ? 2 : 1;
+                var c = document.getElementById("canvas");
+                if (c) c.focus();
+            };
+
+            function bindTouchSteer(e) {
+                if (e.target && e.target.tagName === "BUTTON") return;
+                var t = e.touches[0];
+                if (!t) return;
+                touchX = t.clientX < window.innerWidth * 0.44 ? -1 : (t.clientX > window.innerWidth * 0.56 ? 1 : 0);
+                touchY = t.clientY < window.innerHeight * 0.44 ? 1 : (t.clientY > window.innerHeight * 0.56 ? -1 : 0);
+            }
+
+            window.addEventListener("touchstart", bindTouchSteer, { passive: true });
+            window.addEventListener("touchmove", bindTouchSteer, { passive: true });
+            window.addEventListener("touchend", function () { touchX = 0; touchY = 0; }, { passive: true });
+
+            if (boostBtn) {
+                boostBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); touchThrottle = 1; }, { passive: true });
+                boostBtn.addEventListener("touchend", function (e) { e.stopPropagation(); touchThrottle = 0; }, { passive: true });
+            }
+            if (brakeBtn) {
+                brakeBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); touchThrottle = -1; }, { passive: true });
+                brakeBtn.addEventListener("touchend", function (e) { e.stopPropagation(); touchThrottle = 0; }, { passive: true });
+            }
+
+            return {
+                triggerAction: function (a) {
+                    pendingAction = a;
+                    var c = document.getElementById("canvas");
+                    if (c) c.focus();
+                },
+                pollAction: function () { var a = pendingAction; pendingAction = 0; return a; },
+                getTouchX: function () { return touchX; },
+                getTouchY: function () { return touchY; },
+                getTouchThrottle: function () { return touchThrottle; },
+                setDebugHour: function (h) { debugHour = (h === null || h === undefined) ? null : Number(h); },
+                getDebugHour: function () { return debugHour; },
+                update: function (kmh, alt, state, ab, hour, minute, phase) {
+                    speedEl.textContent = kmh;
+                    altEl.textContent = alt;
+                    abEl.textContent = ab ? " • A/B" : "";
+                    if (phaseEl) phaseEl.textContent = phases[phase] || "NOON";
+                    if (clockEl) {
+                        var hh = (hour < 10 ? "0" : "") + hour;
+                        var mm = (minute < 10 ? "0" : "") + minute;
+                        clockEl.textContent = hh + ":" + mm;
+                    }
+                    if (state === 1) {
+                        overlay.classList.add("hidden");
+                    } else if (state === 2) {
+                        overlay.classList.remove("hidden");
+                        titleEl.textContent = "PAUSED";
+                        descEl.textContent = "Press P or click Resume to continue flight.";
+                        btnEl.textContent = "RESUME";
+                    } else if (state === 3) {
+                        overlay.classList.remove("hidden");
+                        titleEl.textContent = "AIRCRAFT LOST";
+                        descEl.textContent = "Impact detected. Press Space or click below for immediate relaunch.";
+                        btnEl.textContent = "RELAUNCH";
+                    } else {
+                        overlay.classList.remove("hidden");
+                        titleEl.textContent = "JF-17 THUNDER";
+                        descEl.textContent = "Dynamic 3D flight across the Himalayas synced to your real-time local sky. Weave past mountain spires and radar beacons.";
+                        btnEl.textContent = "LAUNCH SORTIE";
+                    }
+                }
+            };
+        })();
+
+        var Module = {
+            canvas: document.getElementById("canvas"),
+            locateFile: function (path) { return path + "?v=5"; }
+        };
+    </script>
+    <script async type="text/javascript" src="index.js?v=5"></script>
+</body>
+</html>
