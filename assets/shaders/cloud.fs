@@ -33,3 +33,6 @@ void main() {
     float fogSpan = max(uFogEnd - uFogStart, 1.0);
     float fogT = clamp((dist - uFogStart) / fogSpan, 0.0, 1.0);
     vec3 finalCol = mix(baseCol, uFogColor, fogT * fogT * 0.85);
+
+    gl_FragColor = vec4(finalCol, density * nearFade);
+}
