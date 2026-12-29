@@ -318,3 +318,8 @@ void RendererUnload(GameRenderer *r) {
     if (r->hasExternalJet) UnloadModel(r->jetModel);
     UnloadModel(r->skyDomeModel);
     UnloadModel(r->coneModel);
+    UnloadModel(r->cubeModel);
+    UnloadModel(r->sphereModel);
+    if (r->useSolarShader) UnloadShader(r->solarShader);
+    if (r->useSkyShader) UnloadShader(r->skyShader);
+}
