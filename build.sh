@@ -20,6 +20,7 @@ emcc \
     src/storage.c \
     -o dist/index.html \
     -O3 \
+    --minify 0 \
     -Wall \
     -I"${RAYLIB_WEB_DIR}" \
     "${RAYLIB_WEB_DIR}/libraylib.a" \
