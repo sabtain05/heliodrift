@@ -238,3 +238,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
         SetShaderValue(r->solarShader, r->locCamPos, &cam.position, SHADER_UNIFORM_VEC3);
         SetShaderValue(r->solarShader, r->locFogColor, &world->tod.fogColor, SHADER_UNIFORM_VEC3);
         SetShaderValue(r->solarShader, r->locFogStart, &world->tod.fogStart, SHADER_UNIFORM_FLOAT);
+        SetShaderValue(r->solarShader, r->locFogEnd, &world->tod.fogEnd, SHADER_UNIFORM_FLOAT);
+        SetShaderValue(r->solarShader, r->locSunIntensity, &world->tod.sunIntensity, SHADER_UNIFORM_FLOAT);
+        SetShaderValue(r->solarShader, r->locTime, &world->elapsed, SHADER_UNIFORM_FLOAT);
+    }
+
