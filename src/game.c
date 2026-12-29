@@ -235,3 +235,5 @@ void GameUpdate(GameWorld *w, float dt) {
             SpawnExplosion(w, w->playerPos);
             break;
         }
+    }
+}
