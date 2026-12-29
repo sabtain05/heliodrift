@@ -23,3 +23,8 @@ static float ValueNoise2D(float x, float z) {
     float c = Hash2D(ix, iz + 1);
     float d = Hash2D(ix + 1, iz + 1);
 
+    return Lerp(Lerp(a, b, u), Lerp(c, d, u), v);
+}
+
+static float RidgedFBM(float x, float z) {
+    float sum = 0.0f;
