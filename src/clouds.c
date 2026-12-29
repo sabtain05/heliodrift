@@ -153,3 +153,8 @@ CloudRenderer CloudRendererInit(void) {
         cr.locSunDir = GetShaderLocation(cr.cloudShader, "uSunDir");
         cr.locCloudLit = GetShaderLocation(cr.cloudShader, "uCloudLit");
         cr.locCloudShadow = GetShaderLocation(cr.cloudShader, "uCloudShadow");
+        cr.locSunGlow = GetShaderLocation(cr.cloudShader, "uSunGlow");
+        cr.locFogColor = GetShaderLocation(cr.cloudShader, "uFogColor");
+        cr.locFogStart = GetShaderLocation(cr.cloudShader, "uFogStart");
+        cr.locFogEnd = GetShaderLocation(cr.cloudShader, "uFogEnd");
+    }
