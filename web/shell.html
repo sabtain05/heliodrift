@@ -55,3 +55,8 @@
             var descEl = document.getElementById("overlayDesc");
             var btnEl = document.getElementById("actionBtn");
             var boostBtn = document.getElementById("touchBoost");
+            var brakeBtn = document.getElementById("touchBrake");
+
+            btnEl.onclick = function () {
+                pendingAction = (btnEl.textContent === "RESUME") ? 2 : 1;
+                var c = document.getElementById("canvas");
