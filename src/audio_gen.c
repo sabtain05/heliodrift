@@ -73,3 +73,8 @@ static Sound CreateTransitionSfx(bool isAccel) {
         seed = seed * 1664525u + 1013904223u;
         float noise = ((float)(seed & 0xFFFF) / 32768.0f) - 1.0f;
         lp += (noise - lp) * (isAccel ? 0.18f : 0.10f);
+
+        float freq = isAccel ? Lerp(160.0f, 440.0f, u) : Lerp(380.0f, 130.0f, u);
+        phase += 2.0f * PI * freq / (float)sampleRate;
+        float env = sinf(u * PI);
+        float val = (lp * 0.55f + sinf(phase) * 0.22f) * env;
