@@ -210,3 +210,8 @@ void GameUpdate(GameWorld *w, float dt) {
     w->camRoll = Lerp(w->camRoll, w->bankAngle * 0.24f, Clamp(dt * 5.5f, 0.0f, 1.0f));
 
     // Endless obstacle dodging & collision
+    float spacing = Lerp(23.0f, 14.5f, w->difficulty);
+    for (int i = 0; i < MAX_OBSTACLES; i++) {
+        Obstacle *o = &w->obstacles[i];
+        if (!o->active) continue;
+        o->pos.z += moveZ;
