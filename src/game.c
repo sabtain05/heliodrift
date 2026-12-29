@@ -80,3 +80,8 @@ void GameStartRun(GameWorld *w) {
 
     InitEnvironment(w);
     for (int i = 0; i < MAX_OBSTACLES; i++) {
+        SpawnObstacle(&w->obstacles[i], -120.0f - (float)i * 23.0f, 0.0f);
+    }
+}
+
+void GameUpdate(GameWorld *w, float dt) {
