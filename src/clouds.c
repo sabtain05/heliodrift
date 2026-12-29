@@ -163,3 +163,8 @@ CloudRenderer CloudRendererInit(void) {
 
 static int ComparePuffsBackToFront(const void *a, const void *b) {
     const RenderPuff *pa = (const RenderPuff *)a;
+    const RenderPuff *pb = (const RenderPuff *)b;
+    if (pa->distSq < pb->distSq) return 1;
+    if (pa->distSq > pb->distSq) return -1;
+    return 0;
+}
