@@ -208,3 +208,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     r->sphereModel.transform = MatrixIdentity();
 }
 
+void RendererDraw(GameRenderer *r, const GameWorld *world) {
+    int w = GetScreenWidth();
+    int h = GetScreenHeight();
+
+    TerrainUpdate(&r->terrain, world->worldOffsetZ);
