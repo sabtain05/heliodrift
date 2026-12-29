@@ -75,3 +75,8 @@
             window.addEventListener("touchmove", bindTouchSteer, { passive: true });
             window.addEventListener("touchend", function () { touchX = 0; touchY = 0; }, { passive: true });
 
+            if (boostBtn) {
+                boostBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); touchThrottle = 1; }, { passive: true });
+                boostBtn.addEventListener("touchend", function (e) { e.stopPropagation(); touchThrottle = 0; }, { passive: true });
+            }
+            if (brakeBtn) {
