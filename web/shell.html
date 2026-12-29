@@ -65,3 +65,8 @@
 
             function bindTouchSteer(e) {
                 if (e.target && e.target.tagName === "BUTTON") return;
+                var t = e.touches[0];
+                if (!t) return;
+                touchX = t.clientX < window.innerWidth * 0.44 ? -1 : (t.clientX > window.innerWidth * 0.56 ? 1 : 0);
+                touchY = t.clientY < window.innerHeight * 0.44 ? 1 : (t.clientY > window.innerHeight * 0.56 ? -1 : 0);
+            }
