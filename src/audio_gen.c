@@ -78,3 +78,8 @@ static Sound CreateTransitionSfx(bool isAccel) {
         phase += 2.0f * PI * freq / (float)sampleRate;
         float env = sinf(u * PI);
         float val = (lp * 0.55f + sinf(phase) * 0.22f) * env;
+        data[i] = (short)(Clamp(val, -1.0f, 1.0f) * 26000.0f);
+    }
+
+    Wave w = { 0 };
+    w.frameCount = (unsigned int)frames;
