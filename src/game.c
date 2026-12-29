@@ -185,3 +185,8 @@ void GameUpdate(GameWorld *w, float dt) {
     w->playerVel.x = Lerp(w->playerVel.x, steerX * latSpeed, Clamp(dt * 6.8f, 0.0f, 1.0f));
     w->playerVel.y = Lerp(w->playerVel.y, steerY * vertSpeed, Clamp(dt * 6.8f, 0.0f, 1.0f));
 
+    w->playerPos.x = Clamp(w->playerPos.x + w->playerVel.x * dt, -WORLD_MAX_X, WORLD_MAX_X);
+    float groundY = TerrainSampleHeight(w->playerPos.x, -w->worldOffsetZ);
+    float safeMinY = fmaxf(WORLD_MIN_Y, groundY + 6.5f);
+    w->playerPos.y = Clamp(w->playerPos.y + w->playerVel.y * dt, safeMinY, WORLD_MAX_Y);
+
