@@ -233,3 +233,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
 
     if (r->useSolarShader) {
         SetShaderValue(r->solarShader, r->locSunDir, &world->tod.sunDir, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->solarShader, r->locSunColor, &world->tod.sunColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->solarShader, r->locAmbientColor, &world->tod.ambientColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->solarShader, r->locCamPos, &cam.position, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->solarShader, r->locFogColor, &world->tod.fogColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->solarShader, r->locFogStart, &world->tod.fogStart, SHADER_UNIFORM_FLOAT);
