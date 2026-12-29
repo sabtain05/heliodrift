@@ -110,3 +110,8 @@
                         overlay.classList.add("hidden");
                     } else if (state === 2) {
                         overlay.classList.remove("hidden");
+                        titleEl.textContent = "PAUSED";
+                        descEl.textContent = "Press P or click Resume to continue flight.";
+                        btnEl.textContent = "RESUME";
+                    } else if (state === 3) {
+                        overlay.classList.remove("hidden");
