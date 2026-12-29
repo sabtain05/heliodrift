@@ -68,3 +68,8 @@ GameRenderer RendererInit(void) {
         r.locSkySunDir = GetShaderLocation(r.skyShader, "uSunDir");
         r.locSkySunColor = GetShaderLocation(r.skyShader, "uSunColor");
         r.locSkySunGlow = GetShaderLocation(r.skyShader, "uSunGlow");
+        r.locSkySunIntensity = GetShaderLocation(r.skyShader, "uSunIntensity");
+        r.locSkyMoonIntensity = GetShaderLocation(r.skyShader, "uMoonIntensity");
+        r.skyDomeModel.materials[0].shader = r.skyShader;
+    }
+
