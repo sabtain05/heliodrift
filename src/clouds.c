@@ -28,3 +28,8 @@ static float CloudNoise(float x, float y) {
     float fy = y - (float)iy;
     float u = fx * fx * (3.0f - 2.0f * fx);
     float v = fy * fy * (3.0f - 2.0f * fy);
+    float a = CloudHash(ix, iy) * 0.5f + 0.5f;
+    float b = CloudHash(ix + 1, iy) * 0.5f + 0.5f;
+    float c = CloudHash(ix, iy + 1) * 0.5f + 0.5f;
+    float d = CloudHash(ix + 1, iy + 1) * 0.5f + 0.5f;
+    return Lerp(Lerp(a, b, u), Lerp(c, d, u), v);
