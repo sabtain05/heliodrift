@@ -8,3 +8,8 @@ typedef struct {
     Shader cloudShader;
     bool useCloudShader;
     int locCamPos;
+    int locSunDir;
+    int locCloudLit;
+    int locCloudShadow;
+    int locSunGlow;
+    int locFogColor;
