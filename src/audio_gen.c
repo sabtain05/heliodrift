@@ -93,3 +93,8 @@ static Sound CreateTransitionSfx(bool isAccel) {
     return s;
 }
 
+GameAudio AudioSystemInit(void) {
+    GameAudio a = { 0 };
+    InitAudioDevice();
+    a.initialized = IsAudioDeviceReady();
+    a.masterFade = 0.0f;
