@@ -3,6 +3,7 @@
 All notable changes to HELIODRIFT are documented in this file.
 
 ## [3.0.0] - 2026-12-29
+
 ## [2.0.0] - 2026-12-22
 
 ### Added
