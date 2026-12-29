@@ -28,3 +28,8 @@ static float ValueNoise2D(float x, float z) {
 
 static float RidgedFBM(float x, float z) {
     float sum = 0.0f;
+    float amp = 0.56f;
+    float freq = 1.0f;
+    float weight = 1.0f;
+
+    for (int i = 0; i < 4; i++) {
