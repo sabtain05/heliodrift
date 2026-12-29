@@ -133,3 +133,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
 
             chunk->mesh.vertices[idx * 3 + 0] = x;
             chunk->mesh.vertices[idx * 3 + 1] = y;
+            chunk->mesh.vertices[idx * 3 + 2] = localZ;
+
+            chunk->mesh.normals[idx * 3 + 0] = n.x;
+            chunk->mesh.normals[idx * 3 + 1] = n.y;
+            chunk->mesh.normals[idx * 3 + 2] = n.z;
