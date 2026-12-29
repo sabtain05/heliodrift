@@ -46,3 +46,8 @@ typedef struct {
     float navLightIntensity;
 } TimeOfDayState;
 
+typedef struct {
+    Vector3 pos;
+    Vector3 size;
+    ObstacleType type;
+    bool active;
