@@ -16,3 +16,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 - **Multi-Layered Fighter Jet Audio:** Synthesized turbofan engine loop, afterburner roar, high-altitude wind ambience, speed-responsive pitch/volume modulation, acceleration/deceleration transitions, and smooth fade-out (with optional external `.ogg` asset support).
 - **Clean Aviation HUD:** Real-time airspeed in `KM/H`, altitude in meters, afterburner (`A/B`) indicator, and live local time/phase badge—with no score counter or tunnel.
 
+## Controls
