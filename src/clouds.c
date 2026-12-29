@@ -168,3 +168,8 @@ static int ComparePuffsBackToFront(const void *a, const void *b) {
     if (pa->distSq > pb->distSq) return -1;
     return 0;
 }
+
+void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam) {
+    RenderPuff list[MAX_CLOUD_CLUSTERS * CLOUD_PUFFS_PER_CLUSTER];
+    int count = 0;
+
