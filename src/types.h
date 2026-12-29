@@ -26,3 +26,8 @@ typedef enum {
 typedef struct {
     float localHours;
     int hour;
+    int minute;
+    TimePhase phase;
+    Vector3 skyZenith;
+    Vector3 skyMid;
+    Vector3 skyHorizon;
