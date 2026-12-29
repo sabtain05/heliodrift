@@ -168,3 +168,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
 
     SetSoundPitch(a->engineLoop, 0.76f + speedNorm * 0.74f);
     SetSoundVolume(a->engineLoop, (0.34f + speedNorm * 0.34f) * a->masterFade);
+
+    SetSoundPitch(a->afterburnerLoop, 0.85f + speedNorm * 0.38f);
+    SetSoundVolume(a->afterburnerLoop, 0.42f * a->abFade * a->masterFade);
+
+    SetSoundPitch(a->windLoop, 0.82f + speedNorm * 0.60f);
