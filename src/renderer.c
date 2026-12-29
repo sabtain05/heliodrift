@@ -114,9 +114,9 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, roll });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(pos.x, pos.y, pos.z));
 
-    Color hullLight = (Color){ 178, 186, 196, 255 };
-    Color hullMid   = (Color){ 132, 140, 152, 255 };
-    Color darkGrey  = (Color){ 66, 74, 86, 255 };
+    Color hullLight = (Color){ 134, 144, 156, 255 };
+    Color hullMid   = (Color){ 96, 106, 118, 255 };
+    Color darkGrey  = (Color){ 52, 60, 72, 255 };
     Color canopyCol = (Color){ 28, 48, 76, 255 };
     Color pafGreen  = (Color){ 24, 96, 56, 255 };
 
