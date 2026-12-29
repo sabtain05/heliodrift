@@ -49,3 +49,8 @@ EM_JS(double, js_get_local_hours, (void), {
                 hour12: false
             }).formatToParts(now);
             var hh = 0, mm = 0, ss = 0;
+            for (var i = 0; i < parts.length; i++) {
+                if (parts[i].type === "hour") hh = parseInt(parts[i].value, 10) % 24;
+                if (parts[i].type === "minute") mm = parseInt(parts[i].value, 10);
+                if (parts[i].type === "second") ss = parseInt(parts[i].value, 10);
+            }
