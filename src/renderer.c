@@ -73,3 +73,8 @@ GameRenderer RendererInit(void) {
         r.skyDomeModel.materials[0].shader = r.skyShader;
     }
 
+    r.terrain = TerrainInit(r.solarShader, r.useSolarShader);
+    r.clouds = CloudRendererInit();
+    InitStarfield(r.stars);
+
+    return r;
