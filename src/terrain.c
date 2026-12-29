@@ -33,3 +33,8 @@ static float RidgedFBM(float x, float z) {
     float weight = 1.0f;
 
     for (int i = 0; i < 4; i++) {
+        float n = ValueNoise2D(x * freq, z * freq);
+        float ridge = 1.0f - fabsf(n * 2.0f - 1.0f);
+        ridge = ridge * ridge * weight;
+        weight = Clamp(ridge * 1.85f, 0.2f, 1.0f);
+        sum += ridge * amp;
