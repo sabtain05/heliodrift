@@ -12,6 +12,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Live Time-of-Day HUD & Mobile Throttle Controls (`web/shell.html`, `web/styles.css`):** Added a top-left live local clock and phase badge (`MORNING`, `NOON`, `EVENING`, `NIGHT`) plus touch-device `A/B` afterburner and `BRK` airbrake buttons.
 - **Linux/CI Emscripten Build Script (`build.sh`):** Added a bash build script for reproducible WebAssembly compilation alongside `build.ps1`.
 
+### Changed
 ## [2.0.0] - 2026-12-22
 
 ### Added
