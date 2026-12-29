@@ -7,6 +7,7 @@ All notable changes to HELIODRIFT are documented in this file.
 ### Added
 - **Streaming 3D Himalayan Terrain (`src/terrain.h`, `src/terrain.c`):** Replaced static cone peaks with a procedural 3D Himalayan mountain range using 4-octave ridged multifractal FBM, domain warping, snow-covered peaks, glacial basins, and a winding valley river with seamless chunk recycling.
 - **Real-Time Dynamic Time-of-Day System (`src/time_of_day.h`, `src/time_of_day.c`):** Synchronized sky, sun/moon arc, fog, cloud shading, mountain lighting, starfield, and aircraft navigation lights to the player's actual local clock (`Asia/Karachi` / UTC+05:00 aware via JS-to-C bridge) with smooth transitions across Morning (05:00-10:59), Noon (11:00-15:59), Evening (16:00-18:59), and Night (19:00-04:59).
+- **Procedural 3D Atmospheric Sky Dome (`assets/shaders/sky_dome.vs`, `assets/shaders/sky_dome.fs`):** Added a 3D Rayleigh/Mie-inspired sky dome with dynamic zenith-to-horizon gradients, directional sun/moon disc and corona glow, and a twinkling 3D night starfield.
 ## [2.0.0] - 2026-12-22
 
 ### Added
