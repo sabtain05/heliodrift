@@ -170,3 +170,8 @@ void GameUpdate(GameWorld *w, float dt) {
     } else if (throttle < 0) {
         w->targetSpeedKmh = SPEED_MIN_KMH;
         w->afterburnerActive = false;
+    } else {
+        w->targetSpeedKmh = baseCruise;
+        w->afterburnerActive = false;
+    }
+
