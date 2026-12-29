@@ -70,3 +70,8 @@ void GameStartRun(GameWorld *w) {
     w->displaySpeedKmh = SPEED_CRUISE_KMH;
     w->bankAngle = 0.0f;
     w->pitchAngle = 0.0f;
+    w->yawAngle = 0.0f;
+    w->camRoll = 0.0f;
+    w->distance = 0.0f;
+    w->difficulty = 0.0f;
+    w->shakeTimer = 0.0f;
