@@ -103,3 +103,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
             idx = i;
             break;
         }
+    }
+
+    const SkyKeyframe *a = &SKY_KEYS[idx];
+    const SkyKeyframe *b = &SKY_KEYS[idx + 1];
+    float span = b->hour - a->hour;
