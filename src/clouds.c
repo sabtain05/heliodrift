@@ -98,3 +98,8 @@ static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
 
     for (int p = 0; p < CLOUD_PUFFS_PER_CLUSTER; p++) {
         float ang = ((float)p / (float)CLOUD_PUFFS_PER_CLUSTER) * 2.0f * PI + CloudRand(-0.35f, 0.35f);
+        float spread = (p == 0) ? 0.0f : CloudRand(0.45f, 1.15f) * baseRadius;
+        c->puffs[p].offset = (Vector3){
+            cosf(ang) * spread * 1.35f,
+            CloudRand(-0.25f, 0.42f) * baseRadius * 0.55f,
+            sinf(ang) * spread * 0.85f
