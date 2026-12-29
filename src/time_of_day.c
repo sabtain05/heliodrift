@@ -153,3 +153,8 @@ void TimeOfDayInit(TimeOfDayState *tod) {
     SampleSkyAtHour(tod, h, 1.0f);
 }
 
+void TimeOfDayUpdate(TimeOfDayState *tod, float dt) {
+    float targetHour = BridgeGetLocalHours();
+    float blend = Clamp(dt * 1.8f, 0.02f, 1.0f);
+    SampleSkyAtHour(tod, targetHour, blend);
+}
