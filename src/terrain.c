@@ -248,3 +248,6 @@ void TerrainUnload(HimalayanTerrain *t) {
         if (t->chunks[i].initialized) {
             UnloadModel(t->chunks[i].model);
             t->chunks[i].initialized = false;
+        }
+    }
+}
