@@ -213,3 +213,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
     int h = GetScreenHeight();
 
     TerrainUpdate(&r->terrain, world->worldOffsetZ);
+
+    float speedNorm = Clamp((world->speedKmh - SPEED_MIN_KMH) / (SPEED_MAX_KMH - SPEED_MIN_KMH), 0.0f, 1.0f);
+    float fov = 62.0f + speedNorm * 15.0f + (world->afterburnerActive ? 5.0f : 0.0f);
+
+    Vector3 camPos = world->camPos;
