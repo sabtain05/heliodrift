@@ -98,3 +98,8 @@ static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
     Vector3 valleyCol = { 54.0f, 64.0f, 66.0f };
     Vector3 graniteCol = { 58.0f + nVar * 26.0f, 63.0f + nVar * 26.0f, 74.0f + nVar * 28.0f };
     Vector3 snowCol = { 236.0f + nVar * 16.0f, 242.0f + nVar * 12.0f, 250.0f + nVar * 5.0f };
+
+    float rockBlend = Clamp((y + 24.0f) / 26.0f, 0.0f, 1.0f);
+    Vector3 base = Vector3Lerp(valleyCol, graniteCol, rockBlend);
+    Vector3 col = Vector3Lerp(base, snowCol, snowFactor);
+
