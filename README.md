@@ -26,3 +26,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 | Pause / Resume | `P` or `Esc` | Tap `PAUSE` Button |
 | Launch / Relaunch | `Space` / `Enter` / Click | Tap Action Button |
 
+## Build for Web (Emscripten)
