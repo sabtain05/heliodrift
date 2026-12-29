@@ -190,3 +190,8 @@ void GameUpdate(GameWorld *w, float dt) {
     float safeMinY = fmaxf(WORLD_MIN_Y, groundY + 6.5f);
     w->playerPos.y = Clamp(w->playerPos.y + w->playerVel.y * dt, safeMinY, WORLD_MAX_Y);
 
+    w->bankAngle = Lerp(w->bankAngle, -steerX * 0.66f, Clamp(dt * 6.2f, 0.0f, 1.0f));
+    w->pitchAngle = Lerp(w->pitchAngle, steerY * 0.34f, Clamp(dt * 6.2f, 0.0f, 1.0f));
+    w->yawAngle = Lerp(w->yawAngle, -steerX * 0.16f, Clamp(dt * 5.0f, 0.0f, 1.0f));
+
+    // Smooth cinematic third-person chase camera
