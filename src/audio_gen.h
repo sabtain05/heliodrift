@@ -7,18 +7,8 @@ typedef struct {
     bool initialized;
     bool usingExternalEngine;
     Sound engineLoop;
+    Sound afterburnerLoop;
     Sound windLoop;
     Sound accelSfx;
+    Sound decelSfx;
     Sound startupSfx;
-    bool hasAccel;
-    bool hasStartup;
-    float masterFade;
-    bool prevAfterburner;
-} GameAudio;
-
-GameAudio AudioSystemInit(void);
-void AudioSystemUnlockAndStart(GameAudio *a);
-void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt);
-void AudioSystemUnload(GameAudio *a);
-
-#endif
