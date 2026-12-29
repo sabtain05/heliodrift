@@ -12,3 +12,8 @@ typedef struct {
     Sound accelSfx;
     Sound decelSfx;
     Sound startupSfx;
+    bool hasAccel;
+    bool hasDecel;
+    bool hasStartup;
+    float masterFade;
+    float abFade;
