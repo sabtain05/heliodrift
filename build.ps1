@@ -26,3 +26,8 @@ emcc `
     src/storage.c `
     -o dist/index.html `
     -O3 `
+    -Wall `
+    -I"$RaylibWebDir" `
+    "$RaylibWebDir\libraylib.a" `
+    -DPLATFORM_WEB `
+    -s USE_GLFW=3 `
