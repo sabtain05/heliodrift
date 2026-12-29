@@ -133,3 +133,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     tod->sunDir = Vector3Normalize(Vector3Lerp(tod->sunDir, sDir, blend));
     tod->sunColor = Vector3Lerp(tod->sunColor, sCol, blend);
     tod->sunGlowColor = Vector3Lerp(tod->sunGlowColor, gCol, blend);
+    tod->ambientColor = Vector3Lerp(tod->ambientColor, aCol, blend);
+    tod->fogColor = Vector3Lerp(tod->fogColor, fCol, blend);
+    tod->cloudLitColor = Vector3Lerp(tod->cloudLitColor, cLit, blend);
+    tod->cloudShadowColor = Vector3Lerp(tod->cloudShadowColor, cShd, blend);
+
