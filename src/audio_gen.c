@@ -128,3 +128,8 @@ GameAudio AudioSystemInit(void) {
     a.hasDecel = true;
 
     if (FileExists("assets/audio/startup.ogg")) {
+        a.startupSfx = LoadSound("assets/audio/startup.ogg");
+        a.hasStartup = true;
+    }
+
+    return a;
