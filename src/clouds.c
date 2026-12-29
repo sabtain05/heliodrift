@@ -198,3 +198,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
         SetShaderValue(cr->cloudShader, cr->locFogStart, &w->tod.fogStart, SHADER_UNIFORM_FLOAT);
         SetShaderValue(cr->cloudShader, cr->locFogEnd, &w->tod.fogEnd, SHADER_UNIFORM_FLOAT);
         BeginShaderMode(cr->cloudShader);
+    }
+
+    rlDisableDepthMask();
+    for (int i = 0; i < count; i++) {
+        Color tint = { 255, 255, 255, (unsigned char)(Clamp(list[i].alpha, 0.0f, 1.0f) * 255.0f) };
