@@ -33,3 +33,8 @@ static float CloudNoise(float x, float y) {
     float c = CloudHash(ix, iy + 1) * 0.5f + 0.5f;
     float d = CloudHash(ix + 1, iy + 1) * 0.5f + 0.5f;
     return Lerp(Lerp(a, b, u), Lerp(c, d, u), v);
+}
+
+static Texture2D GenerateCloudPuffTexture(void) {
+    const int size = 128;
+    Color *pixels = (Color *)RL_CALLOC((size_t)(size * size), sizeof(Color));
