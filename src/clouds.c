@@ -213,3 +213,6 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
 }
 
 void CloudRendererUnload(CloudRenderer *cr) {
+    if (cr->puffTex.id > 0) UnloadTexture(cr->puffTex);
+    if (cr->useCloudShader) UnloadShader(cr->cloudShader);
+}
