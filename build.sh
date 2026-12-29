@@ -23,3 +23,8 @@ emcc \
     -Wall \
     -I"${RAYLIB_WEB_DIR}" \
     "${RAYLIB_WEB_DIR}/libraylib.a" \
+    -DPLATFORM_WEB \
+    -s USE_GLFW=3 \
+    -s ASYNCIFY \
+    -s TOTAL_MEMORY=67108864 \
+    -s ALLOW_MEMORY_GROWTH=1 \
