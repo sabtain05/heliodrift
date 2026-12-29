@@ -18,9 +18,8 @@ emcc \
     src/renderer.c \
     src/audio_gen.c \
     src/storage.c \
-    -o dist/index.html \
+    -o dist/index.js \
     -O3 \
-    --minify 0 \
     -Wall \
     -I"${RAYLIB_WEB_DIR}" \
     "${RAYLIB_WEB_DIR}/libraylib.a" \
@@ -29,5 +28,6 @@ emcc \
     -s ASYNCIFY \
     -s TOTAL_MEMORY=67108864 \
     -s ALLOW_MEMORY_GROWTH=1 \
-    --shell-file web/shell.html \
     --preload-file assets/shaders
+
+sed 's|{{{ SCRIPT }}}|<script async type="text/javascript" src="index.js?v=5"></script>|g' web/shell.html > dist/index.html
