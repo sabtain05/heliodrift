@@ -76,3 +76,8 @@ typedef struct {
 } SkyStar;
 
 typedef struct {
+    Vector3 pos;
+    Vector3 vel;
+    float life;
+    float maxLife;
+    float size;
