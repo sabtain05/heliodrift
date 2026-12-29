@@ -40,3 +40,4 @@ RAYLIB_WEB_DIR=/path/to/raylib/src ./build.sh
 .\build.ps1 -RaylibWebDir "C:\raylib-web\src"
 ```
 
+### Preview Locally
