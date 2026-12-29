@@ -248,3 +248,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
         (unsigned char)(Clamp(world->tod.skyZenith.y, 0.0f, 1.0f) * 255.0f),
         (unsigned char)(Clamp(world->tod.skyZenith.z, 0.0f, 1.0f) * 255.0f),
         255
+    };
+
+    BeginDrawing();
+        ClearBackground(clearCol);
+
