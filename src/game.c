@@ -215,3 +215,8 @@ void GameUpdate(GameWorld *w, float dt) {
         Obstacle *o = &w->obstacles[i];
         if (!o->active) continue;
         o->pos.z += moveZ;
+
+        if (o->pos.z > 32.0f) {
+            SpawnObstacle(o, -460.0f - RandRange(0.0f, spacing * 2.0f), w->difficulty);
+            continue;
+        }
