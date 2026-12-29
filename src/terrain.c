@@ -223,3 +223,8 @@ void TerrainUpdate(HimalayanTerrain *t, float worldOffsetZ) {
             minBaseZ = t->chunks[i].baseWorldZ;
         }
     }
+
+    for (int i = 0; i < TERRAIN_CHUNKS; i++) {
+        TerrainChunk *c = &t->chunks[i];
+        c->renderZ = c->baseWorldZ + worldOffsetZ;
+        if (c->renderZ - TERRAIN_CHUNK_LEN > 96.0f) {
