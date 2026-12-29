@@ -100,3 +100,8 @@
                     speedEl.textContent = kmh;
                     altEl.textContent = alt;
                     abEl.textContent = ab ? " • A/B" : "";
+                    if (phaseEl) phaseEl.textContent = phases[phase] || "NOON";
+                    if (clockEl) {
+                        var hh = (hour < 10 ? "0" : "") + hour;
+                        var mm = (minute < 10 ? "0" : "") + minute;
+                        clockEl.textContent = hh + ":" + mm;
