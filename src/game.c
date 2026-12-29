@@ -135,3 +135,8 @@ void GameUpdate(GameWorld *w, float dt) {
         w->camPos = (Vector3){ w->playerPos.x * 0.78f - w->bankAngle * 3.0f, w->playerPos.y + 3.8f, 13.8f };
         w->camTarget = (Vector3){ w->playerPos.x, w->playerPos.y + 0.6f, -52.0f };
         w->camRoll = Lerp(w->camRoll, w->bankAngle * 0.22f, Clamp(dt * 4.0f, 0.0f, 1.0f));
+        return;
+    }
+
+    if (w->state == STATE_CRASHED) {
+        if (w->shakeTimer > 0.0f) w->shakeTimer -= dt;
