@@ -44,3 +44,4 @@ RAYLIB_WEB_DIR=/path/to/raylib/src ./build.sh
 
 ```bash
 npx serve dist
+```
