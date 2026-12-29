@@ -228,3 +228,8 @@ void TerrainUpdate(HimalayanTerrain *t, float worldOffsetZ) {
         TerrainChunk *c = &t->chunks[i];
         c->renderZ = c->baseWorldZ + worldOffsetZ;
         if (c->renderZ - TERRAIN_CHUNK_LEN > 96.0f) {
+            minBaseZ -= TERRAIN_CHUNK_LEN;
+            PopulateChunkMesh(c, minBaseZ, true);
+            c->renderZ = c->baseWorldZ + worldOffsetZ;
+        }
+    }
