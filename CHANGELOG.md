@@ -11,6 +11,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Dynamic 3D Volumetric Clouds (`src/clouds.h`, `src/clouds.c`, `assets/shaders/cloud.vs`, `assets/shaders/cloud.fs`):** Implemented 3 altitude layers of multi-puff billowy clouds with procedural radial-noise textures, directional sun/moon scattering, back-to-front depth sorting, proximity fade, and fly-through atmospheric mist immersion.
 - **Live Time-of-Day HUD & Mobile Throttle Controls (`web/shell.html`, `web/styles.css`):** Added a top-left live local clock and phase badge (`MORNING`, `NOON`, `EVENING`, `NIGHT`) plus touch-device `A/B` afterburner and `BRK` airbrake buttons.
 - **Linux/CI Emscripten Build Script (`build.sh`):** Added a bash build script for reproducible WebAssembly compilation alongside `build.ps1`.
+
 ## [2.0.0] - 2026-12-22
 
 ### Added
