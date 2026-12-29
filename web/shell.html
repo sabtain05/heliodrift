@@ -70,3 +70,8 @@
                 touchX = t.clientX < window.innerWidth * 0.44 ? -1 : (t.clientX > window.innerWidth * 0.56 ? 1 : 0);
                 touchY = t.clientY < window.innerHeight * 0.44 ? 1 : (t.clientY > window.innerHeight * 0.56 ? -1 : 0);
             }
+
+            window.addEventListener("touchstart", bindTouchSteer, { passive: true });
+            window.addEventListener("touchmove", bindTouchSteer, { passive: true });
+            window.addEventListener("touchend", function () { touchX = 0; touchY = 0; }, { passive: true });
+
