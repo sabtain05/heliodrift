@@ -16,6 +16,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **JF-17 Thunder Visual Detail (`src/renderer.c`):** Refined PAF gunmetal-grey livery contrast, added a nose pitot probe, centerline drop tank, PAF tail crest accent, and dusk/night navigation lights (red port wingtip, green starboard wingtip, and white tail strobe).
 - **Atmospheric Terrain & Lighting Shader (`assets/shaders/solar_aero.fs`):** Added procedural world-space Himalayan granite strata and alpine snow grain detail, hemisphere sky fill, dynamic sun/moon lighting, and valley-depth fog.
 - **Multi-Layered Synthesized Jet Audio (`src/audio_gen.h`, `src/audio_gen.c`):** Upgraded procedural fighter jet audio with separate turbofan, afterburner roar, high-altitude wind, and acceleration/deceleration transition channels.
+- **Flight & Camera Integration (`src/game.c`):** Added terrain-clearance safety clamping, continuous world-offset scrolling, smoother chase camera banking roll, and live time-of-day updates every frame without reloading.
 ## [2.0.0] - 2026-12-22
 
 ### Added
