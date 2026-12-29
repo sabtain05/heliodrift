@@ -106,3 +106,8 @@ typedef struct {
     Vector3 camPos;
     Vector3 camTarget;
     float camRoll;
+
+    TimeOfDayState tod;
+    Obstacle obstacles[MAX_OBSTACLES];
+    CloudCluster clouds[MAX_CLOUD_CLUSTERS];
+    Particle particles[MAX_PARTICLES];
