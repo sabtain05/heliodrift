@@ -113,3 +113,8 @@ static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
 void CloudsInitWorld(GameWorld *w) {
     for (int i = 0; i < MAX_CLOUD_CLUSTERS; i++) {
         int layer = (i % 3);
+        ResetCloudCluster(&w->clouds[i], -CloudRand(20.0f, 680.0f), layer);
+    }
+    w->cloudImmersion = 0.0f;
+}
+
