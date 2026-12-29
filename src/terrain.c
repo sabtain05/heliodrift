@@ -13,3 +13,8 @@ static float Hash2D(int ix, int iz) {
 static float ValueNoise2D(float x, float z) {
     int ix = (int)floorf(x);
     int iz = (int)floorf(z);
+    float fx = x - (float)ix;
+    float fz = z - (float)iz;
+    float u = fx * fx * (3.0f - 2.0f * fx);
+    float v = fz * fz * (3.0f - 2.0f * fz);
+
