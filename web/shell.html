@@ -95,3 +95,8 @@
                 getTouchY: function () { return touchY; },
                 getTouchThrottle: function () { return touchThrottle; },
                 setDebugHour: function (h) { debugHour = (h === null || h === undefined) ? null : Number(h); },
+                getDebugHour: function () { return debugHour; },
+                update: function (kmh, alt, state, ab, hour, minute, phase) {
+                    speedEl.textContent = kmh;
+                    altEl.textContent = alt;
+                    abEl.textContent = ab ? " • A/B" : "";
