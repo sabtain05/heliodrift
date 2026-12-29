@@ -20,3 +20,8 @@ static void SpawnObstacle(Obstacle *o, float z, float difficulty) {
     } else {
         o->type = OBS_RADAR_BALLOON;
         o->size = (Vector3){ 5.2f, 5.2f, 5.2f };
+        o->pos = (Vector3){ RandRange(-WORLD_MAX_X * 0.82f, WORLD_MAX_X * 0.82f), RandRange(WORLD_MIN_Y + 6.0f, WORLD_MAX_Y - 4.0f), z };
+    }
+}
+
+static void SpawnExplosion(GameWorld *w, Vector3 origin) {
