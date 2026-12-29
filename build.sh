@@ -18,3 +18,8 @@ emcc \
     src/renderer.c \
     src/audio_gen.c \
     src/storage.c \
+    -o dist/index.html \
+    -O3 \
+    -Wall \
+    -I"${RAYLIB_WEB_DIR}" \
+    "${RAYLIB_WEB_DIR}/libraylib.a" \
