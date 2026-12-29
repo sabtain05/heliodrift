@@ -303,3 +303,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 (unsigned char)(Clamp(world->tod.cloudLitColor.z, 0.0f, 1.0f) * 255.0f),
                 (unsigned char)(Clamp(world->cloudImmersion * 0.48f, 0.0f, 0.48f) * 255.0f)
             };
+            DrawRectangle(0, 0, w, h, mist);
+        }
+
+#if !defined(PLATFORM_WEB) && !defined(__EMSCRIPTEN__)
+        DrawText(TextFormat("%d KM/H", (int)(world->displaySpeedKmh + 0.5f)), w - 190, h - 54, 28, (Color){ 34, 211, 238, 255 });
