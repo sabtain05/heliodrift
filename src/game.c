@@ -90,3 +90,8 @@ void GameUpdate(GameWorld *w, float dt) {
     TimeOfDayUpdate(&w->tod, dt);
 
     int hudAction = BridgePollAction();
+    if (hudAction == 1 && (w->state == STATE_TITLE || w->state == STATE_CRASHED)) {
+        GameStartRun(w);
+        return;
+    }
+    if (hudAction == 2 || IsKeyPressed(KEY_P) || IsKeyPressed(KEY_ESCAPE)) {
