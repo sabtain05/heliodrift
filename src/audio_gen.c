@@ -163,3 +163,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
         if (IsSoundPlaying(a->windLoop)) StopSound(a->windLoop);
         return;
     }
+
+    float speedNorm = Clamp((world->speedKmh - SPEED_MIN_KMH) / (SPEED_MAX_KMH - SPEED_MIN_KMH), 0.0f, 1.0f);
+
+    SetSoundPitch(a->engineLoop, 0.76f + speedNorm * 0.74f);
+    SetSoundVolume(a->engineLoop, (0.34f + speedNorm * 0.34f) * a->masterFade);
