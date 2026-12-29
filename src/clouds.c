@@ -103,3 +103,8 @@ static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
             cosf(ang) * spread * 1.35f,
             CloudRand(-0.25f, 0.42f) * baseRadius * 0.55f,
             sinf(ang) * spread * 0.85f
+        };
+        c->puffs[p].radius = baseRadius * CloudRand(0.75f, 1.32f);
+        c->puffs[p].alpha = (layer == 2) ? CloudRand(0.32f, 0.52f) : CloudRand(0.46f, 0.72f);
+        c->puffs[p].shadeBias = CloudRand(-0.08f, 0.10f);
+    }
