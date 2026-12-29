@@ -9,6 +9,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Real-Time Dynamic Time-of-Day System (`src/time_of_day.h`, `src/time_of_day.c`):** Synchronized sky, sun/moon arc, fog, cloud shading, mountain lighting, starfield, and aircraft navigation lights to the player's actual local clock (`Asia/Karachi` / UTC+05:00 aware via JS-to-C bridge) with smooth transitions across Morning (05:00-10:59), Noon (11:00-15:59), Evening (16:00-18:59), and Night (19:00-04:59).
 - **Procedural 3D Atmospheric Sky Dome (`assets/shaders/sky_dome.vs`, `assets/shaders/sky_dome.fs`):** Added a 3D Rayleigh/Mie-inspired sky dome with dynamic zenith-to-horizon gradients, directional sun/moon disc and corona glow, and a twinkling 3D night starfield.
 - **Dynamic 3D Volumetric Clouds (`src/clouds.h`, `src/clouds.c`, `assets/shaders/cloud.vs`, `assets/shaders/cloud.fs`):** Implemented 3 altitude layers of multi-puff billowy clouds with procedural radial-noise textures, directional sun/moon scattering, back-to-front depth sorting, proximity fade, and fly-through atmospheric mist immersion.
+- **Live Time-of-Day HUD & Mobile Throttle Controls (`web/shell.html`, `web/styles.css`):** Added a top-left live local clock and phase badge (`MORNING`, `NOON`, `EVENING`, `NIGHT`) plus touch-device `A/B` afterburner and `BRK` airbrake buttons.
 ## [2.0.0] - 2026-12-22
 
 ### Added
