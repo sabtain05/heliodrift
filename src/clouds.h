@@ -13,3 +13,8 @@ typedef struct {
     int locCloudShadow;
     int locSunGlow;
     int locFogColor;
+    int locFogStart;
+    int locFogEnd;
+} CloudRenderer;
+
+void CloudsInitWorld(GameWorld *w);
