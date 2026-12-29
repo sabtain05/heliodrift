@@ -44,3 +44,8 @@ EM_JS(double, js_get_local_hours, (void), {
             var parts = new Intl.DateTimeFormat("en-GB", {
                 timeZone: "Asia/Karachi",
                 hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            }).formatToParts(now);
+            var hh = 0, mm = 0, ss = 0;
