@@ -29,3 +29,8 @@ void main() {
     float hemi = n.y * 0.5 + 0.5;
     vec3 skyFill = mix(uAmbientColor * 0.52, uAmbientColor * 1.15, hemi);
 
+    float spec = pow(max(dot(n, h), 0.0), 28.0) * 0.24 * uSunIntensity;
+    float rim = pow(1.0 - max(dot(n, v), 0.0), 3.2) * 0.28 * uSunIntensity;
+    vec3 lit = base.rgb * (skyFill + uSunColor * ndl * (0.95 * uSunIntensity)) + uSunColor * (spec + rim);
+
+    float dist = length(uCameraPos - fragPosition);
