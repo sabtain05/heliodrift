@@ -48,3 +48,8 @@ static float ValleyCenterX(float worldZ) {
     return sinf(worldZ * 0.0052f) * 34.0f + cosf(worldZ * 0.0021f) * 18.0f;
 }
 
+float TerrainSampleHeight(float worldX, float worldZ) {
+    float vx = ValleyCenterX(worldZ);
+    float distValley = fabsf(worldX - vx);
+
+    float warpX = (ValueNoise2D(worldX * 0.006f + 11.3f, worldZ * 0.006f - 4.7f) - 0.5f) * 38.0f;
