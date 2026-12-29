@@ -150,3 +150,8 @@ void GameUpdate(GameWorld *w, float dt) {
     float steerY = (float)BridgeGetTouchY();
     int throttle = BridgeGetTouchThrottle();
 
+    if (IsKeyDown(KEY_A) || IsKeyDown(KEY_LEFT)) steerX -= 1.0f;
+    if (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT)) steerX += 1.0f;
+    if (IsKeyDown(KEY_W) || IsKeyDown(KEY_UP)) steerY += 1.0f;
+    if (IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN)) steerY -= 1.0f;
+
