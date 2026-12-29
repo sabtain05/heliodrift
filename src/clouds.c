@@ -143,3 +143,8 @@ void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt) {
 }
 
 CloudRenderer CloudRendererInit(void) {
+    CloudRenderer cr = { 0 };
+    cr.puffTex = GenerateCloudPuffTexture();
+    cr.cloudShader = LoadShader("assets/shaders/cloud.vs", "assets/shaders/cloud.fs");
+    cr.useCloudShader = (cr.cloudShader.id > 0);
+
