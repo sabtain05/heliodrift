@@ -38,3 +38,8 @@ GameRenderer RendererInit(void) {
     r.skyDomeModel = LoadModelFromMesh(GenMeshSphere(1.0f, 20, 14));
     r.coneModel = LoadModelFromMesh(GenMeshCone(1.0f, 1.0f, 10));
     r.cubeModel = LoadModelFromMesh(GenMeshCube(1.0f, 1.0f, 1.0f));
+    r.sphereModel = LoadModelFromMesh(GenMeshSphere(1.0f, 12, 12));
+
+    if (FileExists("assets/models/jf17.glb")) {
+        r.jetModel = LoadModel("assets/models/jf17.glb");
+        r.hasExternalJet = (r.jetModel.meshCount > 0);
