@@ -31,3 +31,8 @@ typedef struct {
     Vector3 skyZenith;
     Vector3 skyMid;
     Vector3 skyHorizon;
+    Vector3 sunDir;
+    Vector3 sunColor;
+    Vector3 sunGlowColor;
+    Vector3 ambientColor;
+    Vector3 fogColor;
