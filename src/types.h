@@ -36,3 +36,8 @@ typedef struct {
     Vector3 sunGlowColor;
     Vector3 ambientColor;
     Vector3 fogColor;
+    Vector3 cloudLitColor;
+    Vector3 cloudShadowColor;
+    float fogStart;
+    float fogEnd;
+    float sunIntensity;
