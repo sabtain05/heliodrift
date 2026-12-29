@@ -93,3 +93,8 @@ static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
     float slopeSnow = Clamp((ny - 0.56f) / 0.26f, 0.0f, 1.0f);
     float altSnow = Clamp((y - snowHeight) / 28.0f, 0.0f, 1.0f);
     float glacierBasin = Clamp((ny - 0.80f) * 4.0f, 0.0f, 1.0f) * Clamp((y + 4.0f) / 20.0f, 0.0f, 1.0f);
+    float snowFactor = Clamp(altSnow * slopeSnow + glacierBasin * 0.85f, 0.0f, 1.0f);
+
+    Vector3 valleyCol = { 54.0f, 64.0f, 66.0f };
+    Vector3 graniteCol = { 58.0f + nVar * 26.0f, 63.0f + nVar * 26.0f, 74.0f + nVar * 28.0f };
+    Vector3 snowCol = { 236.0f + nVar * 16.0f, 242.0f + nVar * 12.0f, 250.0f + nVar * 5.0f };
