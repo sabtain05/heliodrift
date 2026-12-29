@@ -13,3 +13,8 @@ varying vec3 fragWorldPos;
 
 void main() {
     fragTexCoord = vertexTexCoord;
+    fragColor = vertexColor;
+    vec4 worldPos = matModel * vec4(vertexPosition, 1.0);
+    fragWorldPos = worldPos.xyz;
+    gl_Position = mvp * vec4(vertexPosition, 1.0);
+}
