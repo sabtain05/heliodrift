@@ -13,3 +13,8 @@ typedef struct {
     Vector3 ambient;
     Vector3 fog;
     Vector3 cloudLit;
+    Vector3 cloudShadow;
+    float fogStart;
+    float fogEnd;
+    float sunIntensity;
+    float moonIntensity;
