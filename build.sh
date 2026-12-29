@@ -13,3 +13,8 @@ emcc \
     src/main.c \
     src/game.c \
     src/time_of_day.c \
+    src/terrain.c \
+    src/clouds.c \
+    src/renderer.c \
+    src/audio_gen.c \
+    src/storage.c \
