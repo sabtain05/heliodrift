@@ -58,3 +58,8 @@ float TerrainSampleHeight(float worldX, float worldZ) {
     float majorRidge = RidgedFBM((worldX + warpX) * 0.0068f, (worldZ + warpZ) * 0.0068f);
     float detailRidge = RidgedFBM(worldX * 0.022f + 5.1f, worldZ * 0.022f - 3.4f);
 
+    float corridorMask = Clamp((distValley - 36.0f) / 145.0f, 0.0f, 1.0f);
+    corridorMask = corridorMask * corridorMask * (3.0f - 2.0f * corridorMask);
+
+    float outerRange = Clamp((distValley - 115.0f) / 210.0f, 0.0f, 1.0f);
+    float peakHeight = (majorRidge * 128.0f + detailRidge * 26.0f) * (0.14f + corridorMask * 1.18f + outerRange * 0.65f);
