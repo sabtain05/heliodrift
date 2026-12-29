@@ -158,3 +158,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
     }
 }
 
+static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bool useShader) {
+    int gx = TERRAIN_GRID_X;
+    int gz = TERRAIN_GRID_Z;
+    int vCount = gx * gz;
+    int tCount = (gx - 1) * (gz - 1) * 2;
