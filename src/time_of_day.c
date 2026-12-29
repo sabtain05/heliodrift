@@ -123,3 +123,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     Vector3 sDir = ComputeCelestialDir(h);
 
     tod->localHours = h;
+    tod->hour = (int)floorf(h) % 24;
+    tod->minute = (int)floorf((h - floorf(h)) * 60.0f) % 60;
+    tod->phase = ClassifyPhase(h);
+
+    tod->skyZenith = Vector3Lerp(tod->skyZenith, zCol, blend);
