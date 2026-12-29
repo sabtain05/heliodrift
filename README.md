@@ -11,3 +11,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
   - **Noon (11:00–15:59):** Bright cerulean Himalayan sky, crisp daylight, clear long-range visibility, and bright white clouds.
   - **Evening (16:00–18:59):** Golden-hour amber/orange horizon, warm sunset cloud illumination, and dramatic mountain shadows.
   - **Night (19:00–04:59):** Deep navy sky, moonlight, twinkling 3D starfield, dark Himalayan silhouettes, and glowing aircraft navigation lights.
+- **Dynamic 3D Volumetric Clouds:** Three altitude layers of multi-puff billowy clouds (`src/clouds.c`, `assets/shaders/cloud.fs`) with procedural radial-noise textures, directional sun/moon scattering, back-to-front depth sorting, and atmospheric mist immersion when flying through cloud formations.
