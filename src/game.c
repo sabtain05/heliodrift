@@ -65,3 +65,8 @@ void GameStartRun(GameWorld *w) {
     w->state = STATE_PLAYING;
     w->playerPos = (Vector3){ 0.0f, 26.0f, 0.0f };
     w->playerVel = (Vector3){ 0.0f, 0.0f, 0.0f };
+    w->speedKmh = SPEED_CRUISE_KMH;
+    w->targetSpeedKmh = SPEED_CRUISE_KMH;
+    w->displaySpeedKmh = SPEED_CRUISE_KMH;
+    w->bankAngle = 0.0f;
+    w->pitchAngle = 0.0f;
