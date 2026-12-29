@@ -68,3 +68,8 @@ float TerrainSampleHeight(float worldX, float worldZ) {
     if (distValley < 24.0f) {
         float riverT = Clamp(1.0f - distValley / 24.0f, 0.0f, 1.0f);
         h = Lerp(h, -29.5f, riverT * riverT * 0.88f);
+    }
+    return h;
+}
+
+static float GridColumnX(int ix) {
