@@ -84,3 +84,8 @@ int BridgeGetTouchX(void) {
     return js_get_touch_x();
 #else
     return 0;
+#endif
+}
+
+int BridgeGetTouchY(void) {
+#if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
