@@ -193,3 +193,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     if (navLight > 0.05f) {
         float strobe = (sinf(t * 8.5f) > 0.55f) ? 1.0f : 0.25f;
         unsigned char a = (unsigned char)(Clamp(navLight * 0.95f, 0.0f, 1.0f) * 255.0f);
+        unsigned char sa = (unsigned char)(Clamp(navLight * strobe, 0.0f, 1.0f) * 255.0f);
+        Vector3 portTip = Vector3Transform((Vector3){ -2.62f, -0.02f, 0.82f }, base);
+        Vector3 stbdTip = Vector3Transform((Vector3){  2.62f, -0.02f, 0.82f }, base);
+        Vector3 tailTop = Vector3Transform((Vector3){  0.00f,  1.52f, 1.92f }, base);
+        DrawSphere(portTip, 0.15f + navLight * 0.08f, (Color){ 255, 48, 48, a });
