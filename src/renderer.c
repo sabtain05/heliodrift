@@ -173,3 +173,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     // RD-93 convergent-divergent exhaust nozzle
     Matrix nozzleRot = MatrixMultiply(MatrixRotateX(PI * 0.5f), MatrixTranslate(0.0f, 0.0f, 2.25f));
     r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.33f, 0.40f, 0.33f), nozzleRot), base);
+    DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, (Color){ 38, 42, 50, 255 });
+
+    // Afterburner plume & Mach diamond core
+    float pulse = 0.88f + sinf(t * 54.0f) * 0.12f;
+    float flameLen = afterburner ? (2.45f * pulse) : (0.90f * pulse);
