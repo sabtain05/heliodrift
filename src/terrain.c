@@ -18,3 +18,8 @@ static float ValueNoise2D(float x, float z) {
     float u = fx * fx * (3.0f - 2.0f * fx);
     float v = fz * fz * (3.0f - 2.0f * fz);
 
+    float a = Hash2D(ix, iz);
+    float b = Hash2D(ix + 1, iz);
+    float c = Hash2D(ix, iz + 1);
+    float d = Hash2D(ix + 1, iz + 1);
+
