@@ -188,3 +188,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
         r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.14f, flameLen * 0.65f, 0.14f), flameRot), base);
         DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, (Color){ 255, 246, 210, 245 });
     }
+
+    // Subtle aircraft navigation lights (stronger at dusk/night)
+    if (navLight > 0.05f) {
+        float strobe = (sinf(t * 8.5f) > 0.55f) ? 1.0f : 0.25f;
+        unsigned char a = (unsigned char)(Clamp(navLight * 0.95f, 0.0f, 1.0f) * 255.0f);
