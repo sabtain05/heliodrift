@@ -28,3 +28,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 
 ## Build for Web (Emscripten)
 
+### Linux / macOS
