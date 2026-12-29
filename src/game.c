@@ -110,3 +110,8 @@ void GameUpdate(GameWorld *w, float dt) {
 
     float moveZ = w->speedKmh * SPEED_TO_WORLD * dt;
     if (w->state == STATE_CRASHED) moveZ *= 0.14f;
+
+    w->worldOffsetZ += moveZ;
+    CloudsUpdateWorld(w, moveZ, dt);
+
+    for (int i = 0; i < MAX_PARTICLES; i++) {
