@@ -71,3 +71,8 @@ typedef struct {
 typedef struct {
     Vector3 dir;
     float size;
+    float phase;
+    float brightness;
+} SkyStar;
+
+typedef struct {
