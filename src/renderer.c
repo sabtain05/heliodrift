@@ -23,3 +23,8 @@ static void InitStarfield(SkyStar *stars) {
         });
         stars[i].size = 0.65f + w * 1.35f;
         stars[i].phase = u * 12.0f;
+        stars[i].brightness = 0.55f + w * 0.45f;
+    }
+}
+
+GameRenderer RendererInit(void) {
