@@ -58,3 +58,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     Sound s = LoadSoundFromWave(w);
     UnloadWave(w);
     return s;
+}
+
+static Sound CreateTransitionSfx(bool isAccel) {
+    const int sampleRate = 22050;
+    const int frames = sampleRate;
