@@ -74,3 +74,8 @@ void BridgeUpdateHUD(const GameWorld *world) {
 int BridgePollAction(void) {
 #if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
     return js_poll_action();
+#else
+    return 0;
+#endif
+}
+
