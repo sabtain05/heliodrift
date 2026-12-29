@@ -188,3 +188,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
 
     qsort(list, (size_t)count, sizeof(RenderPuff), ComparePuffsBackToFront);
 
+    if (cr->useCloudShader) {
+        SetShaderValue(cr->cloudShader, cr->locCamPos, &cam.position, SHADER_UNIFORM_VEC3);
+        SetShaderValue(cr->cloudShader, cr->locSunDir, &w->tod.sunDir, SHADER_UNIFORM_VEC3);
+        SetShaderValue(cr->cloudShader, cr->locCloudLit, &w->tod.cloudLitColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(cr->cloudShader, cr->locCloudShadow, &w->tod.cloudShadowColor, SHADER_UNIFORM_VEC3);
