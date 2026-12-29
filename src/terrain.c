@@ -183,3 +183,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
 
             m.indices[k++] = a;
             m.indices[k++] = b;
+            m.indices[k++] = c;
+            m.indices[k++] = b;
+            m.indices[k++] = d;
+            m.indices[k++] = c;
+        }
