@@ -153,3 +153,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
     if (upload) {
         int vCount = gx * gz;
         UpdateMeshBuffer(chunk->mesh, 0, chunk->mesh.vertices, vCount * 3 * (int)sizeof(float), 0);
+        UpdateMeshBuffer(chunk->mesh, 2, chunk->mesh.normals, vCount * 3 * (int)sizeof(float), 0);
+        UpdateMeshBuffer(chunk->mesh, 3, chunk->mesh.colors, vCount * 4 * (int)sizeof(unsigned char), 0);
+    }
+}
+
