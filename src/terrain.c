@@ -8,3 +8,8 @@ static float Hash2D(int ix, int iz) {
     n = (n ^ (n >> 13)) * 1274126177;
     n = n ^ (n >> 16);
     return (float)(n & 0x7fffffff) / 2147483647.0f;
+}
+
+static float ValueNoise2D(float x, float z) {
+    int ix = (int)floorf(x);
+    int iz = (int)floorf(z);
