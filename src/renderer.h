@@ -12,3 +12,8 @@ typedef struct {
     bool useSkyShader;
 
     bool hasExternalJet;
+    Model jetModel;
+    Model skyDomeModel;
+    Model coneModel;
+    Model cubeModel;
+    Model sphereModel;
