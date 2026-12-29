@@ -145,3 +145,8 @@ void GameUpdate(GameWorld *w, float dt) {
         return;
     }
 
+    // Active flight controls (keyboard + mobile touch)
+    float steerX = (float)BridgeGetTouchX();
+    float steerY = (float)BridgeGetTouchY();
+    int throttle = BridgeGetTouchThrottle();
+
