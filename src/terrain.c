@@ -43,3 +43,8 @@ static float RidgedFBM(float x, float z) {
     }
     return sum;
 }
+
+static float ValleyCenterX(float worldZ) {
+    return sinf(worldZ * 0.0052f) * 34.0f + cosf(worldZ * 0.0021f) * 18.0f;
+}
+
