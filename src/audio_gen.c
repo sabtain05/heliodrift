@@ -18,3 +18,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
         float noise = ((float)(seed & 0xFFFF) / 32768.0f) - 1.0f;
         float t = (float)i / (float)sampleRate;
         float val = 0.0f;
+
+        if (mode == 2) {
+            // High-altitude wind rush
+            lp1 += (noise - lp1) * 0.09f;
+            hp = noise - lp1;
