@@ -103,3 +103,8 @@ GameAudio AudioSystemInit(void) {
     if (!a.initialized) return a;
 
     if (FileExists("assets/audio/engine.ogg")) {
+        a.engineLoop = LoadSound("assets/audio/engine.ogg");
+        a.usingExternalEngine = true;
+    } else {
+        a.engineLoop = CreateSynthesizedJetLoop(0);
+    }
