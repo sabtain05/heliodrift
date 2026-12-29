@@ -13,3 +13,8 @@ typedef struct {
 
 typedef struct {
     TerrainChunk chunks[TERRAIN_CHUNKS];
+    float lastWorldOffsetZ;
+    Shader shader;
+    bool hasShader;
+} HimalayanTerrain;
+
