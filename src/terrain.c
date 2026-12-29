@@ -73,3 +73,8 @@ float TerrainSampleHeight(float worldX, float worldZ) {
 }
 
 static float GridColumnX(int ix) {
+    float u = ((float)ix / (float)(TERRAIN_GRID_X - 1)) * 2.0f - 1.0f;
+    float sign = (u < 0.0f) ? -1.0f : 1.0f;
+    float mag = fabsf(u);
+    float shaped = Lerp(mag, mag * mag, 0.42f);
+    return sign * shaped * (TERRAIN_WIDTH * 0.5f);
