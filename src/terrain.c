@@ -88,3 +88,8 @@ static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
         return (Color){ 36, 98, 128, 255 };
     }
 
+    float nVar = ValueNoise2D(worldX * 0.045f, worldZ * 0.045f);
+    float snowHeight = 14.0f + (nVar - 0.5f) * 18.0f;
+    float slopeSnow = Clamp((ny - 0.56f) / 0.26f, 0.0f, 1.0f);
+    float altSnow = Clamp((y - snowHeight) / 28.0f, 0.0f, 1.0f);
+    float glacierBasin = Clamp((ny - 0.80f) * 4.0f, 0.0f, 1.0f) * Clamp((y + 4.0f) / 20.0f, 0.0f, 1.0f);
