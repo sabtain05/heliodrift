@@ -278,3 +278,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 if (r->hasExternalJet) {
                     r->jetModel.transform = MatrixRotateXYZ((Vector3){ world->pitchAngle, world->yawAngle + PI, world->bankAngle });
                     DrawModel(r->jetModel, jetPos, 0.35f, WHITE);
+                } else {
+                    DrawProceduralJF17(r, jetPos, world->bankAngle, world->pitchAngle, world->yawAngle, world->afterburnerActive, world->tod.navLightIntensity, world->elapsed);
+                }
+            }
+
