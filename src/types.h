@@ -111,3 +111,6 @@ typedef struct {
     Obstacle obstacles[MAX_OBSTACLES];
     CloudCluster clouds[MAX_CLOUD_CLUSTERS];
     Particle particles[MAX_PARTICLES];
+} GameWorld;
+
+#endif
