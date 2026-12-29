@@ -153,3 +153,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     a->masterFade = Lerp(a->masterFade, targetFade, Clamp(dt * 3.2f, 0.0f, 1.0f));
     a->abFade = Lerp(a->abFade, world->afterburnerActive ? 1.0f : 0.0f, Clamp(dt * 4.5f, 0.0f, 1.0f));
 
+    if (world->state == STATE_PLAYING) {
+        if (!IsSoundPlaying(a->engineLoop)) PlaySound(a->engineLoop);
+        if (!IsSoundPlaying(a->afterburnerLoop)) PlaySound(a->afterburnerLoop);
+        if (!IsSoundPlaying(a->windLoop)) PlaySound(a->windLoop);
+    } else if (a->masterFade < 0.01f) {
