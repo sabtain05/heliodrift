@@ -13,3 +13,8 @@ static void InitStarfield(SkyStar *stars) {
         seed = seed * 1664525u + 1013904223u;
         float w = (float)(seed & 0xFFFF) / 65535.0f;
 
+        float azim = u * 2.0f * PI;
+        float elev = 0.08f + v * 0.88f;
+        float cosE = cosf(elev * PI * 0.5f);
+        stars[i].dir = Vector3Normalize((Vector3){
+            cosf(azim) * cosE,
