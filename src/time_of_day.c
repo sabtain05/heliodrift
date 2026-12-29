@@ -78,3 +78,8 @@ static TimePhase ClassifyPhase(float h) {
     if (h >= 16.0f && h < 19.0f) return PHASE_EVENING;
     return PHASE_NIGHT;
 }
+
+static Vector3 ComputeCelestialDir(float h) {
+    if (h >= 5.0f && h <= 19.0f) {
+        float dayT = (h - 5.0f) / 14.0f;
+        float elev = sinf(dayT * PI) * 0.82f + 0.08f;
