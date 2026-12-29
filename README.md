@@ -20,3 +20,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 
 | Action | Desktop | Mobile |
 | :--- | :--- | :--- |
+| Pitch & Bank (Steer) | `W` `A` `S` `D` or Arrow Keys | Touch & Drag Screen |
