@@ -203,3 +203,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     }
     rlEnableDepthMask();
 
+    r->cubeModel.transform = MatrixIdentity();
+    r->coneModel.transform = MatrixIdentity();
+    r->sphereModel.transform = MatrixIdentity();
+}
+
