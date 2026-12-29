@@ -160,3 +160,8 @@ void GameUpdate(GameWorld *w, float dt) {
 
     steerX = Clamp(steerX, -1.0f, 1.0f);
     steerY = Clamp(steerY, -1.0f, 1.0f);
+
+    w->difficulty = Clamp(w->distance / 8500.0f, 0.0f, 1.0f);
+    float baseCruise = SPEED_CRUISE_KMH + w->difficulty * 240.0f;
+
+    if (throttle > 0) {
