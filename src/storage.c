@@ -79,3 +79,8 @@ int BridgePollAction(void) {
 #endif
 }
 
+int BridgeGetTouchX(void) {
+#if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
+    return js_get_touch_x();
+#else
+    return 0;
