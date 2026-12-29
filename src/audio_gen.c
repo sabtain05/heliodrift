@@ -188,3 +188,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
 
 void AudioSystemUnload(GameAudio *a) {
     if (!a->initialized) return;
+    UnloadSound(a->engineLoop);
+    UnloadSound(a->afterburnerLoop);
+    UnloadSound(a->windLoop);
+    if (a->hasAccel) UnloadSound(a->accelSfx);
+    if (a->hasDecel) UnloadSound(a->decelSfx);
