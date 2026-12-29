@@ -175,3 +175,8 @@ void GameUpdate(GameWorld *w, float dt) {
         w->afterburnerActive = false;
     }
 
+    float accelRate = (w->targetSpeedKmh > w->speedKmh) ? 2.4f : 1.9f;
+    w->speedKmh = Lerp(w->speedKmh, w->targetSpeedKmh, Clamp(dt * accelRate, 0.0f, 1.0f));
+    w->displaySpeedKmh = Lerp(w->displaySpeedKmh, w->speedKmh, Clamp(dt * 8.0f, 0.0f, 1.0f));
+    w->distance += moveZ;
+
