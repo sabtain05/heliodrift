@@ -23,3 +23,8 @@ void main() {
 
     vec3 sunD = normalize(uSunDir);
     float sunDot = max(dot(dir, sunD), 0.0);
+
+    float horizonBand = exp(-abs(elev) * 6.5);
+    float mieGlow = pow(sunDot, 5.0) * 0.45 + pow(sunDot, 28.0) * 0.65;
+    sky += uSunGlow * (mieGlow * (0.45 + 0.55 * horizonBand)) * max(uSunIntensity, uMoonIntensity * 0.55);
+
