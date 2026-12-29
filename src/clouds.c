@@ -173,3 +173,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
     RenderPuff list[MAX_CLOUD_CLUSTERS * CLOUD_PUFFS_PER_CLUSTER];
     int count = 0;
 
+    for (int i = 0; i < MAX_CLOUD_CLUSTERS; i++) {
+        const CloudCluster *c = &w->clouds[i];
+        for (int p = 0; p < CLOUD_PUFFS_PER_CLUSTER; p++) {
+            Vector3 wp = Vector3Add(c->pos, c->puffs[p].offset);
+            if (wp.z > cam.position.z + 18.0f) continue;
