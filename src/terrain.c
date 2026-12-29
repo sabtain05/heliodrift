@@ -208,3 +208,8 @@ HimalayanTerrain TerrainInit(Shader terrainShader, bool useShader) {
     t.lastWorldOffsetZ = 0.0f;
 
     for (int i = 0; i < TERRAIN_CHUNKS; i++) {
+        float baseZ = 94.0f - (float)i * TERRAIN_CHUNK_LEN;
+        CreateChunk(&t.chunks[i], baseZ, terrainShader, useShader);
+    }
+    return t;
+}
