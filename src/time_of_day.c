@@ -158,3 +158,8 @@ void TimeOfDayUpdate(TimeOfDayState *tod, float dt) {
     float blend = Clamp(dt * 1.8f, 0.02f, 1.0f);
     SampleSkyAtHour(tod, targetHour, blend);
 }
+
+const char *TimeOfDayPhaseName(TimePhase phase) {
+    switch (phase) {
+        case PHASE_MORNING: return "MORNING";
+        case PHASE_NOON:    return "NOON";
