@@ -123,3 +123,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     // Main fuselage
     r->cubeModel.transform = MatrixMultiply(MatrixScale(0.76f, 0.44f, 4.75f), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullLight);
+
+    // Dorsal avionics spine
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.34f, 0.22f, 2.7f), MatrixTranslate(0.0f, 0.28f, 0.28f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
+
