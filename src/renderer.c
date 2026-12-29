@@ -93,3 +93,8 @@ static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
     }
 
     rlDisableDepthMask();
+    rlDisableBackfaceCulling();
+    DrawModelEx(r->skyDomeModel, cam.position, (Vector3){ 0, 1, 0 }, 0.0f, (Vector3){ 820.0f, 820.0f, 820.0f }, WHITE);
+
+    if (world->tod.starAlpha > 0.02f) {
+        for (int i = 0; i < MAX_STARS; i++) {
