@@ -4,6 +4,14 @@
 #if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
 #include <emscripten/emscripten.h>
 
+#if defined(__EMSCRIPTEN__) && ((__EMSCRIPTEN_major__ < 3) || (__EMSCRIPTEN_major__ == 3 && __EMSCRIPTEN_minor__ == 1 && __EMSCRIPTEN_tiny__ < 51))
+void *glfwSetWindowContentScaleCallback(void *window, void *callback) {
+    (void)window;
+    (void)callback;
+    return (void *)0;
+}
+#endif
+
 EM_JS(void, js_update_hud, (int kmh, int altMeters, int state, int afterburner, int hour, int minute, int phase), {
     if (window.HelioHUD && window.HelioHUD.update) {
         window.HelioHUD.update(kmh, altMeters, state, afterburner, hour, minute, phase);
