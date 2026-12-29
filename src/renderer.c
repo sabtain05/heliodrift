@@ -63,3 +63,8 @@ GameRenderer RendererInit(void) {
 
     if (r.useSkyShader) {
         r.locSkyZenith = GetShaderLocation(r.skyShader, "uSkyZenith");
+        r.locSkyMid = GetShaderLocation(r.skyShader, "uSkyMid");
+        r.locSkyHorizon = GetShaderLocation(r.skyShader, "uSkyHorizon");
+        r.locSkySunDir = GetShaderLocation(r.skyShader, "uSunDir");
+        r.locSkySunColor = GetShaderLocation(r.skyShader, "uSunColor");
+        r.locSkySunGlow = GetShaderLocation(r.skyShader, "uSunGlow");
