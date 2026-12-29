@@ -83,3 +83,8 @@ static float GridColumnX(int ix) {
 static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
     float vx = ValleyCenterX(worldZ);
     float distValley = fabsf(worldX - vx);
+
+    if (y < -27.2f && distValley < 22.0f) {
+        return (Color){ 36, 98, 128, 255 };
+    }
+
