@@ -24,3 +24,8 @@ void main() {
     vec3 l = normalize(uSunDir);
     vec3 v = normalize(uCameraPos - fragPosition);
     vec3 h = normalize(l + v);
+
+    float ndl = max(dot(n, l), 0.0);
+    float hemi = n.y * 0.5 + 0.5;
+    vec3 skyFill = mix(uAmbientColor * 0.52, uAmbientColor * 1.15, hemi);
+
