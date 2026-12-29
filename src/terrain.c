@@ -138,3 +138,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
             chunk->mesh.normals[idx * 3 + 0] = n.x;
             chunk->mesh.normals[idx * 3 + 1] = n.y;
             chunk->mesh.normals[idx * 3 + 2] = n.z;
+
+            chunk->mesh.texcoords[idx * 2 + 0] = (float)ix / (float)(gx - 1);
+            chunk->mesh.texcoords[idx * 2 + 1] = (float)iz / (float)(gz - 1);
+
+            Color c = ComputeVertexColor(x, worldZ, y, n.y);
