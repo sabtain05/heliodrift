@@ -80,3 +80,8 @@
                 boostBtn.addEventListener("touchend", function (e) { e.stopPropagation(); touchThrottle = 0; }, { passive: true });
             }
             if (brakeBtn) {
+                brakeBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); touchThrottle = -1; }, { passive: true });
+                brakeBtn.addEventListener("touchend", function (e) { e.stopPropagation(); touchThrottle = 0; }, { passive: true });
+            }
+
+            return {
