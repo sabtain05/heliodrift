@@ -45,3 +45,8 @@ static void InitEnvironment(GameWorld *w) {
     for (int i = 0; i < MAX_PARTICLES; i++) {
         w->particles[i].active = false;
     }
+}
+
+void GameInit(GameWorld *w) {
+    *w = (GameWorld){ 0 };
+    w->state = STATE_TITLE;
