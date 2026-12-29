@@ -90,3 +90,8 @@
                     var c = document.getElementById("canvas");
                     if (c) c.focus();
                 },
+                pollAction: function () { var a = pendingAction; pendingAction = 0; return a; },
+                getTouchX: function () { return touchX; },
+                getTouchY: function () { return touchY; },
+                getTouchThrottle: function () { return touchThrottle; },
+                setDebugHour: function (h) { debugHour = (h === null || h === undefined) ? null : Number(h); },
