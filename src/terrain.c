@@ -148,3 +148,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
             chunk->mesh.colors[idx * 4 + 2] = c.b;
             chunk->mesh.colors[idx * 4 + 3] = c.a;
         }
+    }
+
+    if (upload) {
+        int vCount = gx * gz;
+        UpdateMeshBuffer(chunk->mesh, 0, chunk->mesh.vertices, vCount * 3 * (int)sizeof(float), 0);
