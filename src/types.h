@@ -51,3 +51,8 @@ typedef struct {
     Vector3 size;
     ObstacleType type;
     bool active;
+} Obstacle;
+
+typedef struct {
+    Vector3 offset;
+    float radius;
