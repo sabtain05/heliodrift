@@ -163,3 +163,7 @@ const char *TimeOfDayPhaseName(TimePhase phase) {
     switch (phase) {
         case PHASE_MORNING: return "MORNING";
         case PHASE_NOON:    return "NOON";
+        case PHASE_EVENING: return "EVENING";
+        default:            return "NIGHT";
+    }
+}
