@@ -38,3 +38,8 @@ static float CloudNoise(float x, float y) {
 static Texture2D GenerateCloudPuffTexture(void) {
     const int size = 128;
     Color *pixels = (Color *)RL_CALLOC((size_t)(size * size), sizeof(Color));
+
+    for (int y = 0; y < size; y++) {
+        float ny = ((float)y / (float)(size - 1)) * 2.0f - 1.0f;
+        for (int x = 0; x < size; x++) {
+            float nx = ((float)x / (float)(size - 1)) * 2.0f - 1.0f;
