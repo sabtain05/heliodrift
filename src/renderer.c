@@ -28,3 +28,8 @@ static void InitStarfield(SkyStar *stars) {
 }
 
 GameRenderer RendererInit(void) {
+    GameRenderer r = { 0 };
+    r.solarShader = LoadShader("assets/shaders/solar_aero.vs", "assets/shaders/solar_aero.fs");
+    r.useSolarShader = (r.solarShader.id > 0);
+
+    r.skyShader = LoadShader("assets/shaders/sky_dome.vs", "assets/shaders/sky_dome.fs");
