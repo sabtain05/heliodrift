@@ -66,3 +66,8 @@ typedef struct {
     float radius;
     int layer;
     CloudPuff puffs[CLOUD_PUFFS_PER_CLUSTER];
+} CloudCluster;
+
+typedef struct {
+    Vector3 dir;
+    float size;
