@@ -28,3 +28,8 @@ void main() {
     float mieGlow = pow(sunDot, 5.0) * 0.45 + pow(sunDot, 28.0) * 0.65;
     sky += uSunGlow * (mieGlow * (0.45 + 0.55 * horizonBand)) * max(uSunIntensity, uMoonIntensity * 0.55);
 
+    float disc = smoothstep(0.9985, 0.9996, sunDot);
+    float halo = pow(sunDot, 160.0) * 0.75;
+    sky += uSunColor * (disc * 1.45 + halo) * max(uSunIntensity, uMoonIntensity);
+
+    if (elev < 0.0) {
