@@ -53,3 +53,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
             float billow = Clamp((radial * 1.15f + (fbm - 0.45f) * 0.48f), 0.0f, 1.0f);
             float alpha = billow * billow * Clamp((1.0f - dist) * 2.4f, 0.0f, 1.0f);
 
+            float shade = Clamp(0.55f - ny * 0.35f + fbm * 0.25f, 0.0f, 1.0f);
+            unsigned char s = (unsigned char)(shade * 255.0f);
+            unsigned char a = (unsigned char)(Clamp(alpha, 0.0f, 1.0f) * 255.0f);
+            pixels[y * size + x] = (Color){ s, s, s, a };
+        }
