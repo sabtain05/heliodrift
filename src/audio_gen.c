@@ -118,3 +118,8 @@ GameAudio AudioSystemInit(void) {
     }
 
     if (FileExists("assets/audio/acceleration.ogg")) {
+        a.accelSfx = LoadSound("assets/audio/acceleration.ogg");
+    } else {
+        a.accelSfx = CreateTransitionSfx(true);
+    }
+    a.hasAccel = true;
