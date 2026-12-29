@@ -8,3 +8,8 @@ uniform mat4 mvp;
 uniform mat4 matModel;
 
 varying vec2 fragTexCoord;
+varying vec4 fragColor;
+varying vec3 fragWorldPos;
+
+void main() {
+    fragTexCoord = vertexTexCoord;
