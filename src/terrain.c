@@ -243,3 +243,8 @@ void TerrainDraw(const HimalayanTerrain *t) {
     }
 }
 
+void TerrainUnload(HimalayanTerrain *t) {
+    for (int i = 0; i < TERRAIN_CHUNKS; i++) {
+        if (t->chunks[i].initialized) {
+            UnloadModel(t->chunks[i].model);
+            t->chunks[i].initialized = false;
