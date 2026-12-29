@@ -94,3 +94,8 @@ int BridgeGetTouchY(void) {
     return 0;
 #endif
 }
+
+int BridgeGetTouchThrottle(void) {
+#if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
+    return js_get_touch_throttle();
+#else
