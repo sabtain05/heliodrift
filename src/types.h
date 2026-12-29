@@ -81,3 +81,8 @@ typedef struct {
     float life;
     float maxLife;
     float size;
+    Color color;
+    bool active;
+} Particle;
+
+typedef struct {
