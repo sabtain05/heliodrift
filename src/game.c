@@ -105,3 +105,8 @@ void GameUpdate(GameWorld *w, float dt) {
             return;
         }
     }
+
+    if (w->state == STATE_PAUSED) return;
+
+    float moveZ = w->speedKmh * SPEED_TO_WORLD * dt;
+    if (w->state == STATE_CRASHED) moveZ *= 0.14f;
