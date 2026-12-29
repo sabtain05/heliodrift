@@ -193,3 +193,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
     chunk->mesh = m;
     PopulateChunkMesh(chunk, baseWorldZ, false);
     UploadMesh(&chunk->mesh, true);
+    chunk->model = LoadModelFromMesh(chunk->mesh);
+    if (useShader) {
+        chunk->model.materials[0].shader = shader;
+    }
+    chunk->renderZ = baseWorldZ;
