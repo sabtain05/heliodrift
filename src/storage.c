@@ -39,3 +39,8 @@ EM_JS(double, js_get_local_hours, (void), {
     }
     var now = new Date();
     try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        if (tz === "Asia/Karachi") {
+            var parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Karachi",
+                hour: "2-digit",
