@@ -96,3 +96,8 @@ typedef struct {
     float pitchAngle;
     float yawAngle;
     float distance;
+    float worldOffsetZ;
+    float elapsed;
+    float shakeTimer;
+    float difficulty;
+    float cloudImmersion;
