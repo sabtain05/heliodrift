@@ -14,3 +14,8 @@ uniform vec3 uAmbientColor;
 uniform vec3 uCameraPos;
 uniform vec3 uFogColor;
 uniform float uFogStart;
+uniform float uFogEnd;
+uniform float uSunIntensity;
+uniform float uTime;
+
+void main() {
