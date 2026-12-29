@@ -18,3 +18,8 @@ typedef struct {
 } CloudRenderer;
 
 void CloudsInitWorld(GameWorld *w);
+void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt);
+
+CloudRenderer CloudRendererInit(void);
+void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam);
+void CloudRendererUnload(CloudRenderer *cr);
