@@ -83,3 +83,8 @@ GameRenderer RendererInit(void) {
 static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
     if (r->useSkyShader) {
         SetShaderValue(r->skyShader, r->locSkyZenith, &world->tod.skyZenith, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->skyShader, r->locSkyMid, &world->tod.skyMid, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->skyShader, r->locSkyHorizon, &world->tod.skyHorizon, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->skyShader, r->locSkySunDir, &world->tod.sunDir, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->skyShader, r->locSkySunColor, &world->tod.sunColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->skyShader, r->locSkySunGlow, &world->tod.sunGlowColor, SHADER_UNIFORM_VEC3);
