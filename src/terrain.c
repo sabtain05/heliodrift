@@ -128,3 +128,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
             float hL = TerrainSampleHeight(x - 3.5f, worldZ);
             float hR = TerrainSampleHeight(x + 3.5f, worldZ);
             float hD = TerrainSampleHeight(x, worldZ - 3.5f);
+            float hU = TerrainSampleHeight(x, worldZ + 3.5f);
+            Vector3 n = Vector3Normalize((Vector3){ hL - hR, 7.0f, hD - hU });
+
+            chunk->mesh.vertices[idx * 3 + 0] = x;
+            chunk->mesh.vertices[idx * 3 + 1] = y;
