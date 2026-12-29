@@ -27,3 +27,8 @@ typedef struct {
     int locAmbientColor;
     int locCamPos;
     int locFogColor;
+    int locFogStart;
+    int locFogEnd;
+    int locSunIntensity;
+    int locTime;
+
