@@ -34,3 +34,8 @@ EM_JS(int, js_get_touch_throttle, (void), {
 
 EM_JS(double, js_get_local_hours, (void), {
     if (window.HelioHUD && window.HelioHUD.getDebugHour) {
+        var dbg = window.HelioHUD.getDebugHour();
+        if (dbg !== null && !isNaN(dbg)) return dbg;
+    }
+    var now = new Date();
+    try {
