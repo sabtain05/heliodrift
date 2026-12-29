@@ -24,3 +24,8 @@ EM_JS(int, js_get_touch_x, (void), {
 
 EM_JS(int, js_get_touch_y, (void), {
     if (window.HelioHUD && window.HelioHUD.getTouchY) return window.HelioHUD.getTouchY();
+    return 0;
+});
+
+EM_JS(int, js_get_touch_throttle, (void), {
+    if (window.HelioHUD && window.HelioHUD.getTouchThrottle) return window.HelioHUD.getTouchThrottle();
