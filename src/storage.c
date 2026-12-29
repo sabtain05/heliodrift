@@ -109,3 +109,7 @@ float BridgeGetLocalHours(void) {
 #else
     time_t now = time(NULL);
     struct tm *lt = localtime(&now);
+    if (!lt) return 12.0f;
+    return (float)lt->tm_hour + (float)lt->tm_min / 60.0f + (float)lt->tm_sec / 3600.0f;
+#endif
+}
