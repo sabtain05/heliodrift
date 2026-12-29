@@ -13,3 +13,8 @@ uniform float uSunIntensity;
 uniform float uMoonIntensity;
 
 void main() {
+    vec3 dir = normalize(vDir);
+    float elev = clamp(dir.y, -0.25, 1.0);
+
+    float hMix = smoothstep(-0.08, 0.24, elev);
+    float zMix = smoothstep(0.18, 0.78, elev);
