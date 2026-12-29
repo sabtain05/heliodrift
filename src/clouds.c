@@ -158,3 +158,8 @@ CloudRenderer CloudRendererInit(void) {
         cr.locFogStart = GetShaderLocation(cr.cloudShader, "uFogStart");
         cr.locFogEnd = GetShaderLocation(cr.cloudShader, "uFogEnd");
     }
+    return cr;
+}
+
+static int ComparePuffsBackToFront(const void *a, const void *b) {
+    const RenderPuff *pa = (const RenderPuff *)a;
