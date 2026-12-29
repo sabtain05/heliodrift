@@ -138,3 +138,8 @@ GameAudio AudioSystemInit(void) {
 void AudioSystemUnlockAndStart(GameAudio *a) {
     if (!a->initialized) return;
     if (a->hasStartup && !IsSoundPlaying(a->startupSfx)) {
+        SetSoundVolume(a->startupSfx, 0.55f);
+        PlaySound(a->startupSfx);
+    }
+    if (!IsSoundPlaying(a->engineLoop)) PlaySound(a->engineLoop);
+    if (!IsSoundPlaying(a->afterburnerLoop)) PlaySound(a->afterburnerLoop);
