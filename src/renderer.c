@@ -148,3 +148,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
 
     // Cropped-delta main wings (inner + outer sweep)
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(3.15f, 0.08f, 1.95f), MatrixTranslate(0.0f, -0.04f, 0.35f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullLight);
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(5.15f, 0.065f, 1.02f), MatrixTranslate(0.0f, -0.04f, 0.88f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullLight);
+
+    // Centerline drop tank & wingtip missile rails
