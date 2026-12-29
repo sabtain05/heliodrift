@@ -93,3 +93,8 @@ static Vector3 ComputeCelestialDir(float h) {
     return Vector3Normalize((Vector3){ azim, elev, -0.88f });
 }
 
+static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
+    while (h < 0.0f) h += 24.0f;
+    while (h >= 24.0f) h -= 24.0f;
+
+    int idx = 0;
