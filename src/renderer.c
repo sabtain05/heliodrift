@@ -268,3 +268,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                     DrawModelEx(r->sphereModel, o->pos, (Vector3){ 0, 1, 0 }, 0.0f, (Vector3){ 2.6f, 2.6f, 2.6f }, COLOR_HAZARD_AMBER);
                     DrawLine3D(o->pos, (Vector3){ o->pos.x, -28.0f, o->pos.z }, (Color){ 200, 212, 228, 150 });
                 }
+            }
+
+            // Playable JF-17 Thunder flying physically inside the 3D world
+            if (world->state != STATE_CRASHED) {
+                float vib = (world->afterburnerActive ? 0.055f : 0.018f) * sinf(world->elapsed * 58.0f);
