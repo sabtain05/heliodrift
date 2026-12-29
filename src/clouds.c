@@ -123,3 +123,8 @@ void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt) {
 
     for (int i = 0; i < MAX_CLOUD_CLUSTERS; i++) {
         CloudCluster *c = &w->clouds[i];
+        float speedScale = (c->layer == 0) ? 0.96f : ((c->layer == 1) ? 0.90f : 0.72f);
+        c->pos.z += moveZ * speedScale + c->drift.z * dt;
+        c->pos.x += c->drift.x * dt;
+        c->pos.y += c->drift.y * dt;
+
