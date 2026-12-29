@@ -61,3 +61,8 @@ typedef struct {
 } CloudPuff;
 
 typedef struct {
+    Vector3 pos;
+    Vector3 drift;
+    float radius;
+    int layer;
+    CloudPuff puffs[CLOUD_PUFFS_PER_CLUSTER];
