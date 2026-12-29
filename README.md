@@ -30,3 +30,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 
 ### Linux / macOS
 
+```bash
