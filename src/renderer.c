@@ -263,3 +263,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 if (!o->active) continue;
                 if (o->type == OBS_SPIRE) {
                     DrawModelEx(r->coneModel, (Vector3){ o->pos.x, o->pos.y - o->size.y * 0.5f, o->pos.z }, (Vector3){ 0, 1, 0 }, 0.0f, (Vector3){ o->size.x * 0.72f, o->size.y, o->size.z * 0.72f }, (Color){ 68, 76, 90, 255 });
+                    DrawSphere((Vector3){ o->pos.x, o->pos.y + o->size.y * 0.5f, o->pos.z }, 0.95f, COLOR_HAZARD_RED);
+                } else {
+                    DrawModelEx(r->sphereModel, o->pos, (Vector3){ 0, 1, 0 }, 0.0f, (Vector3){ 2.6f, 2.6f, 2.6f }, COLOR_HAZARD_AMBER);
+                    DrawLine3D(o->pos, (Vector3){ o->pos.x, -28.0f, o->pos.z }, (Color){ 200, 212, 228, 150 });
+                }
