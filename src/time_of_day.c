@@ -3,3 +3,8 @@
 #include "raymath.h"
 #include <math.h>
 
+typedef struct {
+    float hour;
+    Vector3 skyZenith;
+    Vector3 skyMid;
+    Vector3 skyHorizon;
