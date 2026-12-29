@@ -58,3 +58,8 @@ GameRenderer RendererInit(void) {
 
         r.coneModel.materials[0].shader = r.solarShader;
         r.cubeModel.materials[0].shader = r.solarShader;
+        r.sphereModel.materials[0].shader = r.solarShader;
+    }
+
+    if (r.useSkyShader) {
+        r.locSkyZenith = GetShaderLocation(r.skyShader, "uSkyZenith");
