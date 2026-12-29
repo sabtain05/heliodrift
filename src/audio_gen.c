@@ -63,3 +63,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
 static Sound CreateTransitionSfx(bool isAccel) {
     const int sampleRate = 22050;
     const int frames = sampleRate;
+    short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
+    float lp = 0.0f;
+    float phase = 0.0f;
+    unsigned int seed = isAccel ? 771231u : 552197u;
+
