@@ -43,3 +43,8 @@ GameRenderer RendererInit(void) {
     if (FileExists("assets/models/jf17.glb")) {
         r.jetModel = LoadModel("assets/models/jf17.glb");
         r.hasExternalJet = (r.jetModel.meshCount > 0);
+    }
+
+    if (r.useSolarShader) {
+        r.locSunDir = GetShaderLocation(r.solarShader, "uSunDir");
+        r.locSunColor = GetShaderLocation(r.solarShader, "uSunColor");
