@@ -56,3 +56,8 @@ typedef struct {
 typedef struct {
     Vector3 offset;
     float radius;
+    float alpha;
+    float shadeBias;
+} CloudPuff;
+
+typedef struct {
