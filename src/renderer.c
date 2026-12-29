@@ -88,3 +88,8 @@ static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
         SetShaderValue(r->skyShader, r->locSkySunDir, &world->tod.sunDir, SHADER_UNIFORM_VEC3);
         SetShaderValue(r->skyShader, r->locSkySunColor, &world->tod.sunColor, SHADER_UNIFORM_VEC3);
         SetShaderValue(r->skyShader, r->locSkySunGlow, &world->tod.sunGlowColor, SHADER_UNIFORM_VEC3);
+        SetShaderValue(r->skyShader, r->locSkySunIntensity, &world->tod.sunIntensity, SHADER_UNIFORM_FLOAT);
+        SetShaderValue(r->skyShader, r->locSkyMoonIntensity, &world->tod.moonIntensity, SHADER_UNIFORM_FLOAT);
+    }
+
+    rlDisableDepthMask();
