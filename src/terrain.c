@@ -198,3 +198,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
         chunk->model.materials[0].shader = shader;
     }
     chunk->renderZ = baseWorldZ;
+    chunk->initialized = true;
+}
+
+HimalayanTerrain TerrainInit(Shader terrainShader, bool useShader) {
+    HimalayanTerrain t = { 0 };
