@@ -63,3 +63,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
     Image img = { 0 };
     img.data = pixels;
     img.width = size;
+    img.height = size;
+    img.mipmaps = 1;
+    img.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
+
+    Texture2D tex = LoadTextureFromImage(img);
