@@ -113,3 +113,8 @@ GameAudio AudioSystemInit(void) {
 
     if (FileExists("assets/audio/wind.ogg")) {
         a.windLoop = LoadSound("assets/audio/wind.ogg");
+    } else {
+        a.windLoop = CreateSynthesizedJetLoop(2);
+    }
+
+    if (FileExists("assets/audio/acceleration.ogg")) {
