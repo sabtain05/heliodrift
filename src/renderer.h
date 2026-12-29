@@ -7,3 +7,8 @@
 
 typedef struct {
     Shader solarShader;
+    bool useSolarShader;
+    Shader skyShader;
+    bool useSkyShader;
+
+    bool hasExternalJet;
