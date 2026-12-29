@@ -75,3 +75,8 @@ void GameStartRun(GameWorld *w) {
     w->distance = 0.0f;
     w->difficulty = 0.0f;
     w->shakeTimer = 0.0f;
+    w->cloudImmersion = 0.0f;
+    w->afterburnerActive = false;
+
+    InitEnvironment(w);
+    for (int i = 0; i < MAX_OBSTACLES; i++) {
