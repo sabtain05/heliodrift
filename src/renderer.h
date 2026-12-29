@@ -37,3 +37,8 @@ typedef struct {
     int locSkyHorizon;
     int locSkySunDir;
     int locSkySunColor;
+    int locSkySunGlow;
+    int locSkySunIntensity;
+    int locSkyMoonIntensity;
+} GameRenderer;
+
