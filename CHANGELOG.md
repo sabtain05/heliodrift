@@ -14,6 +14,7 @@ All notable changes to HELIODRIFT are documented in this file.
 
 ### Changed
 - **JF-17 Thunder Visual Detail (`src/renderer.c`):** Refined PAF gunmetal-grey livery contrast, added a nose pitot probe, centerline drop tank, PAF tail crest accent, and dusk/night navigation lights (red port wingtip, green starboard wingtip, and white tail strobe).
+- **Atmospheric Terrain & Lighting Shader (`assets/shaders/solar_aero.fs`):** Added procedural world-space Himalayan granite strata and alpine snow grain detail, hemisphere sky fill, dynamic sun/moon lighting, and valley-depth fog.
 ## [2.0.0] - 2026-12-22
 
 ### Added
