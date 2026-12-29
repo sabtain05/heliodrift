@@ -143,3 +143,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     tod->sunIntensity = Lerp(tod->sunIntensity, Lerp(a->sunIntensity, b->sunIntensity, t), blend);
     tod->moonIntensity = Lerp(tod->moonIntensity, Lerp(a->moonIntensity, b->moonIntensity, t), blend);
     tod->starAlpha = Lerp(tod->starAlpha, Lerp(a->starAlpha, b->starAlpha, t), blend);
+    tod->navLightIntensity = Lerp(tod->navLightIntensity, Lerp(a->navLight, b->navLight, t), blend);
+}
+
+void TimeOfDayInit(TimeOfDayState *tod) {
+    *tod = (TimeOfDayState){ 0 };
