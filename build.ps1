@@ -16,3 +16,8 @@ if (Test-Path "assets\textures\jf17_card.jpg") {
 }
 
 emcc `
+    src/main.c `
+    src/game.c `
+    src/time_of_day.c `
+    src/terrain.c `
+    src/clouds.c `
