@@ -44,6 +44,10 @@
             var pendingAction = 0;
             var touchX = 0, touchY = 0, touchThrottle = 0;
             var debugHour = null;
+            try {
+                var hp = new URLSearchParams(window.location.search).get("hour");
+                if (hp !== null && hp !== "" && !isNaN(Number(hp))) debugHour = Number(hp);
+            } catch (e) {}
             var phases = ["MORNING", "NOON", "EVENING", "NIGHT"];
             var speedEl = document.getElementById("speedVal");
             var altEl = document.getElementById("altVal");
