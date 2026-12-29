@@ -60,3 +60,8 @@
             btnEl.onclick = function () {
                 pendingAction = (btnEl.textContent === "RESUME") ? 2 : 1;
                 var c = document.getElementById("canvas");
+                if (c) c.focus();
+            };
+
+            function bindTouchSteer(e) {
+                if (e.target && e.target.tagName === "BUTTON") return;
