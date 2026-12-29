@@ -58,3 +58,8 @@ static Texture2D GenerateCloudPuffTexture(void) {
             unsigned char a = (unsigned char)(Clamp(alpha, 0.0f, 1.0f) * 255.0f);
             pixels[y * size + x] = (Color){ s, s, s, a };
         }
+    }
+
+    Image img = { 0 };
+    img.data = pixels;
+    img.width = size;
