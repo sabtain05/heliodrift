@@ -5,3 +5,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 ## Features
 
 - **Playable 3D JF-17 Thunder:** Multi-part procedural 3D JF-17 Thunder in PAF gunmetal-grey livery (pointed radome & pitot probe, bubble canopy, DSI side intakes, swept cropped-delta wings, centerline drop tank, PAF tail crest, RD-93 nozzle, pulsing afterburner plume, and dusk/night navigation lights), with optional `assets/models/jf17.glb` support.
+- **Streaming 3D Himalayan Environment:** Procedural mountain range generated with 4-octave ridged multifractal FBM, domain warping, irregular snow-covered peaks, glacial basins, and a winding valley river—enhanced with world-space granite strata and alpine snow grain in GLSL (`assets/shaders/solar_aero.fs`).
