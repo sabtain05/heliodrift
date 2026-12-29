@@ -18,3 +18,8 @@ void main() {
 
     float hMix = smoothstep(-0.08, 0.24, elev);
     float zMix = smoothstep(0.18, 0.78, elev);
+    vec3 sky = mix(uSkyHorizon, uSkyMid, hMix);
+    sky = mix(sky, uSkyZenith, zMix);
+
+    vec3 sunD = normalize(uSunDir);
+    float sunDot = max(dot(dir, sunD), 0.0);
