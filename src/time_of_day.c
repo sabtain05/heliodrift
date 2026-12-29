@@ -18,3 +18,8 @@ typedef struct {
     float fogEnd;
     float sunIntensity;
     float moonIntensity;
+    float starAlpha;
+    float navLight;
+} SkyKeyframe;
+
+static const SkyKeyframe SKY_KEYS[] = {
