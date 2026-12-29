@@ -230,3 +230,8 @@ void GameUpdate(GameWorld *w, float dt) {
         float hitZ = o->size.z * 0.45f + 2.2f;
 
         if (dx < hitX && dy < hitY && dz < hitZ) {
+            w->state = STATE_CRASHED;
+            w->shakeTimer = 0.65f;
+            SpawnExplosion(w, w->playerPos);
+            break;
+        }
