@@ -143,3 +143,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     // DSI side air intakes & LERX strakes
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.30f, 0.32f, 1.75f), MatrixTranslate(-0.48f, -0.02f, -0.52f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.30f, 0.32f, 1.75f), MatrixTranslate(0.48f, -0.02f, -0.52f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
+
+    // Cropped-delta main wings (inner + outer sweep)
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(3.15f, 0.08f, 1.95f), MatrixTranslate(0.0f, -0.04f, 0.35f)), base);
