@@ -228,3 +228,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
     cam.position = camPos;
     cam.target = world->camTarget;
     cam.up = (Vector3){ sinf(world->camRoll), cosf(world->camRoll), 0.0f };
+    cam.fovy = fov;
+    cam.projection = CAMERA_PERSPECTIVE;
+
+    if (r->useSolarShader) {
+        SetShaderValue(r->solarShader, r->locSunDir, &world->tod.sunDir, SHADER_UNIFORM_VEC3);
