@@ -54,3 +54,4 @@ npx serve dist
 vercel --prod
 ```
 
+## License
