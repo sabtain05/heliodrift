@@ -103,3 +103,8 @@ static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
             unsigned char a = (unsigned char)(Clamp(world->tod.starAlpha * s->brightness * twinkle, 0.0f, 1.0f) * 245.0f);
             Vector3 sp = Vector3Add(cam.position, Vector3Scale(s->dir, 740.0f));
             DrawSphere(sp, s->size * 1.15f, (Color){ 232, 240, 255, a });
+        }
+    }
+
+    rlEnableBackfaceCulling();
+    rlEnableDepthMask();
