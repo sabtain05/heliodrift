@@ -128,3 +128,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.34f, 0.22f, 2.7f), MatrixTranslate(0.0f, 0.28f, 0.28f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullMid);
 
+    // Pointed radome nose cone & pitot probe
+    Matrix noseRot = MatrixMultiply(MatrixRotateX(-PI * 0.5f), MatrixTranslate(0.0f, 0.0f, -2.35f));
+    r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.38f, 1.72f, 0.38f), noseRot), base);
+    DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, darkGrey);
+
