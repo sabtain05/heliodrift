@@ -13,8 +13,11 @@
 #define SPEED_TO_WORLD 0.085f
 
 #define MAX_OBSTACLES 48
-#define MAX_CLOUDS 64
-#define MAX_PEAKS 72
+#define MAX_CLOUDS 42
+#define CLOUD_PUFFS_PER_CLUSTER 6
+#define TERRAIN_CHUNKS 8
+#define TERRAIN_GRID_X 56
+#define TERRAIN_GRID_Z 18
 #define MAX_PARTICLES 96
 
 #define COLOR_SKY_TOP      (Color){ 12, 52, 118, 255 }
