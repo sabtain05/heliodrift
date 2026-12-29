@@ -208,3 +208,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
     rlEnableDepthMask();
 
     if (cr->useCloudShader) {
+        EndShaderMode();
+    }
+}
+
+void CloudRendererUnload(CloudRenderer *cr) {
