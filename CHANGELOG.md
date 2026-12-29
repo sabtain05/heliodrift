@@ -5,6 +5,7 @@ All notable changes to HELIODRIFT are documented in this file.
 ## [3.0.0] - 2026-12-29
 
 ### Added
+- **Streaming 3D Himalayan Terrain (`src/terrain.h`, `src/terrain.c`):** Replaced static cone peaks with a procedural 3D Himalayan mountain range using 4-octave ridged multifractal FBM, domain warping, snow-covered peaks, glacial basins, and a winding valley river with seamless chunk recycling.
 ## [2.0.0] - 2026-12-22
 
 ### Added
