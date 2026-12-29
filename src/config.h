@@ -8,3 +8,8 @@
 #define WORLD_MAX_Y 58.0f
 
 #define SPEED_MIN_KMH 480.0f
+#define SPEED_CRUISE_KMH 840.0f
+#define SPEED_MAX_KMH 1480.0f
+#define SPEED_TO_WORLD 0.088f
+
+#define MAX_OBSTACLES 44
