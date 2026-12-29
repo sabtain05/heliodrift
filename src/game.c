@@ -220,3 +220,8 @@ void GameUpdate(GameWorld *w, float dt) {
             SpawnObstacle(o, -460.0f - RandRange(0.0f, spacing * 2.0f), w->difficulty);
             continue;
         }
+
+        float dx = fabsf(w->playerPos.x - o->pos.x);
+        float dy = fabsf(w->playerPos.y - o->pos.y);
+        float dz = fabsf(w->playerPos.z - o->pos.z);
+
