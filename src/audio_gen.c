@@ -38,3 +38,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             float turbine = sinf(2.0f * PI * 165.0f * t) * 0.12f
                           + sinf(2.0f * PI * 330.0f * t) * 0.07f
                           + sinf(2.0f * PI * 660.0f * t) * 0.03f;
+            val = lp2 * 0.70f + turbine;
+        }
+
+        // Seamless loop crossfade envelope near edges
+        float env = 1.0f;
