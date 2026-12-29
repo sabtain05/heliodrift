@@ -8,3 +8,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 - **Streaming 3D Himalayan Environment:** Procedural mountain range generated with 4-octave ridged multifractal FBM, domain warping, irregular snow-covered peaks, glacial basins, and a winding valley river—enhanced with world-space granite strata and alpine snow grain in GLSL (`assets/shaders/solar_aero.fs`).
 - **Real-Time Local Time-of-Day System:** Automatically syncs sky, sun/moon trajectory, lighting, fog, clouds, and night stars to the player's actual local clock (`Asia/Karachi` / UTC+05:00 aware via JavaScript-to-C bridge), transitioning smoothly without reloading across:
   - **Morning (05:00–10:59):** Soft golden sunrise, light-blue sky, morning valley mist, and warm mountain shadows.
+  - **Noon (11:00–15:59):** Bright cerulean Himalayan sky, crisp daylight, clear long-range visibility, and bright white clouds.
