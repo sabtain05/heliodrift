@@ -105,3 +105,8 @@
                         var hh = (hour < 10 ? "0" : "") + hour;
                         var mm = (minute < 10 ? "0" : "") + minute;
                         clockEl.textContent = hh + ":" + mm;
+                    }
+                    if (state === 1) {
+                        overlay.classList.add("hidden");
+                    } else if (state === 2) {
+                        overlay.classList.remove("hidden");
