@@ -86,3 +86,8 @@ typedef struct {
 } Particle;
 
 typedef struct {
+    GameState state;
+    Vector3 playerPos;
+    Vector3 playerVel;
+    float speedKmh;
+    float targetSpeedKmh;
