@@ -313,3 +313,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
 }
 
 void RendererUnload(GameRenderer *r) {
+    TerrainUnload(&r->terrain);
+    CloudRendererUnload(&r->clouds);
+    if (r->hasExternalJet) UnloadModel(r->jetModel);
+    UnloadModel(r->skyDomeModel);
+    UnloadModel(r->coneModel);
