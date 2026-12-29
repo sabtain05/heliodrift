@@ -108,3 +108,8 @@ static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
         c->puffs[p].alpha = (layer == 2) ? CloudRand(0.32f, 0.52f) : CloudRand(0.46f, 0.72f);
         c->puffs[p].shadeBias = CloudRand(-0.08f, 0.10f);
     }
+}
+
+void CloudsInitWorld(GameWorld *w) {
+    for (int i = 0; i < MAX_CLOUD_CLUSTERS; i++) {
+        int layer = (i % 3);
