@@ -18,3 +18,8 @@ static float CloudRand(float minV, float maxV) {
 static float CloudHash(int x, int y) {
     int n = x * 15731 + y * 789221 + 1376312589;
     n = (n << 13) ^ n;
+    return 1.0f - (float)((n * (n * n * 15731 + 789221) + 1376312589) & 0x7fffffff) / 1073741824.0f;
+}
+
+static float CloudNoise(float x, float y) {
+    int ix = (int)floorf(x);
