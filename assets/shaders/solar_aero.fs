@@ -34,3 +34,8 @@ void main() {
     vec3 lit = base.rgb * (skyFill + uSunColor * ndl * (0.95 * uSunIntensity)) + uSunColor * (spec + rim);
 
     float dist = length(uCameraPos - fragPosition);
+    float fogSpan = max(uFogEnd - uFogStart, 1.0);
+    float distFog = clamp((dist - uFogStart) / fogSpan, 0.0, 1.0);
+    float valleyMist = clamp((-fragPosition.y - 8.0) / 38.0, 0.0, 1.0) * 0.34;
+    float fogFactor = clamp(distFog * distFog + valleyMist * distFog, 0.0, 1.0);
+
