@@ -13,3 +13,8 @@ uniform vec3 uCloudShadow;
 uniform vec3 uSunGlow;
 uniform vec3 uFogColor;
 uniform float uFogStart;
+uniform float uFogEnd;
+
+void main() {
+    vec4 tex = texture2D(texture0, fragTexCoord);
+    float density = tex.a * fragColor.a;
