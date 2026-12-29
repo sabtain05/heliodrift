@@ -133,3 +133,8 @@ void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt) {
         }
 
         float distPlayer = Vector3Distance(w->playerPos, c->pos);
+        if (distPlayer < c->radius * 1.15f) {
+            float imm = Clamp(1.0f - distPlayer / (c->radius * 1.15f), 0.0f, 1.0f);
+            if (imm > maxImmersion) maxImmersion = imm;
+        }
+    }
