@@ -23,3 +23,8 @@ void main() {
     vec3 viewDir = normalize(fragWorldPos - uCameraPos);
     vec3 sunD = normalize(uSunDir);
     float forwardScatter = pow(max(dot(viewDir, sunD), 0.0), 4.0);
+
+    float verticalLight = clamp((1.0 - fragTexCoord.y) * 0.72 + tex.r * 0.38, 0.0, 1.0);
+    vec3 baseCol = mix(uCloudShadow, uCloudLit, verticalLight);
+    baseCol += uSunGlow * (forwardScatter * (0.28 + (1.0 - density) * 0.45));
+
