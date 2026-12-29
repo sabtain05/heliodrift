@@ -8,3 +8,8 @@ typedef struct {
     Vector3 skyZenith;
     Vector3 skyMid;
     Vector3 skyHorizon;
+    Vector3 sunColor;
+    Vector3 sunGlow;
+    Vector3 ambient;
+    Vector3 fog;
+    Vector3 cloudLit;
