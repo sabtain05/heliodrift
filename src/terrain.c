@@ -173,3 +173,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
     m.colors = (unsigned char *)RL_CALLOC((size_t)(vCount * 4), sizeof(unsigned char));
     m.indices = (unsigned short *)RL_CALLOC((size_t)(tCount * 3), sizeof(unsigned short));
 
+    int k = 0;
+    for (int iz = 0; iz < gz - 1; iz++) {
+        for (int ix = 0; ix < gx - 1; ix++) {
+            unsigned short a = (unsigned short)(iz * gx + ix);
+            unsigned short b = (unsigned short)(iz * gx + ix + 1);
