@@ -225,3 +225,8 @@ void GameUpdate(GameWorld *w, float dt) {
         float dy = fabsf(w->playerPos.y - o->pos.y);
         float dz = fabsf(w->playerPos.z - o->pos.z);
 
+        float hitX = o->size.x * 0.45f + 1.5f;
+        float hitY = o->size.y * 0.48f + 0.8f;
+        float hitZ = o->size.z * 0.45f + 2.2f;
+
+        if (dx < hitX && dy < hitY && dz < hitZ) {
