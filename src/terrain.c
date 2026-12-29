@@ -108,3 +108,8 @@ static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
         (unsigned char)Clamp(col.y, 0.0f, 255.0f),
         (unsigned char)Clamp(col.z, 0.0f, 255.0f),
         255
+    };
+}
+
+static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload) {
+    chunk->baseWorldZ = baseWorldZ;
