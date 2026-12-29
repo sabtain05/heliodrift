@@ -118,3 +118,8 @@ static void PopulateChunkMesh(TerrainChunk *chunk, float baseWorldZ, bool upload
     float stepZ = TERRAIN_CHUNK_LEN / (float)(gz - 1);
 
     for (int iz = 0; iz < gz; iz++) {
+        float localZ = -(float)iz * stepZ;
+        float worldZ = baseWorldZ + localZ;
+        for (int ix = 0; ix < gx; ix++) {
+            int idx = iz * gx + ix;
+            float x = GridColumnX(ix);
