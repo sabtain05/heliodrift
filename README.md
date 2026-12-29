@@ -37,3 +37,4 @@ RAYLIB_WEB_DIR=/path/to/raylib/src ./build.sh
 ### Windows (PowerShell)
 
 ```powershell
+.\build.ps1 -RaylibWebDir "C:\raylib-web\src"
