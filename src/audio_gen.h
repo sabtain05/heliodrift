@@ -17,3 +17,8 @@ typedef struct {
     bool hasStartup;
     float masterFade;
     float abFade;
+    float prevSpeedKmh;
+    bool prevAfterburner;
+} GameAudio;
+
+GameAudio AudioSystemInit(void);
