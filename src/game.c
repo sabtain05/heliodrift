@@ -140,3 +140,8 @@ void GameUpdate(GameWorld *w, float dt) {
 
     if (w->state == STATE_CRASHED) {
         if (w->shakeTimer > 0.0f) w->shakeTimer -= dt;
+        w->speedKmh = Lerp(w->speedKmh, 0.0f, Clamp(dt * 2.2f, 0.0f, 1.0f));
+        w->displaySpeedKmh = Lerp(w->displaySpeedKmh, w->speedKmh, Clamp(dt * 6.0f, 0.0f, 1.0f));
+        return;
+    }
+
