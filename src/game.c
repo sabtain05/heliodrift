@@ -200,3 +200,8 @@ void GameUpdate(GameWorld *w, float dt) {
         w->playerPos.y + 3.8f - w->pitchAngle * 2.6f,
         13.2f + (w->afterburnerActive ? 1.8f : 0.0f)
     };
+    Vector3 desiredTarget = {
+        w->playerPos.x + steerX * 5.5f,
+        w->playerPos.y + 0.9f + steerY * 3.4f,
+        -52.0f
+    };
