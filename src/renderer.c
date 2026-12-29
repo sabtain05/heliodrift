@@ -48,3 +48,8 @@ GameRenderer RendererInit(void) {
     if (r.useSolarShader) {
         r.locSunDir = GetShaderLocation(r.solarShader, "uSunDir");
         r.locSunColor = GetShaderLocation(r.solarShader, "uSunColor");
+        r.locAmbientColor = GetShaderLocation(r.solarShader, "uAmbientColor");
+        r.locCamPos = GetShaderLocation(r.solarShader, "uCameraPos");
+        r.locFogColor = GetShaderLocation(r.solarShader, "uFogColor");
+        r.locFogStart = GetShaderLocation(r.solarShader, "uFogStart");
+        r.locFogEnd = GetShaderLocation(r.solarShader, "uFogEnd");
