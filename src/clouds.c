@@ -93,3 +93,8 @@ static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
     }
 
     c->pos = (Vector3){ x, y, z };
+    c->drift = (Vector3){ CloudRand(-3.2f, 3.2f), CloudRand(-0.25f, 0.25f), CloudRand(-1.5f, 1.5f) };
+    c->radius = baseRadius * 1.45f;
+
+    for (int p = 0; p < CLOUD_PUFFS_PER_CLUSTER; p++) {
+        float ang = ((float)p / (float)CLOUD_PUFFS_PER_CLUSTER) * 2.0f * PI + CloudRand(-0.35f, 0.35f);
