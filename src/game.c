@@ -55,3 +55,8 @@ void GameInit(GameWorld *w) {
     w->targetSpeedKmh = SPEED_CRUISE_KMH;
     w->displaySpeedKmh = SPEED_CRUISE_KMH;
     w->camPos = (Vector3){ 0.0f, 30.0f, 14.5f };
+    w->camTarget = (Vector3){ 0.0f, 26.0f, -45.0f };
+    w->camRoll = 0.0f;
+    TimeOfDayInit(&w->tod);
+    InitEnvironment(w);
+}
