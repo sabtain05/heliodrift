@@ -203,3 +203,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
 
 HimalayanTerrain TerrainInit(Shader terrainShader, bool useShader) {
     HimalayanTerrain t = { 0 };
+    t.shader = terrainShader;
+    t.hasShader = useShader;
+    t.lastWorldOffsetZ = 0.0f;
+
+    for (int i = 0; i < TERRAIN_CHUNKS; i++) {
