@@ -133,3 +133,8 @@ GameAudio AudioSystemInit(void) {
     }
 
     return a;
+}
+
+void AudioSystemUnlockAndStart(GameAudio *a) {
+    if (!a->initialized) return;
+    if (a->hasStartup && !IsSoundPlaying(a->startupSfx)) {
