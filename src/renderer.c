@@ -288,3 +288,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
 
             for (int i = 0; i < MAX_PARTICLES; i++) {
                 const Particle *p = &world->particles[i];
+                if (!p->active) continue;
+                Color c = p->color;
+                c.a = (unsigned char)(Clamp(p->life / p->maxLife, 0.0f, 1.0f) * 255.0f);
+                DrawCube(p->pos, p->size, p->size, p->size, c);
+            }
