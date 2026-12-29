@@ -118,3 +118,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     Color hullMid   = (Color){ 132, 140, 152, 255 };
     Color darkGrey  = (Color){ 66, 74, 86, 255 };
     Color canopyCol = (Color){ 28, 48, 76, 255 };
+    Color pafGreen  = (Color){ 24, 96, 56, 255 };
+
+    // Main fuselage
+    r->cubeModel.transform = MatrixMultiply(MatrixScale(0.76f, 0.44f, 4.75f), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullLight);
