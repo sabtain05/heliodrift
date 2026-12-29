@@ -31,3 +31,8 @@ emcc `
     "$RaylibWebDir\libraylib.a" `
     -DPLATFORM_WEB `
     -s USE_GLFW=3 `
+    -s ASYNCIFY `
+    -s TOTAL_MEMORY=67108864 `
+    -s ALLOW_MEMORY_GROWTH=1 `
+    --shell-file web/shell.html `
+    --preload-file assets/shaders
