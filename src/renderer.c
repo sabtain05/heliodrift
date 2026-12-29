@@ -33,3 +33,8 @@ GameRenderer RendererInit(void) {
     r.useSolarShader = (r.solarShader.id > 0);
 
     r.skyShader = LoadShader("assets/shaders/sky_dome.vs", "assets/shaders/sky_dome.fs");
+    r.useSkyShader = (r.skyShader.id > 0);
+
+    r.skyDomeModel = LoadModelFromMesh(GenMeshSphere(1.0f, 20, 14));
+    r.coneModel = LoadModelFromMesh(GenMeshCone(1.0f, 1.0f, 10));
+    r.cubeModel = LoadModelFromMesh(GenMeshCube(1.0f, 1.0f, 1.0f));
