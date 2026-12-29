@@ -46,3 +46,4 @@ RAYLIB_WEB_DIR=/path/to/raylib/src ./build.sh
 npx serve dist
 ```
 
+## Deploy to Vercel
