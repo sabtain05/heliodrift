@@ -10,6 +10,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Procedural 3D Atmospheric Sky Dome (`assets/shaders/sky_dome.vs`, `assets/shaders/sky_dome.fs`):** Added a 3D Rayleigh/Mie-inspired sky dome with dynamic zenith-to-horizon gradients, directional sun/moon disc and corona glow, and a twinkling 3D night starfield.
 - **Dynamic 3D Volumetric Clouds (`src/clouds.h`, `src/clouds.c`, `assets/shaders/cloud.vs`, `assets/shaders/cloud.fs`):** Implemented 3 altitude layers of multi-puff billowy clouds with procedural radial-noise textures, directional sun/moon scattering, back-to-front depth sorting, proximity fade, and fly-through atmospheric mist immersion.
 - **Live Time-of-Day HUD & Mobile Throttle Controls (`web/shell.html`, `web/styles.css`):** Added a top-left live local clock and phase badge (`MORNING`, `NOON`, `EVENING`, `NIGHT`) plus touch-device `A/B` afterburner and `BRK` airbrake buttons.
+- **Linux/CI Emscripten Build Script (`build.sh`):** Added a bash build script for reproducible WebAssembly compilation alongside `build.ps1`.
 ## [2.0.0] - 2026-12-22
 
 ### Added
