@@ -28,3 +28,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
         } else if (mode == 1) {
             // Deep afterburner exhaust crackle & roar
             lp1 += (noise - lp1) * 0.24f;
+            lp2 += (lp1 - lp2) * 0.05f;
+            float rumble = sinf(2.0f * PI * 68.0f * t) * 0.18f + sinf(2.0f * PI * 112.0f * t) * 0.10f;
+            val = lp2 * 0.85f + lp1 * 0.25f + rumble;
+        } else {
+            // Turbofan jet engine loop (exhaust + compressor turbine harmonics)
