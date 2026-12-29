@@ -19,6 +19,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Flight & Camera Integration (`src/game.c`):** Added terrain-clearance safety clamping, continuous world-offset scrolling, smoother chase camera banking roll, and live time-of-day updates every frame without reloading.
 - **WebAssembly Asset Bundle (`dist/`):** Preloaded only GLSL shaders into `dist/index.data` (7.3 KB) for faster Vercel loading and added Emscripten `< 3.1.51` GLFW callback compatibility in `src/storage.c`.
 
+### Removed
 ## [2.0.0] - 2026-12-22
 
 ### Added
