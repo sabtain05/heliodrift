@@ -163,3 +163,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
     int gz = TERRAIN_GRID_Z;
     int vCount = gx * gz;
     int tCount = (gx - 1) * (gz - 1) * 2;
+
+    Mesh m = { 0 };
+    m.vertexCount = vCount;
+    m.triangleCount = tCount;
+    m.vertices = (float *)RL_CALLOC((size_t)(vCount * 3), sizeof(float));
