@@ -78,3 +78,8 @@ static float GridColumnX(int ix) {
     float mag = fabsf(u);
     float shaped = Lerp(mag, mag * mag, 0.42f);
     return sign * shaped * (TERRAIN_WIDTH * 0.5f);
+}
+
+static Color ComputeVertexColor(float worldX, float worldZ, float y, float ny) {
+    float vx = ValleyCenterX(worldZ);
+    float distValley = fabsf(worldX - vx);
