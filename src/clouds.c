@@ -203,3 +203,8 @@ void CloudRendererDraw(const CloudRenderer *cr, const GameWorld *w, Camera3D cam
     rlDisableDepthMask();
     for (int i = 0; i < count; i++) {
         Color tint = { 255, 255, 255, (unsigned char)(Clamp(list[i].alpha, 0.0f, 1.0f) * 255.0f) };
+        DrawBillboard(cam, cr->puffTex, list[i].pos, list[i].radius * 1.95f, tint);
+    }
+    rlEnableDepthMask();
+
+    if (cr->useCloudShader) {
