@@ -22,3 +22,8 @@ typedef struct {
 } GameAudio;
 
 GameAudio AudioSystemInit(void);
+void AudioSystemUnlockAndStart(GameAudio *a);
+void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt);
+void AudioSystemUnload(GameAudio *a);
+
+#endif
