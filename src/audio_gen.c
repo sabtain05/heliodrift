@@ -183,3 +183,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
         PlaySound(a->decelSfx);
     }
     a->prevAfterburner = world->afterburnerActive;
+    a->prevSpeedKmh = world->speedKmh;
+}
+
+void AudioSystemUnload(GameAudio *a) {
+    if (!a->initialized) return;
