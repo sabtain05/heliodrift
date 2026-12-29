@@ -83,3 +83,8 @@ static void ResetCloudCluster(CloudCluster *c, float z, int layer) {
     if (layer == 0) {
         y = CloudRand(-10.0f, 12.0f);
         baseRadius = CloudRand(22.0f, 36.0f);
+    } else if (layer == 1) {
+        x = CloudRand(-155.0f, 155.0f);
+        y = CloudRand(16.0f, 56.0f);
+        baseRadius = CloudRand(15.0f, 28.0f);
+    } else {
