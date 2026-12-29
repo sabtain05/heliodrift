@@ -63,3 +63,8 @@ float TerrainSampleHeight(float worldX, float worldZ) {
 
     float outerRange = Clamp((distValley - 115.0f) / 210.0f, 0.0f, 1.0f);
     float peakHeight = (majorRidge * 128.0f + detailRidge * 26.0f) * (0.14f + corridorMask * 1.18f + outerRange * 0.65f);
+
+    float h = -28.0f + peakHeight;
+    if (distValley < 24.0f) {
+        float riverT = Clamp(1.0f - distValley / 24.0f, 0.0f, 1.0f);
+        h = Lerp(h, -29.5f, riverT * riverT * 0.88f);
