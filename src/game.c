@@ -60,3 +60,8 @@ void GameInit(GameWorld *w) {
     TimeOfDayInit(&w->tod);
     InitEnvironment(w);
 }
+
+void GameStartRun(GameWorld *w) {
+    w->state = STATE_PLAYING;
+    w->playerPos = (Vector3){ 0.0f, 26.0f, 0.0f };
+    w->playerVel = (Vector3){ 0.0f, 0.0f, 0.0f };
