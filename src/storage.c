@@ -14,3 +14,8 @@ EM_JS(int, js_poll_action, (void), {
     if (window.HelioHUD && window.HelioHUD.pollAction) {
         return window.HelioHUD.pollAction();
     }
+    return 0;
+});
+
+EM_JS(int, js_get_touch_x, (void), {
+    if (window.HelioHUD && window.HelioHUD.getTouchX) return window.HelioHUD.getTouchX();
