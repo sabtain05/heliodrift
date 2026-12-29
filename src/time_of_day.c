@@ -118,3 +118,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     Vector3 gCol = Vector3Lerp(a->sunGlow, b->sunGlow, t);
     Vector3 aCol = Vector3Lerp(a->ambient, b->ambient, t);
     Vector3 fCol = Vector3Lerp(a->fog, b->fog, t);
+    Vector3 cLit = Vector3Lerp(a->cloudLit, b->cloudLit, t);
+    Vector3 cShd = Vector3Lerp(a->cloudShadow, b->cloudShadow, t);
+    Vector3 sDir = ComputeCelestialDir(h);
+
+    tod->localHours = h;
