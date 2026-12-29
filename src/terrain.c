@@ -188,3 +188,8 @@ static void CreateChunk(TerrainChunk *chunk, float baseWorldZ, Shader shader, bo
             m.indices[k++] = d;
             m.indices[k++] = c;
         }
+    }
+
+    chunk->mesh = m;
+    PopulateChunkMesh(chunk, baseWorldZ, false);
+    UploadMesh(&chunk->mesh, true);
