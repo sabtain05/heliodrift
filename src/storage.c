@@ -59,3 +59,8 @@ EM_JS(double, js_get_local_hours, (void), {
     } catch (e) {}
     return now.getHours() + now.getMinutes() / 60.0 + now.getSeconds() / 3600.0;
 });
+#endif
+
+void BridgeUpdateHUD(const GameWorld *world) {
+#if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
+    int kmh = (int)(world->displaySpeedKmh + 0.5f);
