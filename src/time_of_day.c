@@ -148,3 +148,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
 
 void TimeOfDayInit(TimeOfDayState *tod) {
     *tod = (TimeOfDayState){ 0 };
+    tod->sunDir = (Vector3){ 0.2f, 0.5f, -0.8f };
+    float h = BridgeGetLocalHours();
+    SampleSkyAtHour(tod, h, 1.0f);
+}
+
