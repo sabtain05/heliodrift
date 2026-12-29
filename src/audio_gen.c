@@ -148,3 +148,8 @@ void AudioSystemUnlockAndStart(GameAudio *a) {
 
 void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     if (!a->initialized) return;
+
+    float targetFade = (world->state == STATE_PLAYING) ? 1.0f : (world->state == STATE_PAUSED ? 0.14f : 0.0f);
+    a->masterFade = Lerp(a->masterFade, targetFade, Clamp(dt * 3.2f, 0.0f, 1.0f));
+    a->abFade = Lerp(a->abFade, world->afterburnerActive ? 1.0f : 0.0f, Clamp(dt * 4.5f, 0.0f, 1.0f));
+
