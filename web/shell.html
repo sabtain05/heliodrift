@@ -40,3 +40,8 @@
     </div>
 
     <script>
+        window.HelioHUD = (function () {
+            var pendingAction = 0;
+            var touchX = 0, touchY = 0, touchThrottle = 0;
+            var debugHour = null;
+            var phases = ["MORNING", "NOON", "EVENING", "NIGHT"];
