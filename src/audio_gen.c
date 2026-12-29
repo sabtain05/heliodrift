@@ -48,3 +48,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
         data[i] = (short)(Clamp(val * (0.85f + 0.15f * env), -1.0f, 1.0f) * 29000.0f);
     }
 
+    Wave w = { 0 };
+    w.frameCount = (unsigned int)frames;
+    w.sampleRate = (unsigned int)sampleRate;
+    w.sampleSize = 16;
+    w.channels = 1;
