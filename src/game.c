@@ -125,3 +125,8 @@ void GameUpdate(GameWorld *w, float dt) {
         p->pos = Vector3Add(p->pos, Vector3Scale(p->vel, dt));
         p->pos.z += moveZ * 0.4f;
     }
+
+    if (w->state == STATE_TITLE) {
+        w->bankAngle = sinf(w->elapsed * 0.75f) * 0.24f;
+        w->pitchAngle = cosf(w->elapsed * 0.55f) * 0.06f;
+        w->yawAngle = -w->bankAngle * 0.18f;
