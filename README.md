@@ -56,3 +56,4 @@ vercel --prod
 
 ## License
 
+MIT
