@@ -53,3 +53,8 @@ float TerrainSampleHeight(float worldX, float worldZ) {
     float distValley = fabsf(worldX - vx);
 
     float warpX = (ValueNoise2D(worldX * 0.006f + 11.3f, worldZ * 0.006f - 4.7f) - 0.5f) * 38.0f;
+    float warpZ = (ValueNoise2D(worldX * 0.006f - 8.1f, worldZ * 0.006f + 19.2f) - 0.5f) * 38.0f;
+
+    float majorRidge = RidgedFBM((worldX + warpX) * 0.0068f, (worldZ + warpZ) * 0.0068f);
+    float detailRidge = RidgedFBM(worldX * 0.022f + 5.1f, worldZ * 0.022f - 3.4f);
+
