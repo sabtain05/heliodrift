@@ -4,3 +4,8 @@
 #if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
 #include <emscripten/emscripten.h>
 
+EM_JS(void, js_update_hud, (int kmh, int altMeters, int state, int afterburner, int hour, int minute, int phase), {
+    if (window.HelioHUD && window.HelioHUD.update) {
+        window.HelioHUD.update(kmh, altMeters, state, afterburner, hour, minute, phase);
+    }
+});
