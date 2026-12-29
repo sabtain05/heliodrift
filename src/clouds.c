@@ -23,3 +23,8 @@ static float CloudHash(int x, int y) {
 
 static float CloudNoise(float x, float y) {
     int ix = (int)floorf(x);
+    int iy = (int)floorf(y);
+    float fx = x - (float)ix;
+    float fy = y - (float)iy;
+    float u = fx * fx * (3.0f - 2.0f * fx);
+    float v = fy * fy * (3.0f - 2.0f * fy);
