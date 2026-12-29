@@ -143,3 +143,8 @@ void AudioSystemUnlockAndStart(GameAudio *a) {
     }
     if (!IsSoundPlaying(a->engineLoop)) PlaySound(a->engineLoop);
     if (!IsSoundPlaying(a->afterburnerLoop)) PlaySound(a->afterburnerLoop);
+    if (!IsSoundPlaying(a->windLoop)) PlaySound(a->windLoop);
+}
+
+void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
+    if (!a->initialized) return;
