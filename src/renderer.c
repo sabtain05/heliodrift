@@ -78,3 +78,8 @@ GameRenderer RendererInit(void) {
     InitStarfield(r.stars);
 
     return r;
+}
+
+static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
+    if (r->useSkyShader) {
+        SetShaderValue(r->skyShader, r->locSkyZenith, &world->tod.skyZenith, SHADER_UNIFORM_VEC3);
