@@ -53,3 +53,8 @@ GameRenderer RendererInit(void) {
         r.locFogColor = GetShaderLocation(r.solarShader, "uFogColor");
         r.locFogStart = GetShaderLocation(r.solarShader, "uFogStart");
         r.locFogEnd = GetShaderLocation(r.solarShader, "uFogEnd");
+        r.locSunIntensity = GetShaderLocation(r.solarShader, "uSunIntensity");
+        r.locTime = GetShaderLocation(r.solarShader, "uTime");
+
+        r.coneModel.materials[0].shader = r.solarShader;
+        r.cubeModel.materials[0].shader = r.solarShader;
