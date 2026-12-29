@@ -293,3 +293,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 c.a = (unsigned char)(Clamp(p->life / p->maxLife, 0.0f, 1.0f) * 255.0f);
                 DrawCube(p->pos, p->size, p->size, p->size, c);
             }
+        EndMode3D();
+
+        // Atmospheric mist veil when flying directly inside a dense cloud formation
+        if (world->cloudImmersion > 0.02f) {
+            Color mist = {
