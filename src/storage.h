@@ -8,5 +8,6 @@ int BridgePollAction(void);
 int BridgeGetTouchX(void);
 int BridgeGetTouchY(void);
 int BridgeGetTouchThrottle(void);
+float BridgeGetLocalHours(void);
 
 #endif
