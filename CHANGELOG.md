@@ -20,6 +20,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **WebAssembly Asset Bundle (`dist/`):** Preloaded only GLSL shaders into `dist/index.data` (7.3 KB) for faster Vercel loading and added Emscripten `< 3.1.51` GLFW callback compatibility in `src/storage.c`.
 
 ### Removed
+- Removed all static 2D background sky image rendering (`DrawTextureCover`, `bg_*.png` runtime loading) and the manual `B`-key sky backdrop switcher.
 ## [2.0.0] - 2026-12-22
 
 ### Added
