@@ -128,3 +128,8 @@ void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt) {
         c->pos.x += c->drift.x * dt;
         c->pos.y += c->drift.y * dt;
 
+        if (c->pos.z > 85.0f) {
+            ResetCloudCluster(c, -CloudRand(580.0f, 700.0f), c->layer);
+        }
+
+        float distPlayer = Vector3Distance(w->playerPos, c->pos);
