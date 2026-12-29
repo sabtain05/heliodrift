@@ -22,6 +22,7 @@ All notable changes to HELIODRIFT are documented in this file.
 ### Removed
 - Removed all static 2D background sky image rendering (`DrawTextureCover`, `bg_*.png` runtime loading) and the manual `B`-key sky backdrop switcher.
 - Removed static cone mountain peak arrays (`MountainPeak`) in favor of continuous 3D Himalayan terrain chunks.
+
 ## [2.0.0] - 2026-12-22
 
 ### Added
