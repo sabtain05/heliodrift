@@ -13,6 +13,7 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Linux/CI Emscripten Build Script (`build.sh`):** Added a bash build script for reproducible WebAssembly compilation alongside `build.ps1`.
 
 ### Changed
+- **JF-17 Thunder Visual Detail (`src/renderer.c`):** Refined PAF gunmetal-grey livery contrast, added a nose pitot probe, centerline drop tank, PAF tail crest accent, and dusk/night navigation lights (red port wingtip, green starboard wingtip, and white tail strobe).
 ## [2.0.0] - 2026-12-22
 
 ### Added
