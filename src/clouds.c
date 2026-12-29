@@ -138,3 +138,8 @@ void CloudsUpdateWorld(GameWorld *w, float moveZ, float dt) {
             if (imm > maxImmersion) maxImmersion = imm;
         }
     }
+
+    w->cloudImmersion = Lerp(w->cloudImmersion, maxImmersion, Clamp(dt * 4.5f, 0.0f, 1.0f));
+}
+
+CloudRenderer CloudRendererInit(void) {
