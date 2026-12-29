@@ -12,3 +12,4 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
   - **Evening (16:00–18:59):** Golden-hour amber/orange horizon, warm sunset cloud illumination, and dramatic mountain shadows.
   - **Night (19:00–04:59):** Deep navy sky, moonlight, twinkling 3D starfield, dark Himalayan silhouettes, and glowing aircraft navigation lights.
 - **Dynamic 3D Volumetric Clouds:** Three altitude layers of multi-puff billowy clouds (`src/clouds.c`, `assets/shaders/cloud.fs`) with procedural radial-noise textures, directional sun/moon scattering, back-to-front depth sorting, and atmospheric mist immersion when flying through cloud formations.
+- **Cinematic Chase Camera & Flight Physics:** Smooth third-person chase camera with banking roll, pitch response, dynamic afterburner FOV, terrain-clearance safety clamping, and endless aviation obstacle dodging.
