@@ -48,3 +48,4 @@ npx serve dist
 
 ## Deploy to Vercel
 
+`vercel.json` serves the compiled WebAssembly bundle directly from `dist/`:
