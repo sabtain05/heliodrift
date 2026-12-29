@@ -98,3 +98,8 @@ static void SampleSkyAtHour(TimeOfDayState *tod, float h, float blend) {
     while (h >= 24.0f) h -= 24.0f;
 
     int idx = 0;
+    for (int i = 0; i < SKY_KEY_COUNT - 1; i++) {
+        if (h >= SKY_KEYS[i].hour && h <= SKY_KEYS[i + 1].hour) {
+            idx = i;
+            break;
+        }
