@@ -35,3 +35,8 @@ static void SpawnExplosion(GameWorld *w, Vector3 origin) {
         p->size = RandRange(0.45f, 1.35f);
         p->color = (i % 2 == 0) ? COLOR_HAZARD_AMBER : COLOR_HAZARD_RED;
     }
+}
+
+static void InitEnvironment(GameWorld *w) {
+    CloudsInitWorld(w);
+    for (int i = 0; i < MAX_OBSTACLES; i++) {
