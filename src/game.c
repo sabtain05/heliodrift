@@ -374,6 +374,9 @@ void GameUpdate(GameWorld *w, float dt) {
         }
 
         if (dist < 3.25f) {
+            m->active = false;
+            TriggerCrash(w, CRASH_MISSILE);
+            return;
         }
     }
 }
