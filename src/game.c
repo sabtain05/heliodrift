@@ -372,5 +372,8 @@ void GameUpdate(GameWorld *w, float dt) {
             float alert = Clamp(1.15f - dist / 340.0f, 0.25f, 1.0f);
             if (alert > maxAlert) maxAlert = alert;
         }
+
+        if (dist < 3.25f) {
+        }
     }
 }
