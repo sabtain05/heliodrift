@@ -126,6 +126,9 @@
                         flareEl.className = flareReady ? "hud-flare ready" : "hud-flare";
                     }
                     if (warnEl) {
+                        if (state === 1 && (warnFlags & 2)) {
+                            warnEl.textContent = "MISSILE LOCK • DEPLOY FLARES";
+                            warnEl.className = "hud-warn missile";
                     }
                     if (state === 1) {
                         overlay.classList.add("hidden");
