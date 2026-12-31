@@ -121,6 +121,9 @@
                         var mm = (minute < 10 ? "0" : "") + minute;
                         clockEl.textContent = hh + ":" + mm;
                     }
+                    if (flareEl) {
+                        flareEl.textContent = flareReady ? "FLARES READY [F]" : "FLARES RELOADING";
+                    }
                     if (state === 1) {
                         overlay.classList.add("hidden");
                     } else if (state === 2) {
