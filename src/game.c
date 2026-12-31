@@ -201,7 +201,7 @@ void GameUpdate(GameWorld *w, float dt) {
             continue;
         }
         p->pos = Vector3Add(p->pos, Vector3Scale(p->vel, dt));
-        p->pos.z += moveZ * 0.4f;
+        p->pos.z += moveZ * 0.48f;
     }
 
     if (w->state == STATE_TITLE) {
