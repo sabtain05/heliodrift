@@ -332,6 +332,9 @@ void GameUpdate(GameWorld *w, float dt) {
             f->active = false;
             continue;
         }
+        f->vel.y -= 9.5f * dt;
+        f->pos = Vector3Add(f->pos, Vector3Scale(f->vel, dt));
+        f->pos.z += moveZ * 0.08f;
 
         float dx = fabsf(w->playerPos.x - o->pos.x);
         float dy = fabsf(w->playerPos.y - o->pos.y);
