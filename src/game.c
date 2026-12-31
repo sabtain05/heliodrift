@@ -21,6 +21,7 @@ static void SpawnParticle(GameWorld *w, Vector3 pos, Vector3 vel, float maxLife,
         p->life = maxLife;
         p->size = size;
         p->color = color;
+        return;
     }
 }
 
