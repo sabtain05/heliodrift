@@ -73,9 +73,6 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     }
 
     return BuildSoundFromSamples(data, frames, sampleRate);
-    Sound s = LoadSoundFromWave(w);
-    UnloadWave(w);
-    return s;
 }
 
 static Sound CreateTransitionSfx(bool isAccel) {
