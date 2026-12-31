@@ -129,6 +129,9 @@ static Sound CreateFlarePopSfx(void) {
         float noise = ((float)(seed & 0xFFFF) / 32768.0f) - 1.0f;
         lp += (noise - lp) * 0.22f;
         float pop = expf(-u * 14.0f) * sinf(2.0f * PI * 190.0f * ((float)i / (float)sampleRate));
+        float hiss = (noise - lp) * expf(-u * 4.5f) * 0.55f;
+        data[i] = (short)(Clamp(pop * 0.75f + hiss, -1.0f, 1.0f) * 29000.0f);
+    }
 }
 
 GameAudio AudioSystemInit(void) {
