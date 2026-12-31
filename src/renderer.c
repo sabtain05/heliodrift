@@ -329,6 +329,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 DrawSphere(f->pos, 0.72f * fade, (Color){ 255, 168, 48, (unsigned char)(fade * 175.0f) });
                 DrawSphere(f->pos, 0.34f * fade, (Color){ 255, 252, 226, (unsigned char)(fade * 255.0f) });
             }
+            rlEnableDepthMask();
+
             // Dynamic 3D multi-layered volumetric clouds (surround & obscure aircraft naturally)
             CloudRendererDraw(&r->clouds, world, cam);
 
