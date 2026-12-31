@@ -345,9 +345,9 @@ void GameUpdate(GameWorld *w, float dt) {
         w->missileSpawnTimer = Lerp(3.8f, 1.95f, w->difficulty) + RandRange(0.0f, 1.1f);
     }
 
-        float hitX = o->size.x * 0.45f + 1.5f;
-        float hitY = o->size.y * 0.48f + 0.8f;
-        float hitZ = o->size.z * 0.45f + 2.2f;
+    float maxAlert = 0.0f;
+    for (int i = 0; i < MAX_MISSILES; i++) {
+        SamMissile *m = &w->missiles[i];
 
         if (dx < hitX && dy < hitY && dz < hitZ) {
             w->state = STATE_CRASHED;
