@@ -47,6 +47,9 @@ static void TriggerCrash(GameWorld *w, CrashReason reason) {
     w->missileAlert = 0.0f;
     SpawnExplosion(w, w->playerPos);
 }
+
+static void SpawnSamMissile(GameWorld *w) {
+    for (int i = 0; i < MAX_MISSILES; i++) {
     }
 }
 
