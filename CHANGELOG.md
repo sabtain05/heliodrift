@@ -10,6 +10,9 @@ All notable changes to HELIODRIFT are documented in this file.
 - **Wingtip Condensation Vortices & JF-17 Airframe Polish (`src/game.c`, `src/renderer.c`):** Added high-G wingtip condensation trails, twin ventral stability strakes, and refined compact aviation navigation strobes.
 - **Authentic Crash Diagnostics (`src/types.h`, `src/storage.c`, `web/shell.html`):** Displays tactical crash causes (`TERRAIN IMPACT (CFIT)` or `SAM INTERCEPTED`) on sortie loss.
 
+### Changed
+- **44.1 kHz Multi-Band Fighter Jet & Cockpit Audio (`src/audio_gen.h`, `src/audio_gen.c`):** Upgraded audio synthesis to 44.1 kHz with separate RD-93 style turbofan exhaust, high-pressure N2 compressor whine, deep sub-bass afterburner roar, canopy slipstream wind, pulsed RWR missile lock warnings, GPWS terrain beeps, flare ejection pops, and impact boom SFX.
+
 
 ## [3.0.0] - 2026-12-29
 
