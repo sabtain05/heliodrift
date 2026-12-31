@@ -253,8 +253,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     SetSoundPitch(a->turbineWhineLoop, 0.72f + speedNorm * 0.85f);
     SetSoundVolume(a->turbineWhineLoop, (0.09f + speedNorm * 0.14f) * a->masterFade);
 
-    SetSoundPitch(a->windLoop, 0.82f + speedNorm * 0.60f);
-    SetSoundVolume(a->windLoop, (0.14f + speedNorm * 0.40f + world->cloudImmersion * 0.12f) * a->masterFade);
+    SetSoundPitch(a->afterburnerLoop, 0.86f + speedNorm * 0.36f);
+    SetSoundVolume(a->afterburnerLoop, 0.44f * a->abFade * a->masterFade);
 
     if (world->afterburnerActive && !a->prevAfterburner && a->hasAccel) {
         SetSoundVolume(a->accelSfx, 0.48f * a->masterFade);
