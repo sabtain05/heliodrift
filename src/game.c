@@ -95,6 +95,9 @@ static void DeployCounterFlares(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
         if (!m->active || !m->tracking) continue;
+        if (m->pos.z > -290.0f && m->pos.z < 12.0f) {
+            m->tracking = false;
+            m->decoyed = true;
     }
 }
 
