@@ -148,6 +148,9 @@ void GameStartRun(GameWorld *w) {
     w->difficulty = 0.0f;
     w->shakeTimer = 0.0f;
     w->cloudImmersion = 0.0f;
+    w->terrainWarning = 0.0f;
+    w->missileAlert = 0.0f;
+    w->flareCooldown = 0.0f;
     w->afterburnerActive = false;
 
     InitEnvironment(w);
