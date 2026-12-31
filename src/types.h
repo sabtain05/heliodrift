@@ -55,7 +55,7 @@ typedef struct {
     bool tracking;
     bool decoyed;
     bool active;
-} Obstacle;
+} SamMissile;
 
 typedef struct {
     Vector3 offset;
