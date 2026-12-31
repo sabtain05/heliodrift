@@ -99,9 +99,9 @@ static Sound CreateTransitionSfx(bool isAccel) {
     return BuildSoundFromSamples(data, frames, sampleRate);
 }
 
-    Sound s = LoadSoundFromWave(w);
-    UnloadWave(w);
-    return s;
+static Sound CreateCockpitTone(float freqA, float freqB, float durationSec) {
+    const int sampleRate = 44100;
+    const int frames = (int)(sampleRate * durationSec);
 }
 
 GameAudio AudioSystemInit(void) {
