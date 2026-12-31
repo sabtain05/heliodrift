@@ -108,6 +108,9 @@ static Sound CreateCockpitTone(float freqA, float freqB, float durationSec) {
         float u = (float)i / (float)frames;
         float t = (float)i / (float)sampleRate;
         float f = (u < 0.5f) ? freqA : freqB;
+        float env = (u < 0.08f) ? (u / 0.08f) : ((u > 0.85f) ? ((1.0f - u) / 0.15f) : 1.0f);
+        float tone = sinf(2.0f * PI * f * t) * 0.65f + sinf(2.0f * PI * f * 2.0f * t) * 0.18f;
+        data[i] = (short)(Clamp(tone * env * 0.55f, -1.0f, 1.0f) * 28000.0f);
 }
 
 GameAudio AudioSystemInit(void) {
