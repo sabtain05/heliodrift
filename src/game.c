@@ -326,6 +326,9 @@ void GameUpdate(GameWorld *w, float dt) {
     // Update countermeasure flares
     for (int i = 0; i < MAX_FLARES; i++) {
         CounterFlare *f = &w->flares[i];
+        if (!f->active) continue;
+        f->life -= dt;
+        if (f->life <= 0.0f) {
             continue;
         }
 
