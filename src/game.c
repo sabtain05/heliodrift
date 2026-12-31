@@ -279,6 +279,9 @@ void GameUpdate(GameWorld *w, float dt) {
 
     // Wingtip condensation vortices during high-G turns or afterburner flight
     w->trailTimer -= dt;
+    if (w->trailTimer <= 0.0f && (fabsf(w->bankAngle) > 0.24f || w->afterburnerActive)) {
+        w->trailTimer = 0.032f;
+        Matrix rot = MatrixRotateXYZ((Vector3){ w->pitchAngle, w->yawAngle, w->bankAngle });
 
     // Smooth cinematic third-person chase camera
     Vector3 desiredCamPos = {
