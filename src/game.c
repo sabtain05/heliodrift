@@ -335,6 +335,8 @@ void GameUpdate(GameWorld *w, float dt) {
         f->vel.y -= 9.5f * dt;
         f->pos = Vector3Add(f->pos, Vector3Scale(f->vel, dt));
         f->pos.z += moveZ * 0.08f;
+        SpawnParticle(w, f->pos, (Vector3){ RandRange(-1.5f, 1.5f), RandRange(-1.5f, 1.5f), 4.0f }, 0.28f, 0.36f, (Color){ 255, 226, 150, 175 });
+    }
 
         float dx = fabsf(w->playerPos.x - o->pos.x);
         float dy = fabsf(w->playerPos.y - o->pos.y);
