@@ -92,7 +92,7 @@ static Sound CreateTransitionSfx(bool isAccel) {
         float freq = isAccel ? Lerp(420.0f, 1450.0f, u) : Lerp(1280.0f, 340.0f, u);
         phase += 2.0f * PI * freq / (float)sampleRate;
         float env = sinf(u * PI);
-        float val = (lp * 0.55f + sinf(phase) * 0.22f) * env;
+        float val = (lp * 0.52f + sinf(phase) * 0.14f) * env;
         data[i] = (short)(Clamp(val, -1.0f, 1.0f) * 26000.0f);
     }
 
