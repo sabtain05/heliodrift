@@ -99,6 +99,7 @@ typedef struct {
 
 typedef struct {
     GameState state;
+    CrashReason crashReason;
     Vector3 playerPos;
     Vector3 playerVel;
     float speedKmh;
