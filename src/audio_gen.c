@@ -55,9 +55,9 @@ static Sound CreateSynthesizedJetLoop(int mode) {
                         + sinf(2.0f * PI * 2480.0f * t) * 0.04f;
             val = whine + (noise - lp1) * 0.04f;
         } else {
-            // Turbofan jet engine loop (exhaust + compressor turbine harmonics)
-            lp1 += (noise - lp1) * 0.15f;
-            lp2 += (lp1 - lp2) * 0.07f;
+            // Core RD-93 style turbofan jet exhaust + N1 fan blade harmonics
+            lp1 += (noise - lp1) * 0.16f;
+            lp2 += (lp1 - lp2) * 0.055f;
             float turbine = sinf(2.0f * PI * 165.0f * t) * 0.12f
                           + sinf(2.0f * PI * 330.0f * t) * 0.07f
                           + sinf(2.0f * PI * 660.0f * t) * 0.03f;
