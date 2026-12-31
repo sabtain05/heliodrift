@@ -239,9 +239,9 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
         unsigned char sa = (unsigned char)(Clamp(navLight * strobe, 0.0f, 1.0f) * 255.0f);
         Vector3 portTip = Vector3Transform((Vector3){ -2.62f, -0.02f, 0.82f }, base);
         Vector3 stbdTip = Vector3Transform((Vector3){  2.62f, -0.02f, 0.82f }, base);
-        Vector3 tailTop = Vector3Transform((Vector3){  0.00f,  1.52f, 1.92f }, base);
-        DrawSphere(portTip, 0.15f + navLight * 0.08f, (Color){ 255, 48, 48, a });
-        DrawSphere(stbdTip, 0.15f + navLight * 0.08f, (Color){ 48, 255, 112, a });
+        Vector3 tailTop = Vector3Transform((Vector3){  0.00f,  1.50f, 1.92f }, base);
+        DrawSphere(portTip, 0.075f, (Color){ 255, 52, 52, a });
+        DrawSphere(stbdTip, 0.075f, (Color){ 52, 255, 118, a });
         DrawSphere(tailTop, 0.14f + navLight * 0.08f, (Color){ 245, 250, 255, sa });
     }
     rlEnableDepthMask();
