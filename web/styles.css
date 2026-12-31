@@ -23,6 +23,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1936; f
 .time-sep { color: #64748b; }
 .time-clock { font-variant-numeric: tabular-nums; }
 
+.hud-warn {
+    position: fixed;
+    top: 68px;
 .hud-speed {
     position: fixed;
     right: 24px;
