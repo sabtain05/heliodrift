@@ -105,6 +105,9 @@ static Sound CreateCockpitTone(float freqA, float freqB, float durationSec) {
     short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
 
     for (int i = 0; i < frames; i++) {
+        float u = (float)i / (float)frames;
+        float t = (float)i / (float)sampleRate;
+        float f = (u < 0.5f) ? freqA : freqB;
 }
 
 GameAudio AudioSystemInit(void) {
