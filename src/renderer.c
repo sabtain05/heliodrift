@@ -155,7 +155,7 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     Color hullLight = (Color){ 134, 144, 156, 255 };
     Color hullMid   = (Color){ 96, 106, 118, 255 };
     Color darkGrey  = (Color){ 52, 60, 72, 255 };
-    Color canopyCol = (Color){ 28, 48, 76, 255 };
+    Color canopyCol = (Color){ 24, 44, 72, 255 };
     Color pafGreen  = (Color){ 24, 96, 56, 255 };
 
     // Main fuselage
