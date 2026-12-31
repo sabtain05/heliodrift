@@ -92,6 +92,9 @@ static void DeployCounterFlares(GameWorld *w) {
     }
 
     // Break radar/IR lock on nearby approaching missiles
+    for (int i = 0; i < MAX_MISSILES; i++) {
+        SamMissile *m = &w->missiles[i];
+        if (!m->active || !m->tracking) continue;
     }
 }
 
