@@ -156,6 +156,7 @@ static Sound CreateCrashBoomSfx(void) {
         data[i] = (short)(Clamp(boom * 0.75f + debris * 0.70f, -1.0f, 1.0f) * 31000.0f);
     }
 
+    return BuildSoundFromSamples(data, frames, sampleRate);
 }
 
 GameAudio AudioSystemInit(void) {
