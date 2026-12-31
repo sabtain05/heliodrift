@@ -351,9 +351,9 @@ void GameUpdate(GameWorld *w, float dt) {
         if (!m->active) continue;
         m->age += dt;
 
-        if (dx < hitX && dy < hitY && dz < hitZ) {
-            w->state = STATE_CRASHED;
-            w->shakeTimer = 0.65f;
+        if (m->tracking && m->pos.z < -26.0f) {
+            Vector3 desired = Vector3Normalize(Vector3Subtract(w->playerPos, m->pos));
+            float speed = Vector3Length(m->vel);
             SpawnExplosion(w, w->playerPos);
             break;
         }
