@@ -43,8 +43,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             // Afterburner reheat roar: deep sub-bass rumble + crackling supersonic exhaust
             lp1 += (noise - lp1) * 0.28f;
             lp2 += (lp1 - lp2) * 0.045f;
-            float rumble = sinf(2.0f * PI * 68.0f * t) * 0.18f + sinf(2.0f * PI * 112.0f * t) * 0.10f;
-            val = lp2 * 0.85f + lp1 * 0.25f + rumble;
+            lp3 += (noise - lp3) * 0.018f;
+            float flutter = 0.85f + 0.15f * sinf(2.0f * PI * 24.0f * t);
         } else {
             // Turbofan jet engine loop (exhaust + compressor turbine harmonics)
             lp1 += (noise - lp1) * 0.15f;
