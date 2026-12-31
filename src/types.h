@@ -128,7 +128,7 @@ typedef struct {
     float camRoll;
 
     TimeOfDayState tod;
-    Obstacle obstacles[MAX_OBSTACLES];
+    SamMissile missiles[MAX_MISSILES];
     CloudCluster clouds[MAX_CLOUD_CLUSTERS];
     Particle particles[MAX_PARTICLES];
 } GameWorld;
