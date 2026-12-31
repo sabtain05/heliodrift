@@ -366,5 +366,8 @@ void GameUpdate(GameWorld *w, float dt) {
         if (((int)(m->age * 45.0f) % 2) == 0) {
             SpawnParticle(w, m->pos, (Vector3){ RandRange(-1.2f, 1.2f), RandRange(-1.2f, 1.2f), 2.0f }, 0.42f, 0.55f, (Color){ 228, 232, 240, 165 });
         }
+
+        float dist = Vector3Distance(w->playerPos, m->pos);
+        }
     }
 }
