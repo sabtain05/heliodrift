@@ -368,6 +368,9 @@ void GameUpdate(GameWorld *w, float dt) {
         }
 
         float dist = Vector3Distance(w->playerPos, m->pos);
+        if (m->tracking && m->pos.z < 6.0f) {
+            float alert = Clamp(1.15f - dist / 340.0f, 0.25f, 1.0f);
+            if (alert > maxAlert) maxAlert = alert;
         }
     }
 }
