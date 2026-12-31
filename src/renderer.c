@@ -334,6 +334,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
             // Dynamic 3D multi-layered volumetric clouds (surround & obscure aircraft naturally)
             CloudRendererDraw(&r->clouds, world, cam);
 
+            // Smoke trails, wingtip vortices, and crash debris particles
+            rlDisableDepthMask();
             for (int i = 0; i < MAX_PARTICLES; i++) {
                 const Particle *p = &world->particles[i];
                 if (!p->active) continue;
