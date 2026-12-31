@@ -293,6 +293,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
             a->gpwsTimer = Lerp(0.55f, 0.22f, world->terrainWarning);
         }
     } else {
+        a->gpwsTimer = 0.0f;
+    }
+
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
