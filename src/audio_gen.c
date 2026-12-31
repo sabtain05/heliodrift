@@ -98,7 +98,6 @@ static Sound CreateTransitionSfx(bool isAccel) {
 
     return BuildSoundFromSamples(data, frames, sampleRate);
 }
-    w.data = data;
 
     Sound s = LoadSoundFromWave(w);
     UnloadWave(w);
