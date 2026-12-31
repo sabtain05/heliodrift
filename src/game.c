@@ -362,6 +362,9 @@ void GameUpdate(GameWorld *w, float dt) {
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
         m->pos.z += moveZ * 0.35f;
 
+        // Missile rocket smoke trail
+        if (((int)(m->age * 45.0f) % 2) == 0) {
+            SpawnParticle(w, m->pos, (Vector3){ RandRange(-1.2f, 1.2f), RandRange(-1.2f, 1.2f), 2.0f }, 0.42f, 0.55f, (Color){ 228, 232, 240, 165 });
         }
     }
 }
