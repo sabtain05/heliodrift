@@ -114,6 +114,9 @@ typedef struct {
     float shakeTimer;
     float difficulty;
     float cloudImmersion;
+    float terrainWarning;
+    float missileAlert;
+    float flareCooldown;
     bool afterburnerActive;
 
     Vector3 camPos;
