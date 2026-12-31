@@ -196,6 +196,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.05f, 0.24f, 0.82f), MatrixTranslate(-0.34f, -0.24f, 1.55f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, darkGrey);
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.05f, 0.24f, 0.82f), MatrixTranslate(0.34f, -0.24f, 1.55f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, darkGrey);
+
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.10f, 0.10f, 1.65f), MatrixTranslate(-2.60f, -0.03f, 0.78f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, darkGrey);
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.10f, 0.10f, 1.65f), MatrixTranslate(2.60f, -0.03f, 0.78f)), base);
