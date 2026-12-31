@@ -73,7 +73,7 @@ void BridgeUpdateHUD(const GameWorld *world) {
 #if defined(PLATFORM_WEB) || defined(__EMSCRIPTEN__)
     int kmh = (int)(world->displaySpeedKmh + 0.5f);
     int alt = 3200 + (int)(world->playerPos.y * 68.0f);
-    js_update_hud(kmh, alt, (int)world->state, world->afterburnerActive ? 1 : 0, world->tod.hour, world->tod.minute, (int)world->tod.phase);
+    int warnFlags = 0;
 #else
     (void)world;
 #endif
