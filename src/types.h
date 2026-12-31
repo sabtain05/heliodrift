@@ -59,6 +59,9 @@ typedef struct {
 
 typedef struct {
     Vector3 pos;
+    Vector3 vel;
+    float life;
+    float maxLife;
 
 typedef struct {
     Vector3 offset;
