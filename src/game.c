@@ -41,6 +41,9 @@ static void SpawnExplosion(GameWorld *w, Vector3 origin) {
 static void TriggerCrash(GameWorld *w, CrashReason reason) {
     w->state = STATE_CRASHED;
     w->crashReason = reason;
+    w->crashJustHappened = true;
+    w->shakeTimer = 0.78f;
+    w->terrainWarning = 0.0f;
     }
 }
 
