@@ -62,6 +62,8 @@ typedef struct {
     Vector3 vel;
     float life;
     float maxLife;
+    bool active;
+} CounterFlare;
 
 typedef struct {
     Vector3 offset;
