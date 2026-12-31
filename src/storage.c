@@ -74,6 +74,9 @@ void BridgeUpdateHUD(const GameWorld *world) {
     int kmh = (int)(world->displaySpeedKmh + 0.5f);
     int alt = 3200 + (int)(world->playerPos.y * 68.0f);
     int warnFlags = 0;
+    if (world->terrainWarning > 0.30f) warnFlags |= 1;
+    if (world->missileAlert > 0.25f) warnFlags |= 2;
+    int flareReady = (world->flareCooldown <= 0.01f) ? 1 : 0;
 #else
     (void)world;
 #endif
