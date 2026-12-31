@@ -10,6 +10,9 @@ static Sound BuildSoundFromSamples(short *data, int frames, int sampleRate) {
     w.sampleSize = 16;
     w.channels = 1;
     w.data = data;
+    Sound s = LoadSoundFromWave(w);
+    UnloadWave(w);
+    return s;
 static Sound CreateSynthesizedJetLoop(int mode) {
     const int sampleRate = 22050;
     const int frames = sampleRate * 2;
