@@ -38,6 +38,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1936; f
     animation: warnPulse 0.45s ease-in-out infinite alternate;
 }
 .hud-warn.hidden { display: none; }
+.hud-warn.missile {
+    background: rgba(127, 29, 29, 0.82);
+    border: 1px solid rgba(248, 113, 113, 0.85);
 .hud-speed {
     position: fixed;
     right: 24px;
