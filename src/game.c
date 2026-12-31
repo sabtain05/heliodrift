@@ -356,6 +356,9 @@ void GameUpdate(GameWorld *w, float dt) {
             float speed = Vector3Length(m->vel);
             Vector3 curDir = Vector3Normalize(m->vel);
             Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * m->turnRate, 0.0f, 1.0f)));
+            m->vel = Vector3Scale(nextDir, speed);
+        }
+
         }
     }
 }
