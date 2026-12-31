@@ -58,6 +58,9 @@ typedef struct {
 } SamMissile;
 
 typedef struct {
+    Vector3 pos;
+
+typedef struct {
     Vector3 offset;
     float radius;
     float alpha;
