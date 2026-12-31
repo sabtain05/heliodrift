@@ -234,8 +234,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
 
     // Compact, crisp aviation navigation lights (stronger at dusk/night)
     if (navLight > 0.05f) {
-        float strobe = (sinf(t * 8.5f) > 0.55f) ? 1.0f : 0.25f;
-        unsigned char a = (unsigned char)(Clamp(navLight * 0.95f, 0.0f, 1.0f) * 255.0f);
+        float strobe = (sinf(t * 8.5f) > 0.62f) ? 1.0f : 0.22f;
+        unsigned char a = (unsigned char)(Clamp(navLight * 0.92f, 0.0f, 1.0f) * 255.0f);
         unsigned char sa = (unsigned char)(Clamp(navLight * strobe, 0.0f, 1.0f) * 255.0f);
         Vector3 portTip = Vector3Transform((Vector3){ -2.62f, -0.02f, 0.82f }, base);
         Vector3 stbdTip = Vector3Transform((Vector3){  2.62f, -0.02f, 0.82f }, base);
