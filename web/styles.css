@@ -32,6 +32,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1936; f
     border-radius: 4px;
     font-size: 12px;
     font-weight: 800;
+    letter-spacing: 0.18em;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
 .hud-speed {
     position: fixed;
     right: 24px;
