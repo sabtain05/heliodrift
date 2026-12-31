@@ -135,6 +135,9 @@ static Sound CreateFlarePopSfx(void) {
 
     return BuildSoundFromSamples(data, frames, sampleRate);
 }
+
+static Sound CreateCrashBoomSfx(void) {
+    const int sampleRate = 44100;
 }
 
 GameAudio AudioSystemInit(void) {
