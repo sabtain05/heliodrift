@@ -260,7 +260,7 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     SetSoundVolume(a->windLoop, (0.14f + speedNorm * 0.36f + bankLoad * 0.10f + world->cloudImmersion * 0.14f) * a->masterFade);
 
     if (world->afterburnerActive && !a->prevAfterburner && a->hasAccel) {
-        SetSoundVolume(a->accelSfx, 0.48f * a->masterFade);
+        SetSoundVolume(a->accelSfx, 0.45f * a->masterFade);
         PlaySound(a->accelSfx);
     } else if (!world->afterburnerActive && a->prevAfterburner && a->hasDecel) {
         SetSoundVolume(a->decelSfx, 0.36f * a->masterFade);
