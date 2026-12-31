@@ -51,6 +51,9 @@ typedef struct {
     Vector3 pos;
     Vector3 vel;
     float age;
+    float turnRate;
+    bool tracking;
+    bool decoyed;
     bool active;
 } Obstacle;
 
