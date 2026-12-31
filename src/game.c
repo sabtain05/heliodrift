@@ -68,6 +68,9 @@ static void SpawnSamMissile(GameWorld *w) {
         Vector3 toJet = Vector3Normalize(Vector3Subtract(w->playerPos, m->pos));
         float missileSpeed = 128.0f + w->difficulty * 32.0f;
         m->vel = Vector3Scale(toJet, missileSpeed);
+        return;
+    }
+}
     }
 }
 
