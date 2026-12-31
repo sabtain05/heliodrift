@@ -98,6 +98,9 @@ static void DeployCounterFlares(GameWorld *w) {
         if (m->pos.z > -290.0f && m->pos.z < 12.0f) {
             m->tracking = false;
             m->decoyed = true;
+            m->vel.x += ((m->pos.x >= w->playerPos.x) ? 1.0f : -1.0f) * 32.0f;
+            m->vel.y -= 14.0f;
+        }
     }
 }
 
