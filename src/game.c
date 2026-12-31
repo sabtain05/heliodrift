@@ -277,6 +277,9 @@ void GameUpdate(GameWorld *w, float dt) {
     w->pitchAngle = Lerp(w->pitchAngle, steerY * 0.35f, Clamp(dt * 6.2f, 0.0f, 1.0f));
     w->yawAngle = Lerp(w->yawAngle, -steerX * 0.16f, Clamp(dt * 5.0f, 0.0f, 1.0f));
 
+    // Wingtip condensation vortices during high-G turns or afterburner flight
+    w->trailTimer -= dt;
+
     // Smooth cinematic third-person chase camera
     Vector3 desiredCamPos = {
         w->playerPos.x - w->bankAngle * 3.8f,
