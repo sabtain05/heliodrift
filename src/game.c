@@ -338,9 +338,9 @@ void GameUpdate(GameWorld *w, float dt) {
         SpawnParticle(w, f->pos, (Vector3){ RandRange(-1.5f, 1.5f), RandRange(-1.5f, 1.5f), 4.0f }, 0.28f, 0.36f, (Color){ 255, 226, 150, 175 });
     }
 
-        float dx = fabsf(w->playerPos.x - o->pos.x);
-        float dy = fabsf(w->playerPos.y - o->pos.y);
-        float dz = fabsf(w->playerPos.z - o->pos.z);
+    // Spawn & update ridge-launched SAM missiles
+    w->missileSpawnTimer -= dt;
+    if (w->missileSpawnTimer <= 0.0f) {
 
         float hitX = o->size.x * 0.45f + 1.5f;
         float hitY = o->size.y * 0.48f + 0.8f;
