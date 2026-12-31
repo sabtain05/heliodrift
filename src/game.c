@@ -19,8 +19,8 @@ static void SpawnParticle(GameWorld *w, Vector3 pos, Vector3 vel, float maxLife,
         p->vel = vel;
         p->maxLife = maxLife;
         p->life = maxLife;
-        o->size = (Vector3){ 5.2f, 5.2f, 5.2f };
-        o->pos = (Vector3){ RandRange(-WORLD_MAX_X * 0.82f, WORLD_MAX_X * 0.82f), RandRange(WORLD_MIN_Y + 6.0f, WORLD_MAX_Y - 4.0f), z };
+        p->size = size;
+        p->color = color;
     }
 }
 
