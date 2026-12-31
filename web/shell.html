@@ -89,6 +89,7 @@
             if (flareBtn) {
                 flareBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 3; }, { passive: true });
                 flareBtn.addEventListener("click", function (e) { e.stopPropagation(); pendingAction = 3; });
+            }
             if (boostBtn) {
                 boostBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); touchThrottle = 1; }, { passive: true });
                 boostBtn.addEventListener("touchend", function (e) { e.stopPropagation(); touchThrottle = 0; }, { passive: true });
