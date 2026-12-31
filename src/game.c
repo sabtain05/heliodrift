@@ -44,6 +44,9 @@ static void TriggerCrash(GameWorld *w, CrashReason reason) {
     w->crashJustHappened = true;
     w->shakeTimer = 0.78f;
     w->terrainWarning = 0.0f;
+    w->missileAlert = 0.0f;
+    SpawnExplosion(w, w->playerPos);
+}
     }
 }
 
