@@ -228,7 +228,7 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.26f, flameLen, 0.26f), flameRot), base);
     DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, flameOuter);
     if (afterburner) {
-        r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.14f, flameLen * 0.65f, 0.14f), flameRot), base);
+        r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.13f, flameLen * 0.65f, 0.13f), flameRot), base);
         DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, (Color){ 255, 246, 210, 245 });
     }
 
