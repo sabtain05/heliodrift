@@ -38,6 +38,9 @@ static void SpawnExplosion(GameWorld *w, Vector3 origin) {
     }
 }
 
+    }
+}
+
 static void InitEnvironment(GameWorld *w) {
     CloudsInitWorld(w);
     for (int i = 0; i < MAX_OBSTACLES; i++) {
