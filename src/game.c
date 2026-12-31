@@ -30,8 +30,8 @@ static void SpawnExplosion(GameWorld *w, Vector3 origin) {
         Particle *p = &w->particles[i];
         p->active = true;
         p->pos = origin;
-        p->vel = (Vector3){ RandRange(-22.0f, 22.0f), RandRange(-16.0f, 22.0f), RandRange(-20.0f, 20.0f) };
-        p->maxLife = RandRange(0.45f, 1.15f);
+        p->vel = (Vector3){ RandRange(-26.0f, 26.0f), RandRange(-18.0f, 26.0f), RandRange(-24.0f, 24.0f) };
+        p->maxLife = RandRange(0.45f, 1.25f);
         p->life = p->maxLife;
         p->size = RandRange(0.45f, 1.35f);
         p->color = (i % 2 == 0) ? COLOR_HAZARD_AMBER : COLOR_HAZARD_RED;
