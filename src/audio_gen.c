@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-// Synthesized generic fighter jet turbofan audio (used when external audio files are absent).
+static Sound BuildSoundFromSamples(short *data, int frames, int sampleRate) {
 static Sound CreateSynthesizedJetLoop(int mode) {
     const int sampleRate = 22050;
     const int frames = sampleRate * 2;
