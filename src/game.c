@@ -383,4 +383,6 @@ void GameUpdate(GameWorld *w, float dt) {
             m->active = false;
         }
     }
+
+    w->missileAlert = Lerp(w->missileAlert, maxAlert, Clamp(dt * 8.0f, 0.0f, 1.0f));
 }
