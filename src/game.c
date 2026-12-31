@@ -74,6 +74,9 @@ static void SpawnSamMissile(GameWorld *w) {
 
 static void DeployCounterFlares(GameWorld *w) {
     if (w->flareCooldown > 0.0f) return;
+    w->flareCooldown = FLARE_COOLDOWN_SEC;
+    w->flareJustFired = true;
+
     }
 }
 
