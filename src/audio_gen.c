@@ -24,7 +24,7 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     float lp2 = 0.0f;
     float lp3 = 0.0f;
     float hp = 0.0f;
-    unsigned int seed = (mode == 0) ? 135791u : ((mode == 1) ? 442917u : 918273u);
+    unsigned int seed = (mode == 0) ? 135791u : ((mode == 1) ? 442917u : ((mode == 2) ? 918273u : 619283u));
 
     for (int i = 0; i < frames; i++) {
         seed = seed * 1664525u + 1013904223u;
