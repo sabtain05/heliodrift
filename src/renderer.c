@@ -117,6 +117,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, 0.0f });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(m->pos.x, m->pos.y, m->pos.z));
 
+    Color bodyCol = (Color){ 216, 222, 230, 255 };
+    Color noseCol = (Color){ 185, 42, 42, 255 };
+    Color finCol  = (Color){ 64, 72, 84, 255 };
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
