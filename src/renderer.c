@@ -21,7 +21,7 @@ static void InitStarfield(SkyStar *stars) {
             sinf(elev * PI * 0.5f),
             sinf(azim) * cosE
         });
-        stars[i].size = 0.65f + w * 1.35f;
+        stars[i].size = 0.60f + w * 1.15f;
         stars[i].phase = u * 12.0f;
         stars[i].brightness = 0.55f + w * 0.45f;
     }
