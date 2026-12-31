@@ -67,9 +67,9 @@ static Sound CreateSynthesizedJetLoop(int mode) {
         }
 
         float env = 1.0f;
-        if (i < 512) env = (float)i / 512.0f;
-        else if (i > frames - 512) env = (float)(frames - i) / 512.0f;
-        data[i] = (short)(Clamp(val * (0.85f + 0.15f * env), -1.0f, 1.0f) * 29000.0f);
+        if (i < 1024) env = (float)i / 1024.0f;
+        else if (i > frames - 1024) env = (float)(frames - i) / 1024.0f;
+        data[i] = (short)(Clamp(val * (0.86f + 0.14f * env), -1.0f, 1.0f) * 29500.0f);
     }
 
     Wave w = { 0 };
