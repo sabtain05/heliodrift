@@ -15,6 +15,7 @@ typedef enum {
     CRASH_NONE = 0,
     CRASH_TERRAIN = 1,
     CRASH_MISSILE = 2
+} CrashReason;
 
 typedef enum {
     PHASE_MORNING = 0,
