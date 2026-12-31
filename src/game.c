@@ -208,8 +208,8 @@ void GameUpdate(GameWorld *w, float dt) {
         w->bankAngle = sinf(w->elapsed * 0.72f) * 0.24f;
         w->pitchAngle = cosf(w->elapsed * 0.55f) * 0.06f;
         w->yawAngle = -w->bankAngle * 0.18f;
-        w->playerPos.x = sinf(w->elapsed * 0.38f) * 14.0f;
-        w->playerPos.y = 28.0f + sinf(w->elapsed * 0.65f) * 3.2f;
+        w->playerPos.x = sinf(w->elapsed * 0.36f) * 14.0f;
+        w->playerPos.y = 30.0f + sinf(w->elapsed * 0.65f) * 3.0f;
         w->camPos = (Vector3){ w->playerPos.x * 0.78f - w->bankAngle * 3.0f, w->playerPos.y + 3.8f, 13.8f };
         w->camTarget = (Vector3){ w->playerPos.x, w->playerPos.y + 0.6f, -52.0f };
         w->camRoll = Lerp(w->camRoll, w->bankAngle * 0.22f, Clamp(dt * 4.0f, 0.0f, 1.0f));
