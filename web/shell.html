@@ -147,6 +147,9 @@
                         overlay.classList.remove("hidden");
                         if (crashReason === 2) {
                             titleEl.textContent = "SAM INTERCEPTED";
+                            descEl.textContent = "Struck by surface-to-air missile. Bank sharply or deploy flares (F / FLR) to break radar lock.";
+                        } else {
+                            titleEl.textContent = "TERRAIN IMPACT (CFIT)";
                         btnEl.textContent = "RELAUNCH";
                     } else {
                         overlay.classList.remove("hidden");
