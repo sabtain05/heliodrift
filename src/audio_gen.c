@@ -287,6 +287,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     // Cockpit GPWS terrain proximity warning
     if (world->state == STATE_PLAYING && world->terrainWarning > 0.30f) {
         a->gpwsTimer -= dt;
+        if (a->gpwsTimer <= 0.0f) {
+            SetSoundVolume(a->gpwsBeepSfx, (0.30f + world->terrainWarning * 0.25f) * a->masterFade);
+            PlaySound(a->gpwsBeepSfx);
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
