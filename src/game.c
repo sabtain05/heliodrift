@@ -13,9 +13,9 @@ static float RandRange(float minV, float maxV) {
 static void SpawnParticle(GameWorld *w, Vector3 pos, Vector3 vel, float maxLife, float size, Color color) {
     for (int i = 0; i < MAX_PARTICLES; i++) {
         Particle *p = &w->particles[i];
-        o->type = OBS_SPIRE;
-        float h = RandRange(24.0f, 48.0f + difficulty * 6.0f);
-        o->size = (Vector3){ RandRange(6.5f, 10.5f), h, RandRange(6.5f, 10.5f) };
+        if (p->active) continue;
+        p->active = true;
+        p->pos = pos;
         o->pos = (Vector3){ RandRange(-WORLD_MAX_X * 0.88f, WORLD_MAX_X * 0.88f), h * 0.5f - 8.0f, z };
     } else {
         o->type = OBS_RADAR_BALLOON;
