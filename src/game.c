@@ -50,6 +50,9 @@ static void TriggerCrash(GameWorld *w, CrashReason reason) {
 
 static void SpawnSamMissile(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
+        SamMissile *m = &w->missiles[i];
+        if (m->active) continue;
+        float side = (GetRandomValue(0, 1) == 0) ? -1.0f : 1.0f;
     }
 }
 
