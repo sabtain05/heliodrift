@@ -265,8 +265,8 @@ void GameUpdate(GameWorld *w, float dt) {
     w->displaySpeedKmh = Lerp(w->displaySpeedKmh, w->speedKmh, Clamp(dt * 8.0f, 0.0f, 1.0f));
     w->distance += moveZ;
 
-    float latSpeed = 40.0f + w->difficulty * 10.0f;
-    float vertSpeed = 28.0f + w->difficulty * 6.0f;
+    float latSpeed = 42.0f + w->difficulty * 10.0f;
+    float vertSpeed = 29.0f + w->difficulty * 6.0f;
     w->playerVel.x = Lerp(w->playerVel.x, steerX * latSpeed, Clamp(dt * 6.8f, 0.0f, 1.0f));
     w->playerVel.y = Lerp(w->playerVel.y, steerY * vertSpeed, Clamp(dt * 6.8f, 0.0f, 1.0f));
 
