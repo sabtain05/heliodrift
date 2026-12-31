@@ -59,6 +59,9 @@ static void SpawnSamMissile(GameWorld *w) {
         float launchY = fmaxf(ridgeY + 4.0f, RandRange(6.0f, 32.0f));
 
         m->active = true;
+        m->tracking = true;
+        m->decoyed = false;
+        m->age = 0.0f;
     }
 }
 
