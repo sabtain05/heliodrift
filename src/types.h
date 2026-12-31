@@ -129,6 +129,7 @@ typedef struct {
 
     TimeOfDayState tod;
     SamMissile missiles[MAX_MISSILES];
+    CounterFlare flares[MAX_FLARES];
     CloudCluster clouds[MAX_CLOUD_CLUSTERS];
     Particle particles[MAX_PARTICLES];
 } GameWorld;
