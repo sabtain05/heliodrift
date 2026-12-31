@@ -272,6 +272,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
         PlaySound(a->flareSfx);
     }
 
+    // Cockpit RWR missile lock warning pulses faster as SAM closes in
+    if (world->state == STATE_PLAYING && world->missileAlert > 0.25f) {
+        a->rwrTimer -= dt;
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
