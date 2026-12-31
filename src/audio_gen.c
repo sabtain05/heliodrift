@@ -247,7 +247,7 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     float speedNorm = Clamp((world->speedKmh - SPEED_MIN_KMH) / (SPEED_MAX_KMH - SPEED_MIN_KMH), 0.0f, 1.0f);
     float bankLoad = Clamp(fabsf(world->bankAngle) / 0.68f, 0.0f, 1.0f);
 
-    SetSoundPitch(a->engineLoop, 0.76f + speedNorm * 0.74f);
+    SetSoundPitch(a->engineLoop, 0.78f + speedNorm * 0.66f);
     SetSoundVolume(a->engineLoop, (0.34f + speedNorm * 0.34f) * a->masterFade);
 
     SetSoundPitch(a->afterburnerLoop, 0.85f + speedNorm * 0.38f);
