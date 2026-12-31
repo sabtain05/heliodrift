@@ -102,6 +102,9 @@ static Sound CreateTransitionSfx(bool isAccel) {
 static Sound CreateCockpitTone(float freqA, float freqB, float durationSec) {
     const int sampleRate = 44100;
     const int frames = (int)(sampleRate * durationSec);
+    short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
+
+    for (int i = 0; i < frames; i++) {
 }
 
 GameAudio AudioSystemInit(void) {
