@@ -23,6 +23,7 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 | Pitch & Bank (Steer) | `W` `A` `S` `D` or Arrow Keys | Touch & Drag Screen |
 | Afterburner (Accelerate) | `Shift` or `E` | Hold `A/B` Button |
 | Airbrake (Decelerate) | `Ctrl` or `Q` | Hold `BRK` Button |
+| Deploy Countermeasure Flares | `F` | Tap `FLR` Button |
 | Pause / Resume | `P` or `Esc` | Tap `PAUSE` Button |
 | Launch / Relaunch | `Space` / `Enter` / Click | Tap Action Button |
 
