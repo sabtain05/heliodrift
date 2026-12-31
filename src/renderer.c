@@ -304,9 +304,6 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
             for (int i = 0; i < MAX_MISSILES; i++) {
                 if (world->missiles[i].active) {
                     DrawSamMissile(r, &world->missiles[i], world->elapsed);
-                } else {
-                    DrawModelEx(r->sphereModel, o->pos, (Vector3){ 0, 1, 0 }, 0.0f, (Vector3){ 2.6f, 2.6f, 2.6f }, COLOR_HAZARD_AMBER);
-                    DrawLine3D(o->pos, (Vector3){ o->pos.x, -28.0f, o->pos.z }, (Color){ 200, 212, 228, 150 });
                 }
             }
 
