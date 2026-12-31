@@ -12,6 +12,9 @@ typedef struct {
     Sound windLoop;
     Sound accelSfx;
     Sound decelSfx;
+    Sound rwrBeepSfx;
+    Sound gpwsBeepSfx;
+    Sound flareSfx;
     Sound startupSfx;
     bool hasAccel;
     bool hasDecel;
