@@ -300,9 +300,9 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
             DrawSkyDome(r, world, cam);
             TerrainDraw(&r->terrain);
 
-            // Aviation hazards integrated into the Himalayan valley
-            for (int i = 0; i < MAX_OBSTACLES; i++) {
-                const Obstacle *o = &world->obstacles[i];
+            // Ridge-launched SAM missiles
+            for (int i = 0; i < MAX_MISSILES; i++) {
+                if (world->missiles[i].active) {
                 if (!o->active) continue;
                 if (o->type == OBS_SPIRE) {
                     DrawModelEx(r->coneModel, (Vector3){ o->pos.x, o->pos.y - o->size.y * 0.5f, o->pos.z }, (Vector3){ 0, 1, 0 }, 0.0f, (Vector3){ o->size.x * 0.72f, o->size.y, o->size.z * 0.72f }, (Color){ 68, 76, 90, 255 });
