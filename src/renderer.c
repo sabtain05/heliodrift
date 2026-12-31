@@ -340,8 +340,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 const Particle *p = &world->particles[i];
                 if (!p->active) continue;
                 Color c = p->color;
-                c.a = (unsigned char)(Clamp(p->life / p->maxLife, 0.0f, 1.0f) * 255.0f);
-                DrawCube(p->pos, p->size, p->size, p->size, c);
+                c.a = (unsigned char)(Clamp(p->life / p->maxLife, 0.0f, 1.0f) * (float)c.a);
+                DrawSphere(p->pos, p->size * 0.55f, c);
             }
         EndMode3D();
 
