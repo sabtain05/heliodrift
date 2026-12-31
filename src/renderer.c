@@ -129,6 +129,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     Matrix noseRot = MatrixMultiply(MatrixRotateX(PI * 0.5f), MatrixTranslate(0.0f, 0.0f, 1.9f));
     r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.24f, 0.95f, 0.24f), noseRot), base);
     DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, noseCol);
+
+    // Cruciform stabilizing tail fins
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(1.15f, 0.06f, 0.65f), MatrixTranslate(0.0f, 0.0f, -1.45f)), base);
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
