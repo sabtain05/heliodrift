@@ -310,6 +310,9 @@ void GameUpdate(GameWorld *w, float dt) {
     float hLeft = TerrainSampleHeight(w->playerPos.x - 2.4f, wz);
     float hRight = TerrainSampleHeight(w->playerPos.x + 2.4f, wz);
     float hAhead = TerrainSampleHeight(w->playerPos.x + w->playerVel.x * 0.18f, wz - 14.0f);
+    float maxTerrainNow = fmaxf(hCenter, fmaxf(hLeft, hRight));
+    float clearanceNow = w->playerPos.y - maxTerrainNow;
+    float clearanceAhead = w->playerPos.y - hAhead;
 
         if (o->pos.z > 32.0f) {
             SpawnObstacle(o, -460.0f - RandRange(0.0f, spacing * 2.0f), w->difficulty);
