@@ -120,6 +120,8 @@ typedef struct {
     float missileSpawnTimer;
     float trailTimer;
     bool afterburnerActive;
+    bool flareJustFired;
+    bool crashJustHappened;
 
     Vector3 camPos;
     Vector3 camTarget;
