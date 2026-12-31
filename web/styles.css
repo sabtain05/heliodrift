@@ -29,6 +29,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #0a1936; f
     left: 50%;
     transform: translateX(-50%);
     padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
 .hud-speed {
     position: fixed;
     right: 24px;
