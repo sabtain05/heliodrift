@@ -117,6 +117,9 @@ static Sound CreateCockpitTone(float freqA, float freqB, float durationSec) {
 }
 
 static Sound CreateFlarePopSfx(void) {
+    const int sampleRate = 44100;
+    const int frames = (int)(sampleRate * 0.36f);
+    short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
 }
 
 GameAudio AudioSystemInit(void) {
