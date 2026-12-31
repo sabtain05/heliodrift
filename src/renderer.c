@@ -123,6 +123,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
 
     // Missile fuselage tube
     r->cubeModel.transform = MatrixMultiply(MatrixScale(0.32f, 0.32f, 3.8f), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, bodyCol);
+
+    // Pointed seeker nose cone
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
