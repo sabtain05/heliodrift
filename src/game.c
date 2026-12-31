@@ -106,8 +106,8 @@ static void DeployCounterFlares(GameWorld *w) {
 
 static void InitEnvironment(GameWorld *w) {
     CloudsInitWorld(w);
-    for (int i = 0; i < MAX_OBSTACLES; i++) {
-        w->obstacles[i].active = false;
+    for (int i = 0; i < MAX_MISSILES; i++) {
+        w->missiles[i].active = false;
     }
     for (int i = 0; i < MAX_PARTICLES; i++) {
         w->particles[i].active = false;
