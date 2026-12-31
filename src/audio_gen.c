@@ -62,6 +62,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             float fan = sinf(2.0f * PI * 140.0f * t) * 0.10f
                       + sinf(2.0f * PI * 280.0f * t) * 0.06f
                       + sinf(2.0f * PI * 420.0f * t) * 0.03f;
+            float mod = 0.92f + 0.08f * sinf(2.0f * PI * 6.5f * t);
+            val = (lp3 * 0.95f + lp2 * 0.48f + fan) * mod;
         }
 
         // Seamless loop crossfade envelope near edges
