@@ -33,8 +33,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
         float val = 0.0f;
 
         if (mode == 2) {
-            // High-altitude wind rush
-            lp1 += (noise - lp1) * 0.09f;
+            // High-altitude canopy airflow & slipstream rush
+            lp1 += (noise - lp1) * 0.075f;
             hp = noise - lp1;
             lp2 += (hp - lp2) * 0.16f;
             val = lp1 * 0.36f + lp2 * 0.24f;
