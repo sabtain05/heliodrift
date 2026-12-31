@@ -12,9 +12,9 @@ typedef enum {
 } GameState;
 
 typedef enum {
-    OBS_SPIRE = 0,
-    OBS_RADAR_BALLOON = 1
-} ObstacleType;
+    CRASH_NONE = 0,
+    CRASH_TERRAIN = 1,
+    CRASH_MISSILE = 2
 
 typedef enum {
     PHASE_MORNING = 0,
