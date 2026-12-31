@@ -132,6 +132,9 @@
                         } else if (state === 1 && (warnFlags & 1)) {
                             warnEl.textContent = "TERRAIN • PULL UP";
                             warnEl.className = "hud-warn terrain";
+                        } else {
+                            warnEl.className = "hud-warn hidden";
+                        }
                     }
                     if (state === 1) {
                         overlay.classList.add("hidden");
