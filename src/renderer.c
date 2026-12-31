@@ -126,6 +126,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, bodyCol);
 
     // Pointed seeker nose cone
+    Matrix noseRot = MatrixMultiply(MatrixRotateX(PI * 0.5f), MatrixTranslate(0.0f, 0.0f, 1.9f));
+    r->coneModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.24f, 0.95f, 0.24f), noseRot), base);
+    DrawModel(r->coneModel, (Vector3){ 0 }, 1.0f, noseCol);
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
