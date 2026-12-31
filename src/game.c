@@ -80,6 +80,9 @@ static void DeployCounterFlares(GameWorld *w) {
     for (int k = 0; k < 3; k++) {
         for (int i = 0; i < MAX_FLARES; i++) {
             CounterFlare *f = &w->flares[i];
+            if (f->active) continue;
+            float spreadX = (k == 0) ? -16.0f : ((k == 1) ? 16.0f : RandRange(-6.0f, 6.0f));
+            f->active = true;
     }
 }
 
