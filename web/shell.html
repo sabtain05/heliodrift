@@ -145,8 +145,8 @@
                         btnEl.textContent = "RESUME";
                     } else if (state === 3) {
                         overlay.classList.remove("hidden");
-                        titleEl.textContent = "AIRCRAFT LOST";
-                        descEl.textContent = "Impact detected. Press Space or click below for immediate relaunch.";
+                        if (crashReason === 2) {
+                            titleEl.textContent = "SAM INTERCEPTED";
                         btnEl.textContent = "RELAUNCH";
                     } else {
                         overlay.classList.remove("hidden");
