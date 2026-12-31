@@ -205,7 +205,7 @@ void GameUpdate(GameWorld *w, float dt) {
     }
 
     if (w->state == STATE_TITLE) {
-        w->bankAngle = sinf(w->elapsed * 0.75f) * 0.24f;
+        w->bankAngle = sinf(w->elapsed * 0.72f) * 0.24f;
         w->pitchAngle = cosf(w->elapsed * 0.55f) * 0.06f;
         w->yawAngle = -w->bankAngle * 0.18f;
         w->playerPos.x = sinf(w->elapsed * 0.38f) * 14.0f;
