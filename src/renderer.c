@@ -110,6 +110,9 @@ static void DrawSkyDome(GameRenderer *r, const GameWorld *world, Camera3D cam) {
     rlEnableDepthMask();
 }
 
+static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
+}
+
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, roll });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(pos.x, pos.y, pos.z));
