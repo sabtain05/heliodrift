@@ -49,8 +49,8 @@ typedef struct {
 
 typedef struct {
     Vector3 pos;
-    Vector3 size;
-    ObstacleType type;
+    Vector3 vel;
+    float age;
     bool active;
 } Obstacle;
 
