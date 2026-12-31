@@ -315,8 +315,8 @@ void GameUpdate(GameWorld *w, float dt) {
     float clearanceAhead = w->playerPos.y - hAhead;
     float minClearance = fminf(clearanceNow, clearanceAhead);
 
-        if (o->pos.z > 32.0f) {
-            SpawnObstacle(o, -460.0f - RandRange(0.0f, spacing * 2.0f), w->difficulty);
+    if (clearanceNow <= 1.35f) {
+        TriggerCrash(w, CRASH_TERRAIN);
             continue;
         }
 
