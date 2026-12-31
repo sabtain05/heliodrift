@@ -13,6 +13,9 @@ static Sound BuildSoundFromSamples(short *data, int frames, int sampleRate) {
     Sound s = LoadSoundFromWave(w);
     UnloadWave(w);
     return s;
+}
+
+// Synthesized 44.1kHz generic fighter jet turbofan, compressor whine, afterburner, and canopy wind
 static Sound CreateSynthesizedJetLoop(int mode) {
     const int sampleRate = 22050;
     const int frames = sampleRate * 2;
