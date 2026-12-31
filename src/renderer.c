@@ -193,6 +193,9 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     // Centerline drop tank, twin ventral strakes, & wingtip missile rails
     r->sphereModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.18f, 0.16f, 1.15f), MatrixTranslate(0.0f, -0.30f, 0.15f)), base);
     DrawModel(r->sphereModel, (Vector3){ 0 }, 1.0f, hullMid);
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.05f, 0.24f, 0.82f), MatrixTranslate(-0.34f, -0.24f, 1.55f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, darkGrey);
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.05f, 0.24f, 0.82f), MatrixTranslate(0.34f, -0.24f, 1.55f)), base);
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.10f, 0.10f, 1.65f), MatrixTranslate(-2.60f, -0.03f, 0.78f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, darkGrey);
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.10f, 0.10f, 1.65f), MatrixTranslate(2.60f, -0.03f, 0.78f)), base);
