@@ -12,9 +12,9 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
   - **Evening (16:00–18:59):** Golden-hour amber/orange horizon, warm sunset cloud illumination, and dramatic mountain shadows.
   - **Night (19:00–04:59):** Deep navy sky, moonlight, twinkling 3D starfield, dark Himalayan silhouettes, and glowing aircraft navigation lights.
 - **Dynamic 3D Volumetric Clouds:** Three altitude layers of multi-puff billowy clouds (`src/clouds.c`, `assets/shaders/cloud.fs`) with procedural radial-noise textures, directional sun/moon scattering, back-to-front depth sorting, and atmospheric mist immersion when flying through cloud formations.
-- **Cinematic Chase Camera & Flight Physics:** Smooth third-person chase camera with banking roll, pitch response, dynamic afterburner FOV, terrain-clearance safety clamping, and endless aviation obstacle dodging.
-- **Multi-Layered Fighter Jet Audio:** Synthesized turbofan engine loop, afterburner roar, high-altitude wind ambience, speed-responsive pitch/volume modulation, acceleration/deceleration transitions, and smooth fade-out (with optional external `.ogg` asset support).
-- **Clean Aviation HUD:** Real-time airspeed in `KM/H`, altitude in meters, afterburner (`A/B`) indicator, and live local time/phase badge—with no score counter or tunnel.
+- **Cinematic Chase Camera & Realistic Flight Hazards:** Smooth third-person chase camera with banking roll, pitch response, dynamic afterburner FOV, high-G wingtip condensation trails, true Himalayan **Terrain Collision (CFIT)** with GPWS `PULL UP` warnings, and ridge-launched **SAM Missiles** you can evade with sharp maneuvers or deployable **IR Countermeasure Flares** (`F` / `FLR`).
+- **44.1 kHz Multi-Layered Fighter Jet & Cockpit Audio:** Synthesized RD-93 style turbofan exhaust, high-pressure compressor turbine whine, deep afterburner roar, high-altitude canopy wind, RWR missile lock tones, GPWS terrain alerts, flare ejection pops, and crash impact SFX (with optional external `.ogg` asset support).
+- **Clean Aviation HUD:** Real-time airspeed in `KM/H`, altitude in meters, afterburner (`A/B`) indicator, flare readiness readout, GPWS/RWR warning banners, and live local time/phase badge—with no score counter, cones, or tunnel.
 
 ## Controls
 
