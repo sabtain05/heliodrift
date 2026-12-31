@@ -359,6 +359,9 @@ void GameUpdate(GameWorld *w, float dt) {
             m->vel = Vector3Scale(nextDir, speed);
         }
 
+        m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
+        m->pos.z += moveZ * 0.35f;
+
         }
     }
 }
