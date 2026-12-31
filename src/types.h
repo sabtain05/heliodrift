@@ -117,6 +117,8 @@ typedef struct {
     float terrainWarning;
     float missileAlert;
     float flareCooldown;
+    float missileSpawnTimer;
+    float trailTimer;
     bool afterburnerActive;
 
     Vector3 camPos;
