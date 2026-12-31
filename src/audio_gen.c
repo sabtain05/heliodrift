@@ -197,6 +197,8 @@ GameAudio AudioSystemInit(void) {
     a.rwrBeepSfx = CreateCockpitTone(1180.0f, 1520.0f, 0.11f);
     a.gpwsBeepSfx = CreateCockpitTone(780.0f, 520.0f, 0.16f);
     a.flareSfx = CreateFlarePopSfx();
+    a.crashSfx = CreateCrashBoomSfx();
+
     if (FileExists("assets/audio/startup.ogg")) {
         a.startupSfx = LoadSound("assets/audio/startup.ogg");
         a.hasStartup = true;
