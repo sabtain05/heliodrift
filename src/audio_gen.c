@@ -36,8 +36,8 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             // High-altitude canopy airflow & slipstream rush
             lp1 += (noise - lp1) * 0.075f;
             hp = noise - lp1;
-            lp2 += (hp - lp2) * 0.16f;
-            val = lp1 * 0.36f + lp2 * 0.24f;
+            lp2 += (hp - lp2) * 0.14f;
+            float gust = 0.88f + 0.12f * sinf(2.0f * PI * 1.5f * t);
         } else if (mode == 1) {
             // Deep afterburner exhaust crackle & roar
             lp1 += (noise - lp1) * 0.24f;
