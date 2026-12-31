@@ -154,6 +154,8 @@ void GameStartRun(GameWorld *w) {
     w->missileSpawnTimer = 2.6f;
     w->trailTimer = 0.0f;
     w->afterburnerActive = false;
+    w->flareJustFired = false;
+    w->crashJustHappened = false;
 
     InitEnvironment(w);
     for (int i = 0; i < MAX_OBSTACLES; i++) {
