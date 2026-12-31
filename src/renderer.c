@@ -144,6 +144,8 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     DrawSphere(exhaustPos, 0.34f * flicker, (Color){ 255, 248, 214, 245 });
     rlEnableDepthMask();
 
+    r->cubeModel.transform = MatrixIdentity();
+    r->coneModel.transform = MatrixIdentity();
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
