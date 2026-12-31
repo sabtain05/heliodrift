@@ -83,6 +83,9 @@ static void DeployCounterFlares(GameWorld *w) {
             if (f->active) continue;
             float spreadX = (k == 0) ? -16.0f : ((k == 1) ? 16.0f : RandRange(-6.0f, 6.0f));
             f->active = true;
+            f->pos = (Vector3){ w->playerPos.x, w->playerPos.y - 0.5f, w->playerPos.z + 1.8f };
+            f->vel = (Vector3){ spreadX, RandRange(-7.5f, -3.5f), RandRange(4.0f, 9.5f) };
+            f->maxLife = RandRange(1.8f, 2.4f);
     }
 }
 
