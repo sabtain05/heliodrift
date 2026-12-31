@@ -66,7 +66,6 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             val = (lp3 * 0.95f + lp2 * 0.48f + fan) * mod;
         }
 
-        // Seamless loop crossfade envelope near edges
         float env = 1.0f;
         if (i < 512) env = (float)i / 512.0f;
         else if (i > frames - 512) env = (float)(frames - i) / 512.0f;
