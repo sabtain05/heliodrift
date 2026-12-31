@@ -317,6 +317,9 @@ void GameUpdate(GameWorld *w, float dt) {
 
     if (clearanceNow <= 1.35f) {
         TriggerCrash(w, CRASH_TERRAIN);
+        return;
+    }
+
             continue;
         }
 
