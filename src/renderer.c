@@ -190,7 +190,7 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(5.15f, 0.065f, 1.02f), MatrixTranslate(0.0f, -0.04f, 0.88f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, hullLight);
 
-    // Centerline drop tank & wingtip missile rails
+    // Centerline drop tank, twin ventral strakes, & wingtip missile rails
     r->sphereModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.18f, 0.16f, 1.15f), MatrixTranslate(0.0f, -0.30f, 0.15f)), base);
     DrawModel(r->sphereModel, (Vector3){ 0 }, 1.0f, hullMid);
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.10f, 0.10f, 1.65f), MatrixTranslate(-2.60f, -0.03f, 0.78f)), base);
