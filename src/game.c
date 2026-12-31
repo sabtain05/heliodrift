@@ -329,6 +329,7 @@ void GameUpdate(GameWorld *w, float dt) {
         if (!f->active) continue;
         f->life -= dt;
         if (f->life <= 0.0f) {
+            f->active = false;
             continue;
         }
 
