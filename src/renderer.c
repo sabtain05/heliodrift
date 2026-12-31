@@ -138,6 +138,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
 
     // Glowing rocket motor plume
     float flicker = 0.85f + 0.15f * sinf(t * 72.0f + m->age * 20.0f);
+    Vector3 exhaustPos = Vector3Transform((Vector3){ 0.0f, 0.0f, -2.15f }, base);
+    rlDisableDepthMask();
+    DrawSphere(exhaustPos, 0.65f * flicker, (Color){ 255, 138, 36, 210 });
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
