@@ -7,6 +7,7 @@ typedef struct {
     bool initialized;
     bool usingExternalEngine;
     Sound engineLoop;
+    Sound turbineWhineLoop;
     Sound afterburnerLoop;
     Sound windLoop;
     Sound accelSfx;
