@@ -10,9 +10,9 @@ static float RandRange(float minV, float maxV) {
     return minV + ((float)GetRandomValue(0, 10000) / 10000.0f) * (maxV - minV);
 }
 
-static void SpawnObstacle(Obstacle *o, float z, float difficulty) {
-    o->active = true;
-    if (GetRandomValue(0, 100) < 62) {
+static void SpawnParticle(GameWorld *w, Vector3 pos, Vector3 vel, float maxLife, float size, Color color) {
+    for (int i = 0; i < MAX_PARTICLES; i++) {
+        Particle *p = &w->particles[i];
         o->type = OBS_SPIRE;
         float h = RandRange(24.0f, 48.0f + difficulty * 6.0f);
         o->size = (Vector3){ RandRange(6.5f, 10.5f), h, RandRange(6.5f, 10.5f) };
