@@ -220,8 +220,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
 
     // Afterburner plume & Mach diamond core
     float pulse = 0.88f + sinf(t * 54.0f) * 0.12f;
-    float flameLen = afterburner ? (2.45f * pulse) : (0.90f * pulse);
-    Color flameOuter = afterburner ? (Color){ 255, 146, 34, 225 } : (Color){ 92, 188, 255, 185 };
+    float flameLen = afterburner ? (2.55f * pulse) : (0.85f * pulse);
+    Color flameOuter = afterburner ? (Color){ 255, 146, 34, 225 } : (Color){ 92, 188, 255, 180 };
     Matrix flameRot = MatrixMultiply(MatrixRotateX(PI * 0.5f), MatrixTranslate(0.0f, 0.0f, 2.38f));
 
     rlDisableDepthMask();
