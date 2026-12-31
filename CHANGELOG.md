@@ -13,6 +13,8 @@ All notable changes to HELIODRIFT are documented in this file.
 ### Changed
 - **44.1 kHz Multi-Band Fighter Jet & Cockpit Audio (`src/audio_gen.h`, `src/audio_gen.c`):** Upgraded audio synthesis to 44.1 kHz with separate RD-93 style turbofan exhaust, high-pressure N2 compressor whine, deep sub-bass afterburner roar, canopy slipstream wind, pulsed RWR missile lock warnings, GPWS terrain beeps, flare ejection pops, and impact boom SFX.
 
+### Removed
+- Completely removed all geometric cone spires (`OBS_SPIRE`) and floating radar balloon spheres (`OBS_RADAR_BALLOON`) from gameplay and rendering.
 
 ## [3.0.0] - 2026-12-29
 
