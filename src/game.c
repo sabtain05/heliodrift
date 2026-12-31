@@ -90,6 +90,9 @@ static void DeployCounterFlares(GameWorld *w) {
             break;
         }
     }
+
+    // Break radar/IR lock on nearby approaching missiles
+    }
 }
 
 static void InitEnvironment(GameWorld *w) {
