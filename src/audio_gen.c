@@ -116,6 +116,9 @@ static Sound CreateCockpitTone(float freqA, float freqB, float durationSec) {
     return BuildSoundFromSamples(data, frames, sampleRate);
 }
 
+static Sound CreateFlarePopSfx(void) {
+}
+
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
