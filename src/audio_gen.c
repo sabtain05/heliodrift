@@ -17,7 +17,7 @@ static Sound BuildSoundFromSamples(short *data, int frames, int sampleRate) {
 
 // Synthesized 44.1kHz generic fighter jet turbofan, compressor whine, afterburner, and canopy wind
 static Sound CreateSynthesizedJetLoop(int mode) {
-    const int sampleRate = 22050;
+    const int sampleRate = 44100;
     const int frames = sampleRate * 2;
     short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
     float lp1 = 0.0f;
