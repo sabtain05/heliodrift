@@ -323,6 +323,9 @@ void GameUpdate(GameWorld *w, float dt) {
     float targetWarn = (minClearance < 12.0f) ? Clamp(1.0f - (minClearance - 1.35f) / 10.65f, 0.0f, 1.0f) : 0.0f;
     w->terrainWarning = Lerp(w->terrainWarning, targetWarn, Clamp(dt * 9.0f, 0.0f, 1.0f));
 
+    // Update countermeasure flares
+    for (int i = 0; i < MAX_FLARES; i++) {
+        CounterFlare *f = &w->flares[i];
             continue;
         }
 
