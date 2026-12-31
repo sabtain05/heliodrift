@@ -278,6 +278,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
         if (a->rwrTimer <= 0.0f) {
             SetSoundVolume(a->rwrBeepSfx, (0.28f + world->missileAlert * 0.26f) * a->masterFade);
             PlaySound(a->rwrBeepSfx);
+            a->rwrTimer = Lerp(0.46f, 0.15f, world->missileAlert);
+        }
+    } else {
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
