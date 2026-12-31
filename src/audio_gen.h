@@ -22,6 +22,8 @@ typedef struct {
     bool hasStartup;
     float masterFade;
     float abFade;
+    float rwrTimer;
+    float gpwsTimer;
     float prevSpeedKmh;
     bool prevAfterburner;
 } GameAudio;
