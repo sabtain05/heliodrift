@@ -40,9 +40,9 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             float gust = 0.88f + 0.12f * sinf(2.0f * PI * 1.5f * t);
             val = (lp1 * 0.34f + lp2 * 0.28f) * gust;
         } else if (mode == 1) {
-            // Deep afterburner exhaust crackle & roar
-            lp1 += (noise - lp1) * 0.24f;
-            lp2 += (lp1 - lp2) * 0.05f;
+            // Afterburner reheat roar: deep sub-bass rumble + crackling supersonic exhaust
+            lp1 += (noise - lp1) * 0.28f;
+            lp2 += (lp1 - lp2) * 0.045f;
             float rumble = sinf(2.0f * PI * 68.0f * t) * 0.18f + sinf(2.0f * PI * 112.0f * t) * 0.10f;
             val = lp2 * 0.85f + lp1 * 0.25f + rumble;
         } else {
