@@ -290,6 +290,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
         if (a->gpwsTimer <= 0.0f) {
             SetSoundVolume(a->gpwsBeepSfx, (0.30f + world->terrainWarning * 0.25f) * a->masterFade);
             PlaySound(a->gpwsBeepSfx);
+            a->gpwsTimer = Lerp(0.55f, 0.22f, world->terrainWarning);
+        }
+    } else {
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
