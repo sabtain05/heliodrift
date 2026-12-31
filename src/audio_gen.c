@@ -306,6 +306,9 @@ void AudioSystemUnload(GameAudio *a) {
     UnloadSound(a->turbineWhineLoop);
     UnloadSound(a->afterburnerLoop);
     UnloadSound(a->windLoop);
+    UnloadSound(a->rwrBeepSfx);
+    UnloadSound(a->gpwsBeepSfx);
+    UnloadSound(a->flareSfx);
     if (a->hasAccel) UnloadSound(a->accelSfx);
     if (a->hasDecel) UnloadSound(a->decelSfx);
     if (a->hasStartup) UnloadSound(a->startupSfx);
