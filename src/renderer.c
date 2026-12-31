@@ -135,6 +135,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, finCol);
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.06f, 1.15f, 0.65f), MatrixTranslate(0.0f, 0.0f, -1.45f)), base);
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, finCol);
+
+    // Glowing rocket motor plume
+    float flicker = 0.85f + 0.15f * sinf(t * 72.0f + m->age * 20.0f);
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
