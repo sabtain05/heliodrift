@@ -238,6 +238,7 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
         if (!IsSoundPlaying(a->windLoop)) PlaySound(a->windLoop);
     } else if (a->masterFade < 0.01f) {
         if (IsSoundPlaying(a->engineLoop)) StopSound(a->engineLoop);
+        if (IsSoundPlaying(a->turbineWhineLoop)) StopSound(a->turbineWhineLoop);
         if (IsSoundPlaying(a->afterburnerLoop)) StopSound(a->afterburnerLoop);
         if (IsSoundPlaying(a->windLoop)) StopSound(a->windLoop);
         return;
