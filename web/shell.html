@@ -123,6 +123,9 @@
                     }
                     if (flareEl) {
                         flareEl.textContent = flareReady ? "FLARES READY [F]" : "FLARES RELOADING";
+                        flareEl.className = flareReady ? "hud-flare ready" : "hud-flare";
+                    }
+                    if (warnEl) {
                     }
                     if (state === 1) {
                         overlay.classList.add("hidden");
