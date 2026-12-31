@@ -326,6 +326,9 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 const CounterFlare *f = &world->flares[i];
                 if (!f->active) continue;
                 float fade = Clamp(f->life / f->maxLife, 0.0f, 1.0f);
+                DrawSphere(f->pos, 0.72f * fade, (Color){ 255, 168, 48, (unsigned char)(fade * 175.0f) });
+                DrawSphere(f->pos, 0.34f * fade, (Color){ 255, 252, 226, (unsigned char)(fade * 255.0f) });
+            }
             // Dynamic 3D multi-layered volumetric clouds (surround & obscure aircraft naturally)
             CloudRendererDraw(&r->clouds, world, cam);
 
