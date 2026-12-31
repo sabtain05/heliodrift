@@ -4,6 +4,9 @@
 #include <stdlib.h>
 
 static Sound BuildSoundFromSamples(short *data, int frames, int sampleRate) {
+    Wave w = { 0 };
+    w.frameCount = (unsigned int)frames;
+    w.sampleRate = (unsigned int)sampleRate;
 static Sound CreateSynthesizedJetLoop(int mode) {
     const int sampleRate = 22050;
     const int frames = sampleRate * 2;
