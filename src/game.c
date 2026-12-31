@@ -307,9 +307,9 @@ void GameUpdate(GameWorld *w, float dt) {
     // Real Himalayan Terrain Collision (CFIT) & GPWS Proximity Warning
     float wz = -w->worldOffsetZ;
     float hCenter = TerrainSampleHeight(w->playerPos.x, wz);
-        Obstacle *o = &w->obstacles[i];
-        if (!o->active) continue;
-        o->pos.z += moveZ;
+    float hLeft = TerrainSampleHeight(w->playerPos.x - 2.4f, wz);
+    float hRight = TerrainSampleHeight(w->playerPos.x + 2.4f, wz);
+    float hAhead = TerrainSampleHeight(w->playerPos.x + w->playerVel.x * 0.18f, wz - 14.0f);
 
         if (o->pos.z > 32.0f) {
             SpawnObstacle(o, -460.0f - RandRange(0.0f, spacing * 2.0f), w->difficulty);
