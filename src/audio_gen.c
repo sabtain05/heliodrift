@@ -141,6 +141,9 @@ static Sound CreateCrashBoomSfx(void) {
     const int frames = (int)(sampleRate * 1.15f);
     short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
     float lp = 0.0f;
+    float lp2 = 0.0f;
+    unsigned int seed = 882143u;
+
 }
 
 GameAudio AudioSystemInit(void) {
