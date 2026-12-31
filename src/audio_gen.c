@@ -73,9 +73,6 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     }
 
     return BuildSoundFromSamples(data, frames, sampleRate);
-    w.frameCount = (unsigned int)frames;
-    w.sampleRate = (unsigned int)sampleRate;
-    w.sampleSize = 16;
     w.channels = 1;
     w.data = data;
 
