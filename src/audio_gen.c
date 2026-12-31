@@ -153,6 +153,9 @@ static Sound CreateCrashBoomSfx(void) {
         lp2 += (lp - lp2) * 0.03f;
         float boom = sinf(2.0f * PI * Lerp(95.0f, 28.0f, u) * t) * expf(-u * 4.2f);
         float debris = (lp2 * 1.4f + lp * 0.4f) * expf(-u * 2.6f);
+        data[i] = (short)(Clamp(boom * 0.75f + debris * 0.70f, -1.0f, 1.0f) * 31000.0f);
+    }
+
 }
 
 GameAudio AudioSystemInit(void) {
