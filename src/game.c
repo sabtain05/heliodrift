@@ -77,6 +77,9 @@ static void DeployCounterFlares(GameWorld *w) {
     w->flareCooldown = FLARE_COOLDOWN_SEC;
     w->flareJustFired = true;
 
+    for (int k = 0; k < 3; k++) {
+        for (int i = 0; i < MAX_FLARES; i++) {
+            CounterFlare *f = &w->flares[i];
     }
 }
 
