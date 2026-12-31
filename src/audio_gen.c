@@ -22,6 +22,7 @@ static Sound CreateSynthesizedJetLoop(int mode) {
     short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
     float lp1 = 0.0f;
     float lp2 = 0.0f;
+    float lp3 = 0.0f;
     float hp = 0.0f;
     unsigned int seed = (mode == 0) ? 135791u : ((mode == 1) ? 442917u : 918273u);
 
