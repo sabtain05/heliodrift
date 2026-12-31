@@ -120,6 +120,9 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     Color bodyCol = (Color){ 216, 222, 230, 255 };
     Color noseCol = (Color){ 185, 42, 42, 255 };
     Color finCol  = (Color){ 64, 72, 84, 255 };
+
+    // Missile fuselage tube
+    r->cubeModel.transform = MatrixMultiply(MatrixScale(0.32f, 0.32f, 3.8f), base);
 }
 
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
