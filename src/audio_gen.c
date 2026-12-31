@@ -38,6 +38,7 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             hp = noise - lp1;
             lp2 += (hp - lp2) * 0.14f;
             float gust = 0.88f + 0.12f * sinf(2.0f * PI * 1.5f * t);
+            val = (lp1 * 0.34f + lp2 * 0.28f) * gust;
         } else if (mode == 1) {
             // Deep afterburner exhaust crackle & roar
             lp1 += (noise - lp1) * 0.24f;
