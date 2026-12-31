@@ -51,6 +51,9 @@ static Sound CreateSynthesizedJetLoop(int mode) {
             // High-pressure N2 compressor turbine whine (subtle realistic jet spool)
             lp1 += (noise - lp1) * 0.12f;
             float whine = sinf(2.0f * PI * 1240.0f * t) * 0.14f
+                        + sinf(2.0f * PI * 1860.0f * t) * 0.08f
+                        + sinf(2.0f * PI * 2480.0f * t) * 0.04f;
+            val = whine + (noise - lp1) * 0.04f;
         } else {
             // Turbofan jet engine loop (exhaust + compressor turbine harmonics)
             lp1 += (noise - lp1) * 0.15f;
