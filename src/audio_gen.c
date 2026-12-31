@@ -269,6 +269,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
 
     if (world->flareJustFired) {
         SetSoundVolume(a->flareSfx, 0.58f * a->masterFade);
+        PlaySound(a->flareSfx);
+    }
+
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
