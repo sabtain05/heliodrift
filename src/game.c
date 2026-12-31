@@ -348,6 +348,8 @@ void GameUpdate(GameWorld *w, float dt) {
     float maxAlert = 0.0f;
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
+        if (!m->active) continue;
+        m->age += dt;
 
         if (dx < hitX && dy < hitY && dz < hitZ) {
             w->state = STATE_CRASHED;
