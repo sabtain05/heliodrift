@@ -236,6 +236,9 @@ void GameUpdate(GameWorld *w, float dt) {
     if (IsKeyDown(KEY_LEFT_SHIFT) || IsKeyDown(KEY_RIGHT_SHIFT) || IsKeyDown(KEY_E)) throttle = 1;
     if (IsKeyDown(KEY_LEFT_CONTROL) || IsKeyDown(KEY_Q)) throttle = -1;
 
+    if (w->flareCooldown > 0.0f) {
+        w->flareCooldown = fmaxf(0.0f, w->flareCooldown - dt);
+    }
     steerX = Clamp(steerX, -1.0f, 1.0f);
     steerY = Clamp(steerY, -1.0f, 1.0f);
 
