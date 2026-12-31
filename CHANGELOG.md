@@ -7,6 +7,9 @@ All notable changes to HELIODRIFT are documented in this file.
 ### Added
 - **Real Himalayan Terrain Collision (CFIT) & GPWS Warnings (`src/game.c`, `web/shell.html`):** Replaced artificial altitude clamping with true mountain/canyon terrain collision detection, live `TERRAIN • PULL UP` HUD cautions, and cockpit GPWS proximity warning tones.
 - **Ridge-Launched SAM Missiles & Countermeasure Flares (`src/game.c`, `src/renderer.c`):** Added 3D homing Surface-to-Air Missiles with glowing rocket exhaust and smoke trails, `MISSILE LOCK • DEPLOY FLARES` RWR alerts, and deployable incandescent IR countermeasure flares (`F` key / mobile `FLR` button) to break radar lock.
+- **Wingtip Condensation Vortices & JF-17 Airframe Polish (`src/game.c`, `src/renderer.c`):** Added high-G wingtip condensation trails, twin ventral stability strakes, and refined compact aviation navigation strobes.
+- **Authentic Crash Diagnostics (`src/types.h`, `src/storage.c`, `web/shell.html`):** Displays tactical crash causes (`TERRAIN IMPACT (CFIT)` or `SAM INTERCEPTED`) on sortie loss.
+
 
 ## [3.0.0] - 2026-12-29
 
