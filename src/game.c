@@ -38,6 +38,9 @@ static void SpawnExplosion(GameWorld *w, Vector3 origin) {
     }
 }
 
+static void TriggerCrash(GameWorld *w, CrashReason reason) {
+    w->state = STATE_CRASHED;
+    w->crashReason = reason;
     }
 }
 
