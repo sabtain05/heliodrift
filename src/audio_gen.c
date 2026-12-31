@@ -214,6 +214,7 @@ void AudioSystemUnlockAndStart(GameAudio *a) {
         PlaySound(a->startupSfx);
     }
     if (!IsSoundPlaying(a->engineLoop)) PlaySound(a->engineLoop);
+    if (!IsSoundPlaying(a->turbineWhineLoop)) PlaySound(a->turbineWhineLoop);
     if (!IsSoundPlaying(a->afterburnerLoop)) PlaySound(a->afterburnerLoop);
     if (!IsSoundPlaying(a->windLoop)) PlaySound(a->windLoop);
 }
