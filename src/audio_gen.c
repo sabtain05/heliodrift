@@ -144,6 +144,9 @@ static Sound CreateCrashBoomSfx(void) {
     float lp2 = 0.0f;
     unsigned int seed = 882143u;
 
+    for (int i = 0; i < frames; i++) {
+        float u = (float)i / (float)frames;
+        float t = (float)i / (float)sampleRate;
 }
 
 GameAudio AudioSystemInit(void) {
