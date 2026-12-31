@@ -320,6 +320,9 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                 }
             }
 
+            // Incandescent IR countermeasure flares
+            rlDisableDepthMask();
+            for (int i = 0; i < MAX_FLARES; i++) {
             // Dynamic 3D multi-layered volumetric clouds (surround & obscure aircraft naturally)
             CloudRendererDraw(&r->clouds, world, cam);
 
