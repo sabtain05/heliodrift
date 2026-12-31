@@ -281,6 +281,9 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
             a->rwrTimer = Lerp(0.46f, 0.15f, world->missileAlert);
         }
     } else {
+        a->rwrTimer = 0.0f;
+    }
+
     a->prevAfterburner = world->afterburnerActive;
     a->prevSpeedKmh = world->speedKmh;
 }
