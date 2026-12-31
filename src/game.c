@@ -285,6 +285,9 @@ void GameUpdate(GameWorld *w, float dt) {
         Vector3 portTip = Vector3Add(w->playerPos, Vector3Transform((Vector3){ -2.58f, -0.02f, 0.92f }, rot));
         Vector3 stbdTip = Vector3Add(w->playerPos, Vector3Transform((Vector3){  2.58f, -0.02f, 0.92f }, rot));
         Color trailCol = (Color){ 235, 244, 255, 130 };
+        SpawnParticle(w, portTip, (Vector3){ 0.0f, 0.0f, 6.0f }, 0.34f, 0.22f, trailCol);
+        SpawnParticle(w, stbdTip, (Vector3){ 0.0f, 0.0f, 6.0f }, 0.34f, 0.22f, trailCol);
+    }
 
     // Smooth cinematic third-person chase camera
     Vector3 desiredCamPos = {
