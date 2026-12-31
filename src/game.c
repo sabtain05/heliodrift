@@ -121,6 +121,7 @@ void GameInit(GameWorld *w) {
     *w = (GameWorld){ 0 };
     w->state = STATE_TITLE;
     w->crashReason = CRASH_NONE;
+    w->playerPos = (Vector3){ 0.0f, 28.0f, 0.0f };
     w->speedKmh = SPEED_CRUISE_KMH;
     w->targetSpeedKmh = SPEED_CRUISE_KMH;
     w->displaySpeedKmh = SPEED_CRUISE_KMH;
