@@ -242,7 +242,7 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
         Vector3 tailTop = Vector3Transform((Vector3){  0.00f,  1.50f, 1.92f }, base);
         DrawSphere(portTip, 0.075f, (Color){ 255, 52, 52, a });
         DrawSphere(stbdTip, 0.075f, (Color){ 52, 255, 118, a });
-        DrawSphere(tailTop, 0.14f + navLight * 0.08f, (Color){ 245, 250, 255, sa });
+        DrawSphere(tailTop, 0.068f, (Color){ 245, 250, 255, sa });
     }
     rlEnableDepthMask();
 
