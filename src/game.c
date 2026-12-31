@@ -109,6 +109,9 @@ static void InitEnvironment(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
         w->missiles[i].active = false;
     }
+    for (int i = 0; i < MAX_FLARES; i++) {
+        w->flares[i].active = false;
+    }
     for (int i = 0; i < MAX_PARTICLES; i++) {
         w->particles[i].active = false;
     }
