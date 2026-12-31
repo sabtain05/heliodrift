@@ -380,6 +380,7 @@ void GameUpdate(GameWorld *w, float dt) {
         }
 
         if (m->pos.z > 42.0f || m->age > 9.0f) {
+            m->active = false;
         }
     }
 }
