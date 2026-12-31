@@ -341,6 +341,9 @@ void GameUpdate(GameWorld *w, float dt) {
     // Spawn & update ridge-launched SAM missiles
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
+        SpawnSamMissile(w);
+        w->missileSpawnTimer = Lerp(3.8f, 1.95f, w->difficulty) + RandRange(0.0f, 1.1f);
+    }
 
         float hitX = o->size.x * 0.45f + 1.5f;
         float hitY = o->size.y * 0.48f + 0.8f;
