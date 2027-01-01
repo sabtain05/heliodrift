@@ -152,6 +152,8 @@ static void FireAntiMissile(GameWorld *w) {
         cm->pos = Vector3Add(w->playerPos, launchOff);
 
         Vector3 dir = (bestTarget >= 0)
+            ? Vector3Normalize(Vector3Subtract(w->missiles[bestTarget].pos, cm->pos))
+            : (Vector3){ 0.0f, 0.0f, -1.0f };
     }
 }
 
