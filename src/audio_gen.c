@@ -179,6 +179,8 @@ static Sound CreateInterceptorLaunchSfx(void) {
         data[i] = (short)(Clamp(val, -1.0f, 1.0f) * 29500.0f);
     }
 
+    return BuildSoundFromSamples(data, frames, sampleRate);
+}
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
