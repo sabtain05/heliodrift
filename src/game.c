@@ -444,6 +444,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 Vector3 boomPos = Vector3Scale(Vector3Add(cm->pos, m->pos), 0.5f);
                 SpawnBurst(w, boomPos, 24, 22.0f, 1.45f);
                 m->active = false;
+                cm->active = false;
+                w->interceptJustHappened = true;
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
