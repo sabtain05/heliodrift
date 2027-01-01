@@ -159,6 +159,8 @@ static Sound CreateCrashBoomSfx(void) {
     return BuildSoundFromSamples(data, frames, sampleRate);
 }
 
+static Sound CreateInterceptorLaunchSfx(void) {
+    const int sampleRate = 44100;
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
