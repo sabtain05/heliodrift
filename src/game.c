@@ -214,6 +214,8 @@ void GameStartRun(GameWorld *w) {
     w->trailTimer = 0.0f;
     w->afterburnerActive = false;
     w->flareJustFired = false;
+    w->interceptorJustFired = false;
+    w->interceptJustHappened = false;
     w->crashJustHappened = false;
 
     InitEnvironment(w);
