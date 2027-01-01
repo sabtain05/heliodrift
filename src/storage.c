@@ -12,7 +12,7 @@ void *glfwSetWindowContentScaleCallback(void *window, void *callback) {
 }
 #endif
 
-EM_JS(void, js_update_hud, (int kmh, int altMeters, int state, int afterburner, int hour, int minute, int phase, int warnFlags, int flareReady, int crashReason), {
+EM_JS(void, js_update_hud, (int kmh, int altMeters, int state, int afterburner, int hour, int minute, int phase, int warnFlags, int flareReady, int interceptorReady, int crashReason), {
     if (window.HelioHUD && window.HelioHUD.update) {
         window.HelioHUD.update(kmh, altMeters, state, afterburner, hour, minute, phase, warnFlags, flareReady, crashReason);
     }
