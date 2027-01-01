@@ -466,6 +466,7 @@ void GameUpdate(GameWorld *w, float dt) {
     Vector3 burnerPos = GetJetBurnerPos(w);
     float heatMult = w->afterburnerActive ? 1.48f : 1.0f;
     float maxAlert = 0.0f;
+
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
         if (!m->active) continue;
