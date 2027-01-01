@@ -148,6 +148,8 @@ static void DrawSamMissile(GameRenderer *r, const SamMissile *m, float t) {
     r->coneModel.transform = MatrixIdentity();
 }
 
+static void DrawCounterMissile(GameRenderer *r, const CounterMissile *cm, float t) {
+    Vector3 dir = Vector3Normalize(cm->vel);
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, roll });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(pos.x, pos.y, pos.z));
