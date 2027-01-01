@@ -309,6 +309,7 @@ void GameUpdate(GameWorld *w, float dt) {
         DeployCounterFlares(w);
     }
     if (hudAction == 4 || IsKeyPressed(KEY_X)) {
+        FireAntiMissile(w);
     }
 
     steerX = Clamp(steerX, -1.0f, 1.0f);
