@@ -154,6 +154,8 @@ static void DrawCounterMissile(GameRenderer *r, const CounterMissile *cm, float 
     float pitch = -asinf(Clamp(dir.y, -0.99f, 0.99f));
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, 0.0f });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(cm->pos.x, cm->pos.y, cm->pos.z));
+
+    r->cubeModel.transform = MatrixMultiply(MatrixScale(0.22f, 0.22f, 2.6f), base);
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, roll });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(pos.x, pos.y, pos.z));
