@@ -74,6 +74,7 @@ static void SpawnSamMissile(GameWorld *w) {
         m->active = true;
         m->tracking = true;
         m->decoyed = false;
+        m->decoyFlareIdx = -1;
         m->age = 0.0f;
         m->turnRate = 1.65f + w->difficulty * 0.75f;
         m->pos = (Vector3){ launchX, launchY, launchZ };
