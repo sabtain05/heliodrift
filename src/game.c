@@ -66,8 +66,8 @@ static void SpawnSamMissile(GameWorld *w) {
         SamMissile *m = &w->missiles[i];
         if (m->active) continue;
         float side = (GetRandomValue(0, 1) == 0) ? -1.0f : 1.0f;
-        float launchX = Clamp(w->playerPos.x + side * RandRange(28.0f, 76.0f), -95.0f, 95.0f);
-        float launchZ = -RandRange(360.0f, 440.0f);
+        float launchX = Clamp(w->playerPos.x + side * RandRange(34.0f, 82.0f), -98.0f, 98.0f);
+        float launchZ = -RandRange(320.0f, 410.0f);
         float ridgeY = TerrainSampleHeight(launchX, -w->worldOffsetZ + launchZ);
         float launchY = fmaxf(ridgeY + 4.0f, RandRange(6.0f, 32.0f));
 
