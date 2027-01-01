@@ -132,6 +132,8 @@ typedef struct {
     int interceptorWingSide;
     bool afterburnerActive;
     bool flareJustFired;
+    bool interceptorJustFired;
+    bool interceptJustHappened;
     bool crashJustHappened;
 
     Vector3 camPos;
