@@ -509,7 +509,7 @@ void GameUpdate(GameWorld *w, float dt) {
             }
         }
 
-        m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
+        // Rocket exhaust smoke trail
         m->pos.z += moveZ * 0.35f;
 
         // Missile rocket smoke trail
