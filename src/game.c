@@ -522,7 +522,7 @@ void GameUpdate(GameWorld *w, float dt) {
                 m->active = false;
                 TriggerCrash(w, CRASH_MISSILE);
                 return;
-            TriggerCrash(w, CRASH_MISSILE);
+            }
             return;
         }
 
