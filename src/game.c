@@ -481,6 +481,8 @@ void GameUpdate(GameWorld *w, float dt) {
             Vector3 curDir = Vector3Normalize(m->vel);
             Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * m->turnRate * heatMult, 0.0f, 1.0f)));
             m->vel = Vector3Scale(nextDir, speed);
+            m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
+        } else if (m->decoyed) {
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
