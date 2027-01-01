@@ -424,6 +424,8 @@ void GameUpdate(GameWorld *w, float dt) {
             }
             cm->targetMissileIdx = nextIdx;
         }
+
+        if (cm->targetMissileIdx >= 0 && w->missiles[cm->targetMissileIdx].active) {
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
