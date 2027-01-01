@@ -166,6 +166,8 @@ static void DrawCounterMissile(GameRenderer *r, const CounterMissile *cm, float 
     Vector3 exhaustPos = Vector3Transform((Vector3){ 0.0f, 0.0f, -1.45f }, base);
     rlDisableDepthMask();
     DrawSphere(exhaustPos, 0.46f * flicker, (Color){ 56, 189, 248, 215 });
+    DrawSphere(exhaustPos, 0.24f * flicker, (Color){ 240, 252, 255, 250 });
+    rlEnableDepthMask();
 static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float pitch, float yaw, bool afterburner, float navLight, float t) {
     Matrix rot = MatrixRotateXYZ((Vector3){ pitch, yaw, roll });
     Matrix base = MatrixMultiply(rot, MatrixTranslate(pos.x, pos.y, pos.z));
