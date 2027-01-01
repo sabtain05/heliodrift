@@ -229,6 +229,8 @@ static void DrawProceduralJF17(GameRenderer *r, Vector3 pos, float roll, float p
     DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, darkGrey);
 
     // Underwing anti-missile interceptor pods (port & starboard)
+    r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(0.14f, 0.14f, 1.65f), MatrixTranslate(-1.45f, -0.22f, 0.45f)), base);
+    DrawModel(r->cubeModel, (Vector3){ 0 }, 1.0f, (Color){ 214, 224, 236, 255 });
 
     // Horizontal stabilators
     r->cubeModel.transform = MatrixMultiply(MatrixMultiply(MatrixScale(2.75f, 0.06f, 0.82f), MatrixTranslate(0.0f, -0.02f, 2.06f)), base);
