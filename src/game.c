@@ -440,6 +440,8 @@ void GameUpdate(GameWorld *w, float dt) {
         for (int j = 0; j < MAX_MISSILES; j++) {
             SamMissile *m = &w->missiles[j];
             if (!m->active) continue;
+            if (Vector3Distance(cm->pos, m->pos) < 5.8f) {
+                Vector3 boomPos = Vector3Scale(Vector3Add(cm->pos, m->pos), 0.5f);
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
