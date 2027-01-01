@@ -408,6 +408,8 @@ void GameUpdate(GameWorld *w, float dt) {
     }
 
     // Update JF-17 anti-missile interceptors
+    for (int i = 0; i < MAX_INTERCEPTORS; i++) {
+        CounterMissile *cm = &w->interceptors[i];
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
