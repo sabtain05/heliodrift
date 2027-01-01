@@ -71,6 +71,8 @@ typedef struct {
     Vector3 vel;
     float age;
     int targetMissileIdx;
+    bool active;
+} CounterMissile;
 
 typedef struct {
     Vector3 offset;
