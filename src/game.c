@@ -497,6 +497,8 @@ void GameUpdate(GameWorld *w, float dt) {
                     w->flares[m->decoyFlareIdx].active = false;
                     m->active = false;
                     w->interceptJustHappened = true;
+                    continue;
+                }
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
