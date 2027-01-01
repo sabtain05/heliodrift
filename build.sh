@@ -30,4 +30,4 @@ emcc \
     -s ALLOW_MEMORY_GROWTH=1 \
     --preload-file assets/shaders
 
-sed 's|{{{ SCRIPT }}}|<script async type="text/javascript" src="index.js?v=6"></script>|g' web/shell.html > dist/index.html
+sed 's|{{{ SCRIPT }}}|<script async type="text/javascript" src="index.js?v=7"></script>|g' web/shell.html > dist/index.html
