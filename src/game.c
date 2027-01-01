@@ -483,6 +483,8 @@ void GameUpdate(GameWorld *w, float dt) {
             m->vel = Vector3Scale(nextDir, speed);
             m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
         } else if (m->decoyed) {
+            // Decoyed onto hot magnesium flare until detonation
+            if (m->decoyFlareIdx >= 0 && m->decoyFlareIdx < MAX_FLARES && w->flares[m->decoyFlareIdx].active) {
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
