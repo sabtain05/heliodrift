@@ -331,7 +331,7 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
             DrawSkyDome(r, world, cam);
             TerrainDraw(&r->terrain);
 
-            // Ridge-launched SAM missiles
+            // Ridge-launched heat-seeking SAM missiles
             for (int i = 0; i < MAX_MISSILES; i++) {
                 if (world->missiles[i].active) {
                     DrawSamMissile(r, &world->missiles[i], world->elapsed);
