@@ -460,7 +460,7 @@ void GameUpdate(GameWorld *w, float dt) {
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
-        w->missileSpawnTimer = Lerp(3.8f, 1.95f, w->difficulty) + RandRange(0.0f, 1.1f);
+        w->missileSpawnTimer = Lerp(4.4f, 2.3f, w->difficulty) + RandRange(0.0f, 1.1f);
     }
 
     float maxAlert = 0.0f;
