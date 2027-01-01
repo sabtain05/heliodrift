@@ -129,6 +129,7 @@ typedef struct {
     float interceptorCooldown;
     float missileSpawnTimer;
     float trailTimer;
+    int interceptorWingSide;
     bool afterburnerActive;
     bool flareJustFired;
     bool crashJustHappened;
