@@ -92,6 +92,8 @@
 
             if (interceptBtn) {
                 interceptBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 4; }, { passive: true });
+                interceptBtn.addEventListener("click", function (e) { e.stopPropagation(); pendingAction = 4; });
+            }
             if (flareBtn) {
                 flareBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 3; }, { passive: true });
                 flareBtn.addEventListener("click", function (e) { e.stopPropagation(); pendingAction = 3; });
