@@ -168,6 +168,7 @@ static void InitEnvironment(GameWorld *w) {
         w->flares[i].active = false;
     }
     for (int i = 0; i < MAX_INTERCEPTORS; i++) {
+        w->interceptors[i].active = false;
     }
     for (int i = 0; i < MAX_PARTICLES; i++) {
         w->particles[i].active = false;
