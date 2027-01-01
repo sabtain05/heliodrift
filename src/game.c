@@ -518,8 +518,8 @@ void GameUpdate(GameWorld *w, float dt) {
         if (m->tracking) {
             float alert = Clamp(1.15f - dist / 340.0f, 0.30f, 1.0f);
             if (alert > maxAlert) maxAlert = alert;
-        }
-
+            if (dist < 3.45f || Vector3Distance(w->playerPos, m->pos) < 3.25f) {
+                m->active = false;
         if (dist < 3.25f) {
             m->active = false;
             TriggerCrash(w, CRASH_MISSILE);
