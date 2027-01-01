@@ -120,6 +120,8 @@ static void DeployCounterFlares(GameWorld *w) {
         }
     }
 }
+
+static void FireAntiMissile(GameWorld *w) {
     }
 }
 
