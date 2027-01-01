@@ -341,6 +341,7 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
             // JF-17 active-defense anti-missile interceptors
             for (int i = 0; i < MAX_INTERCEPTORS; i++) {
                 if (world->interceptors[i].active) {
+                    DrawCounterMissile(r, &world->interceptors[i], world->elapsed);
                 }
             }
 
