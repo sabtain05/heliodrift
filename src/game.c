@@ -79,8 +79,8 @@ static void SpawnSamMissile(GameWorld *w) {
         m->turnRate = 3.2f + w->difficulty * 1.15f;
         m->pos = (Vector3){ launchX, launchY, launchZ };
 
-        Vector3 toJet = Vector3Normalize(Vector3Subtract(w->playerPos, m->pos));
-        float missileSpeed = 128.0f + w->difficulty * 32.0f;
+        Vector3 burner = GetJetBurnerPos(w);
+        Vector3 toBurner = Vector3Normalize(Vector3Subtract(burner, m->pos));
         m->vel = Vector3Scale(toJet, missileSpeed);
         return;
     }
