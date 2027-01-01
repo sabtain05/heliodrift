@@ -117,7 +117,6 @@ static void DeployCounterFlares(GameWorld *w) {
             m->tracking = false;
             m->decoyed = true;
             m->decoyFlareIdx = firstFlareIdx;
-            m->vel.y -= 14.0f;
         }
     }
 }
