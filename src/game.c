@@ -456,6 +456,7 @@ void GameUpdate(GameWorld *w, float dt) {
         }
     }
 
+    // Spawn & update relentless IR heat-seeking SAM missiles
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
