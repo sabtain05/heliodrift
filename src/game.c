@@ -112,7 +112,7 @@ static void DeployCounterFlares(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
         if (!m->active || !m->tracking) continue;
-        if (m->pos.z > -290.0f && m->pos.z < 12.0f) {
+        float dist = Vector3Distance(w->playerPos, m->pos);
             m->tracking = false;
             m->decoyed = true;
             m->vel.x += ((m->pos.x >= w->playerPos.x) ? 1.0f : -1.0f) * 32.0f;
