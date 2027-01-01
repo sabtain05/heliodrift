@@ -472,8 +472,8 @@ void GameUpdate(GameWorld *w, float dt) {
         if (!m->active) continue;
         m->age += dt;
 
-        if (m->tracking && m->pos.z < -26.0f) {
-            Vector3 desired = Vector3Normalize(Vector3Subtract(w->playerPos, m->pos));
+        if (m->tracking) {
+            // Relentless IR pursuit locked onto the JF-17's engine burner heat
             float speed = Vector3Length(m->vel);
             Vector3 curDir = Vector3Normalize(m->vel);
             Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * m->turnRate, 0.0f, 1.0f)));
