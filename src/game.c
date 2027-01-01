@@ -56,6 +56,8 @@ static void TriggerCrash(GameWorld *w, CrashReason reason) {
     SpawnExplosion(w, w->playerPos);
 }
 
+static Vector3 GetJetBurnerPos(const GameWorld *w) {
+    Matrix rot = MatrixRotateXYZ((Vector3){ w->pitchAngle, w->yawAngle, w->bankAngle });
 static void SpawnSamMissile(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
