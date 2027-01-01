@@ -303,6 +303,8 @@ void AudioSystemUpdate(GameAudio *a, const GameWorld *world, float dt) {
     }
 
     if (world->interceptJustHappened) {
+        SetSoundPitch(a->interceptBoomSfx, 1.28f);
+        SetSoundVolume(a->interceptBoomSfx, 0.66f * a->masterFade);
     // Cockpit RWR missile lock warning pulses faster as SAM closes in
     if (world->state == STATE_PLAYING && world->missileAlert > 0.25f) {
         a->rwrTimer -= dt;
