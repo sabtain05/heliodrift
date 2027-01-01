@@ -24,6 +24,7 @@ A dynamic 3D open-world JF-17 Thunder flight experience across the Himalayas, bu
 | Engine Boost (Afterburner) | `Shift` or `E` | Hold `BOOST` Button |
 | Airbrake (Decelerate) | `Ctrl` or `Q` | Hold `BRAKE` Button |
 | Deploy Countermeasure Flares | `F` | Tap `FLARE` Button |
+| Fire Anti-Missile Interceptor | `X` | Tap `INTERCEPT` Button |
 | Pause / Resume | `P` or `Esc` | Tap `PAUSE` Button |
 | Launch / Relaunch | `Space` / `Enter` / Click | Tap Action Button |
 
