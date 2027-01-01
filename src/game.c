@@ -505,6 +505,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 if (m->pos.z > 65.0f || m->age > 10.0f) {
                     m->active = false;
                     continue;
+                }
+            }
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
