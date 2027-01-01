@@ -128,6 +128,8 @@ static void FireAntiMissile(GameWorld *w) {
 
     // Pick closest active tracking SAM as primary intercept target
     int bestTarget = -1;
+    float bestDist = 1e9f;
+    for (int i = 0; i < MAX_MISSILES; i++) {
     }
 }
 
