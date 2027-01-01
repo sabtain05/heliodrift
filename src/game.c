@@ -412,6 +412,8 @@ void GameUpdate(GameWorld *w, float dt) {
         CounterMissile *cm = &w->interceptors[i];
         if (!cm->active) continue;
         cm->age += dt;
+
+        // Re-acquire nearest tracking SAM if current target is gone
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
