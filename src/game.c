@@ -126,6 +126,8 @@ static void FireAntiMissile(GameWorld *w) {
     w->interceptorCooldown = INTERCEPTOR_COOLDOWN_SEC;
     w->interceptorJustFired = true;
 
+    // Pick closest active tracking SAM as primary intercept target
+    int bestTarget = -1;
     }
 }
 
