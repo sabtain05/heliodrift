@@ -90,6 +90,8 @@
             window.addEventListener("touchmove", bindTouchSteer, { passive: true });
             window.addEventListener("touchend", function () { touchX = 0; touchY = 0; }, { passive: true });
 
+            if (interceptBtn) {
+                interceptBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 4; }, { passive: true });
             if (flareBtn) {
                 flareBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 3; }, { passive: true });
                 flareBtn.addEventListener("click", function (e) { e.stopPropagation(); pendingAction = 3; });
