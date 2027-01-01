@@ -25,6 +25,8 @@ static void SpawnParticle(GameWorld *w, Vector3 pos, Vector3 vel, float maxLife,
     }
 }
 
+static void SpawnBurst(GameWorld *w, Vector3 origin, int count, float spread, float maxSize) {
+    for (int i = 0; i < count; i++) {
 static void SpawnExplosion(GameWorld *w, Vector3 origin) {
     for (int i = 0; i < MAX_PARTICLES; i++) {
         Particle *p = &w->particles[i];
