@@ -133,6 +133,8 @@
                         flareEl.textContent = flareReady ? "FLARES READY [F]" : "FLARES RELOADING";
                         flareEl.className = flareReady ? "hud-flare ready" : "hud-flare";
                     }
+                    if (interceptEl) {
+                        interceptEl.textContent = interceptorReady ? "ANTI-MISSILE READY [X]" : "ANTI-MISSILE RELOADING";
                     if (warnEl) {
                         if (state === 1 && (warnFlags & 2)) {
                             warnEl.textContent = "MISSILE LOCK • DEPLOY FLARES";
