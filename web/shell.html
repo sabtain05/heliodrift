@@ -119,7 +119,7 @@
                 getTouchThrottle: function () { return touchThrottle; },
                 setDebugHour: function (h) { debugHour = (h === null || h === undefined) ? null : Number(h); },
                 getDebugHour: function () { return debugHour; },
-                update: function (kmh, alt, state, ab, hour, minute, phase, warnFlags, flareReady, crashReason) {
+                update: function (kmh, alt, state, ab, hour, minute, phase, warnFlags, flareReady, interceptorReady, crashReason) {
                     speedEl.textContent = kmh;
                     altEl.textContent = alt;
                     abEl.textContent = ab ? " • A/B" : "";
