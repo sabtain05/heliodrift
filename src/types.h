@@ -69,6 +69,8 @@ typedef struct {
 typedef struct {
     Vector3 pos;
     Vector3 vel;
+    float age;
+    int targetMissileIdx;
 
 typedef struct {
     Vector3 offset;
