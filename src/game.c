@@ -514,8 +514,8 @@ void GameUpdate(GameWorld *w, float dt) {
             SpawnParticle(w, m->pos, (Vector3){ RandRange(-1.2f, 1.2f), RandRange(-1.2f, 1.2f), 2.0f }, 0.42f, 0.55f, (Color){ 228, 232, 240, 165 });
         }
 
-        float dist = Vector3Distance(w->playerPos, m->pos);
-        if (m->tracking && m->pos.z < 6.0f) {
+        float dist = Vector3Distance(burnerPos, m->pos);
+        if (m->tracking) {
             float alert = Clamp(1.15f - dist / 340.0f, 0.25f, 1.0f);
             if (alert > maxAlert) maxAlert = alert;
         }
