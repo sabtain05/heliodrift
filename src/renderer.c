@@ -337,6 +337,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                     DrawSamMissile(r, &world->missiles[i], world->elapsed);
                 }
             }
+
+            // JF-17 active-defense anti-missile interceptors
                 }
             }
 
