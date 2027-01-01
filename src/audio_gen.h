@@ -15,6 +15,8 @@ typedef struct {
     Sound rwrBeepSfx;
     Sound gpwsBeepSfx;
     Sound flareSfx;
+    Sound interceptorLaunchSfx;
+    Sound interceptBoomSfx;
     Sound crashSfx;
     Sound startupSfx;
     bool hasAccel;
