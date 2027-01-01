@@ -60,6 +60,7 @@ static Vector3 GetJetBurnerPos(const GameWorld *w) {
     Matrix rot = MatrixRotateXYZ((Vector3){ w->pitchAngle, w->yawAngle, w->bankAngle });
     return Vector3Add(w->playerPos, Vector3Transform((Vector3){ 0.0f, 0.0f, 2.38f }, rot));
 }
+
 static void SpawnSamMissile(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
