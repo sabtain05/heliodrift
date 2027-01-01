@@ -150,6 +150,8 @@ static void FireAntiMissile(GameWorld *w) {
         cm->age = 0.0f;
         cm->targetMissileIdx = bestTarget;
         cm->pos = Vector3Add(w->playerPos, launchOff);
+
+        Vector3 dir = (bestTarget >= 0)
     }
 }
 
