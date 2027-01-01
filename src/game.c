@@ -479,7 +479,7 @@ void GameUpdate(GameWorld *w, float dt) {
             float targetSpeed = (108.0f + w->difficulty * 26.0f) * (w->afterburnerActive ? 1.14f : 1.0f);
             speed = Lerp(speed, targetSpeed, Clamp(dt * 1.8f, 0.0f, 1.0f));
             Vector3 curDir = Vector3Normalize(m->vel);
-            Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * m->turnRate, 0.0f, 1.0f)));
+            Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * m->turnRate * heatMult, 0.0f, 1.0f)));
             m->vel = Vector3Scale(nextDir, speed);
         }
 
