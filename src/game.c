@@ -463,6 +463,8 @@ void GameUpdate(GameWorld *w, float dt) {
         w->missileSpawnTimer = Lerp(4.4f, 2.3f, w->difficulty) + RandRange(0.0f, 1.1f);
     }
 
+    Vector3 burnerPos = GetJetBurnerPos(w);
+    float heatMult = w->afterburnerActive ? 1.48f : 1.0f;
     float maxAlert = 0.0f;
     for (int i = 0; i < MAX_MISSILES; i++) {
         SamMissile *m = &w->missiles[i];
