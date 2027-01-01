@@ -302,6 +302,8 @@ void GameUpdate(GameWorld *w, float dt) {
     if (w->flareCooldown > 0.0f) {
         w->flareCooldown = fmaxf(0.0f, w->flareCooldown - dt);
     }
+    if (w->interceptorCooldown > 0.0f) {
+        w->interceptorCooldown = fmaxf(0.0f, w->interceptorCooldown - dt);
     if (hudAction == 3 || IsKeyPressed(KEY_F)) {
         DeployCounterFlares(w);
     }
