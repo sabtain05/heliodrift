@@ -144,6 +144,8 @@ static void FireAntiMissile(GameWorld *w) {
         float wingSign = (w->interceptorWingSide == 0) ? -1.0f : 1.0f;
         w->interceptorWingSide = 1 - w->interceptorWingSide;
 
+        Matrix rot = MatrixRotateXYZ((Vector3){ w->pitchAngle, w->yawAngle, w->bankAngle });
+        Vector3 launchOff = Vector3Transform((Vector3){ wingSign * 1.45f, -0.26f, 0.35f }, rot);
     }
 }
 
