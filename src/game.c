@@ -76,7 +76,7 @@ static void SpawnSamMissile(GameWorld *w) {
         m->decoyed = false;
         m->decoyFlareIdx = -1;
         m->age = 0.0f;
-        m->turnRate = 1.65f + w->difficulty * 0.75f;
+        m->turnRate = 3.2f + w->difficulty * 1.15f;
         m->pos = (Vector3){ launchX, launchY, launchZ };
 
         Vector3 toJet = Vector3Normalize(Vector3Subtract(w->playerPos, m->pos));
