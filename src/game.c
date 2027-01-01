@@ -154,6 +154,8 @@ static void FireAntiMissile(GameWorld *w) {
         Vector3 dir = (bestTarget >= 0)
             ? Vector3Normalize(Vector3Subtract(w->missiles[bestTarget].pos, cm->pos))
             : (Vector3){ 0.0f, 0.0f, -1.0f };
+        cm->vel = Vector3Scale(dir, 225.0f);
+        return;
     }
 }
 
