@@ -450,6 +450,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 break;
             }
         }
+
+        if (cm->age > 3.6f || cm->pos.z < -520.0f) {
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
