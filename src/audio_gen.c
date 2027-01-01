@@ -161,6 +161,8 @@ static Sound CreateCrashBoomSfx(void) {
 
 static Sound CreateInterceptorLaunchSfx(void) {
     const int sampleRate = 44100;
+    const int frames = (int)(sampleRate * 0.52f);
+    short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
