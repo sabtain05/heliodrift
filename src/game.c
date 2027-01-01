@@ -134,6 +134,8 @@ static void FireAntiMissile(GameWorld *w) {
         float d = Vector3Distance(w->playerPos, w->missiles[i].pos);
         if (d < bestDist) {
             bestDist = d;
+            bestTarget = i;
+        }
     }
 }
 
