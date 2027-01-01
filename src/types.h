@@ -67,6 +67,8 @@ typedef struct {
 } CounterFlare;
 
 typedef struct {
+    Vector3 pos;
+    Vector3 vel;
 
 typedef struct {
     Vector3 offset;
