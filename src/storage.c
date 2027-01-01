@@ -77,6 +77,7 @@ void BridgeUpdateHUD(const GameWorld *world) {
     if (world->terrainWarning > 0.30f) warnFlags |= 1;
     if (world->missileAlert > 0.25f) warnFlags |= 2;
     int flareReady = (world->flareCooldown <= 0.01f) ? 1 : 0;
+    int interceptorReady = (world->interceptorCooldown <= 0.01f) ? 1 : 0;
     js_update_hud(kmh, alt, (int)world->state, world->afterburnerActive ? 1 : 0,
                   world->tod.hour, world->tod.minute, (int)world->tod.phase,
                   warnFlags, flareReady, (int)world->crashReason);
