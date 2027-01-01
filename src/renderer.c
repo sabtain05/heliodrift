@@ -337,6 +337,8 @@ void RendererDraw(GameRenderer *r, const GameWorld *world) {
                     DrawSamMissile(r, &world->missiles[i], world->elapsed);
                 }
             }
+                }
+            }
 
             // Playable JF-17 Thunder flying physically inside the 3D world
             if (world->state != STATE_CRASHED) {
