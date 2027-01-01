@@ -426,6 +426,8 @@ void GameUpdate(GameWorld *w, float dt) {
         }
 
         if (cm->targetMissileIdx >= 0 && w->missiles[cm->targetMissileIdx].active) {
+            SamMissile *tgt = &w->missiles[cm->targetMissileIdx];
+            Vector3 desired = Vector3Normalize(Vector3Subtract(tgt->pos, cm->pos));
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
