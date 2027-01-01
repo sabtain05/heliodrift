@@ -430,6 +430,8 @@ void GameUpdate(GameWorld *w, float dt) {
             Vector3 desired = Vector3Normalize(Vector3Subtract(tgt->pos, cm->pos));
             Vector3 curDir = Vector3Normalize(cm->vel);
             Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * 10.5f, 0.0f, 1.0f)));
+            cm->vel = Vector3Scale(nextDir, 235.0f);
+        }
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
