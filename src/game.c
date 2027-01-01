@@ -308,6 +308,8 @@ void GameUpdate(GameWorld *w, float dt) {
     if (hudAction == 3 || IsKeyPressed(KEY_F)) {
         DeployCounterFlares(w);
     }
+    if (hudAction == 4 || IsKeyPressed(KEY_X)) {
+    }
 
     steerX = Clamp(steerX, -1.0f, 1.0f);
     steerY = Clamp(steerY, -1.0f, 1.0f);
