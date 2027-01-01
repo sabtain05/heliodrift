@@ -124,6 +124,8 @@ static void DeployCounterFlares(GameWorld *w) {
 static void FireAntiMissile(GameWorld *w) {
     if (w->interceptorCooldown > 0.0f) return;
     w->interceptorCooldown = INTERCEPTOR_COOLDOWN_SEC;
+    w->interceptorJustFired = true;
+
     }
 }
 
