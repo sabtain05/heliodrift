@@ -146,6 +146,8 @@ static void FireAntiMissile(GameWorld *w) {
 
         Matrix rot = MatrixRotateXYZ((Vector3){ w->pitchAngle, w->yawAngle, w->bankAngle });
         Vector3 launchOff = Vector3Transform((Vector3){ wingSign * 1.45f, -0.26f, 0.35f }, rot);
+        cm->active = true;
+        cm->age = 0.0f;
     }
 }
 
