@@ -499,6 +499,8 @@ void GameUpdate(GameWorld *w, float dt) {
                     w->interceptJustHappened = true;
                     continue;
                 }
+            } else {
+                m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
