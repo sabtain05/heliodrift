@@ -416,6 +416,8 @@ void GameUpdate(GameWorld *w, float dt) {
         // Re-acquire nearest tracking SAM if current target is gone
         if (cm->targetMissileIdx < 0 || !w->missiles[cm->targetMissileIdx].active) {
             int nextIdx = -1;
+            float bestD = 1e9f;
+            for (int j = 0; j < MAX_MISSILES; j++) {
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
