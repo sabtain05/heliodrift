@@ -489,6 +489,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 Vector3 desired = Vector3Normalize(Vector3Subtract(fPos, m->pos));
                 float speed = Vector3Length(m->vel);
                 Vector3 curDir = Vector3Normalize(m->vel);
+                Vector3 nextDir = Vector3Normalize(Vector3Lerp(curDir, desired, Clamp(dt * 6.0f, 0.0f, 1.0f)));
+                m->vel = Vector3Scale(nextDir, speed);
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
