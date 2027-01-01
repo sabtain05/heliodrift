@@ -103,6 +103,7 @@ static void DeployCounterFlares(GameWorld *w) {
             f->vel = (Vector3){ spreadX, RandRange(-7.5f, -3.5f), RandRange(4.0f, 9.5f) };
             f->maxLife = RandRange(2.1f, 2.7f);
             f->life = f->maxLife;
+            if (firstFlareIdx < 0) firstFlareIdx = i;
             break;
         }
     }
