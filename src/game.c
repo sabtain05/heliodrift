@@ -209,6 +209,7 @@ void GameStartRun(GameWorld *w) {
     w->terrainWarning = 0.0f;
     w->missileAlert = 0.0f;
     w->flareCooldown = 0.0f;
+    w->interceptorCooldown = 0.0f;
     w->missileSpawnTimer = 2.6f;
     w->trailTimer = 0.0f;
     w->afterburnerActive = false;
