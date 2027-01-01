@@ -438,6 +438,8 @@ void GameUpdate(GameWorld *w, float dt) {
 
         // Check mid-air interception against any active SAM
         for (int j = 0; j < MAX_MISSILES; j++) {
+            SamMissile *m = &w->missiles[j];
+            if (!m->active) continue;
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
