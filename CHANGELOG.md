@@ -7,6 +7,8 @@ All notable changes to HELIODRIFT are documented in this file.
 ### Added
 - **Relentless Heat-Seeking SAM Pursuit (`src/game.c`, `src/types.h`):** Incoming SAM rockets now lock directly onto the JF-17's engine exhaust/afterburner heat signature (with heightened turn authority during Boost) and persistently pursue the aircraft until decoyed by burning magnesium flares or destroyed mid-air by an anti-missile interceptor.
 - **JF-17 Active Anti-Missile Defense System (`src/game.c`, `src/renderer.c`):** Mounted twin underwing anti-missile pods on the JF-17 Thunder and added launchable cyan-plume Anti-Missile Interceptors (`X` key / mobile `INTERCEPT` button) that home onto incoming SAMs and detonate them mid-air.
+- **Interceptor Launch & Mid-Air Detonation SFX (`src/audio_gen.h`, `src/audio_gen.c`):** Added 44.1 kHz synthesized missile launch whoosh and mid-air interception shockwave boom audio.
+
 
 ## [3.1.0] - 2026-12-31
 
