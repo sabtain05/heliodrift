@@ -27,6 +27,7 @@
 #define TERRAIN_CHUNK_LEN 94.0f
 
 #define FLARE_COOLDOWN_SEC 2.6f
+#define INTERCEPTOR_COOLDOWN_SEC 2.2f
 
 #define COLOR_HAZARD_RED   (Color){ 239, 68, 68, 255 }
 #define COLOR_HAZARD_AMBER (Color){ 245, 158, 11, 255 }
