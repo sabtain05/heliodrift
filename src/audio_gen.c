@@ -345,6 +345,8 @@ void AudioSystemUnload(GameAudio *a) {
     UnloadSound(a->rwrBeepSfx);
     UnloadSound(a->gpwsBeepSfx);
     UnloadSound(a->flareSfx);
+    UnloadSound(a->interceptorLaunchSfx);
+    UnloadSound(a->interceptBoomSfx);
     UnloadSound(a->crashSfx);
     if (a->hasAccel) UnloadSound(a->accelSfx);
     if (a->hasDecel) UnloadSound(a->decelSfx);
