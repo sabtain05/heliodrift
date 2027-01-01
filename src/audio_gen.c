@@ -175,6 +175,8 @@ static Sound CreateInterceptorLaunchSfx(void) {
         float freq = Lerp(280.0f, 1680.0f, u);
         phase += 2.0f * PI * freq / (float)sampleRate;
         float env = (u < 0.08f) ? (u / 0.08f) : expf(-(u - 0.08f) * 3.8f);
+        float val = (lp * 0.68f + sinf(phase) * 0.16f) * env;
+        data[i] = (short)(Clamp(val, -1.0f, 1.0f) * 29500.0f);
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
