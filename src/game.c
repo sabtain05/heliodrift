@@ -137,6 +137,8 @@ static void FireAntiMissile(GameWorld *w) {
             bestTarget = i;
         }
     }
+
+    }
 }
 
 static void InitEnvironment(GameWorld *w) {
