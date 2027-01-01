@@ -9,6 +9,8 @@ All notable changes to HELIODRIFT are documented in this file.
 - **JF-17 Active Anti-Missile Defense System (`src/game.c`, `src/renderer.c`):** Mounted twin underwing anti-missile pods on the JF-17 Thunder and added launchable cyan-plume Anti-Missile Interceptors (`X` key / mobile `INTERCEPT` button) that home onto incoming SAMs and detonate them mid-air.
 - **Interceptor Launch & Mid-Air Detonation SFX (`src/audio_gen.h`, `src/audio_gen.c`):** Added 44.1 kHz synthesized missile launch whoosh and mid-air interception shockwave boom audio.
 
+### Changed
+- **Intuitive Control & HUD Labels (`web/shell.html`, `web/styles.css`, `src/storage.c`):** Replaced `A/B` with **`BOOST`**, `BRK` with **`BRAKE`**, `FLR` with **`FLARE`**, added **`INTERCEPT`** mobile button and `ANTI-MISSILE READY [X]` HUD status, and updated lock/crash alerts to `HEAT-SEEKER LOCK` and `HEAT-SEEKER IMPACT`.
 
 ## [3.1.0] - 2026-12-31
 
