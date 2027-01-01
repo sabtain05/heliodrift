@@ -132,6 +132,8 @@ static void FireAntiMissile(GameWorld *w) {
     for (int i = 0; i < MAX_MISSILES; i++) {
         if (!w->missiles[i].active || !w->missiles[i].tracking) continue;
         float d = Vector3Distance(w->playerPos, w->missiles[i].pos);
+        if (d < bestDist) {
+            bestDist = d;
     }
 }
 
