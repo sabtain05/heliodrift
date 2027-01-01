@@ -122,7 +122,7 @@
                 update: function (kmh, alt, state, ab, hour, minute, phase, warnFlags, flareReady, interceptorReady, crashReason) {
                     speedEl.textContent = kmh;
                     altEl.textContent = alt;
-                    abEl.textContent = ab ? " • A/B" : "";
+                    abEl.textContent = ab ? " • BOOST" : "";
                     if (phaseEl) phaseEl.textContent = phases[phase] || "NOON";
                     if (clockEl) {
                         var hh = (hour < 10 ? "0" : "") + hour;
