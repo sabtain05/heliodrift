@@ -167,6 +167,8 @@ static Sound CreateInterceptorLaunchSfx(void) {
     float phase = 0.0f;
     unsigned int seed = 994123u;
 
+    for (int i = 0; i < frames; i++) {
+        float u = (float)i / (float)frames;
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
