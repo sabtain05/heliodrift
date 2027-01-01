@@ -346,7 +346,7 @@ void GameUpdate(GameWorld *w, float dt) {
     w->pitchAngle = Lerp(w->pitchAngle, steerY * 0.35f, Clamp(dt * 6.2f, 0.0f, 1.0f));
     w->yawAngle = Lerp(w->yawAngle, -steerX * 0.16f, Clamp(dt * 5.0f, 0.0f, 1.0f));
 
-    // Wingtip condensation vortices during high-G turns or afterburner flight
+    // Wingtip condensation vortices during high-G turns or boost flight
     w->trailTimer -= dt;
     if (w->trailTimer <= 0.0f && (fabsf(w->bankAngle) > 0.24f || w->afterburnerActive)) {
         w->trailTimer = 0.032f;
