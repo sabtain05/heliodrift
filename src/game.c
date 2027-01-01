@@ -138,6 +138,8 @@ static void FireAntiMissile(GameWorld *w) {
         }
     }
 
+    for (int i = 0; i < MAX_INTERCEPTORS; i++) {
+        CounterMissile *cm = &w->interceptors[i];
     }
 }
 
