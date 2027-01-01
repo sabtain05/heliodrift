@@ -80,7 +80,7 @@ void BridgeUpdateHUD(const GameWorld *world) {
     int interceptorReady = (world->interceptorCooldown <= 0.01f) ? 1 : 0;
     js_update_hud(kmh, alt, (int)world->state, world->afterburnerActive ? 1 : 0,
                   world->tod.hour, world->tod.minute, (int)world->tod.phase,
-                  warnFlags, flareReady, (int)world->crashReason);
+                  warnFlags, flareReady, interceptorReady, (int)world->crashReason);
 #else
     (void)world;
 #endif
