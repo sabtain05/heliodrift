@@ -487,6 +487,8 @@ void GameUpdate(GameWorld *w, float dt) {
             if (m->decoyFlareIdx >= 0 && m->decoyFlareIdx < MAX_FLARES && w->flares[m->decoyFlareIdx].active) {
                 Vector3 fPos = w->flares[m->decoyFlareIdx].pos;
                 Vector3 desired = Vector3Normalize(Vector3Subtract(fPos, m->pos));
+                float speed = Vector3Length(m->vel);
+                Vector3 curDir = Vector3Normalize(m->vel);
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
