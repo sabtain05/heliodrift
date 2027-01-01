@@ -135,6 +135,8 @@
                     }
                     if (interceptEl) {
                         interceptEl.textContent = interceptorReady ? "ANTI-MISSILE READY [X]" : "ANTI-MISSILE RELOADING";
+                        interceptEl.className = interceptorReady ? "hud-intercept ready" : "hud-intercept";
+                    }
                     if (warnEl) {
                         if (state === 1 && (warnFlags & 2)) {
                             warnEl.textContent = "MISSILE LOCK • DEPLOY FLARES";
