@@ -420,6 +420,8 @@ void GameUpdate(GameWorld *w, float dt) {
             for (int j = 0; j < MAX_MISSILES; j++) {
                 if (!w->missiles[j].active || !w->missiles[j].tracking) continue;
                 float d = Vector3Distance(cm->pos, w->missiles[j].pos);
+                if (d < bestD) { bestD = d; nextIdx = j; }
+            }
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
