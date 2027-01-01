@@ -422,6 +422,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 float d = Vector3Distance(cm->pos, w->missiles[j].pos);
                 if (d < bestD) { bestD = d; nextIdx = j; }
             }
+            cm->targetMissileIdx = nextIdx;
+        }
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
