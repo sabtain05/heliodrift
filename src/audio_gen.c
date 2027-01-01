@@ -165,6 +165,8 @@ static Sound CreateInterceptorLaunchSfx(void) {
     short *data = (short *)RL_CALLOC((size_t)frames, sizeof(short));
     float lp = 0.0f;
     float phase = 0.0f;
+    unsigned int seed = 994123u;
+
 GameAudio AudioSystemInit(void) {
     GameAudio a = { 0 };
     InitAudioDevice();
