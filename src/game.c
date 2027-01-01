@@ -436,6 +436,8 @@ void GameUpdate(GameWorld *w, float dt) {
         cm->pos = Vector3Add(cm->pos, Vector3Scale(cm->vel, dt));
         SpawnParticle(w, cm->pos, (Vector3){ RandRange(-1.0f, 1.0f), RandRange(-1.0f, 1.0f), 2.0f }, 0.25f, 0.38f, (Color){ 165, 235, 255, 185 });
 
+        // Check mid-air interception against any active SAM
+        for (int j = 0; j < MAX_MISSILES; j++) {
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
