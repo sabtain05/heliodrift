@@ -493,6 +493,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 m->vel = Vector3Scale(nextDir, speed);
                 m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
                 if (Vector3Distance(m->pos, fPos) < 4.5f) {
+                    SpawnBurst(w, m->pos, 18, 16.0f, 1.15f);
+                    w->flares[m->decoyFlareIdx].active = false;
         }
 
         m->pos = Vector3Add(m->pos, Vector3Scale(m->vel, dt));
