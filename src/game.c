@@ -120,6 +120,8 @@ static void DeployCounterFlares(GameWorld *w) {
         }
     }
 }
+    }
+}
 
 static void InitEnvironment(GameWorld *w) {
     CloudsInitWorld(w);
