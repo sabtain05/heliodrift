@@ -446,6 +446,8 @@ void GameUpdate(GameWorld *w, float dt) {
                 m->active = false;
                 cm->active = false;
                 w->interceptJustHappened = true;
+                w->shakeTimer = fmaxf(w->shakeTimer, 0.24f);
+                break;
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
