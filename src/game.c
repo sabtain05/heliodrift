@@ -225,6 +225,8 @@ void GameUpdate(GameWorld *w, float dt) {
     if (dt > 0.05f) dt = 0.05f;
     w->elapsed += dt;
     w->flareJustFired = false;
+    w->interceptorJustFired = false;
+    w->interceptJustHappened = false;
     w->crashJustHappened = false;
     TimeOfDayUpdate(&w->tod, dt);
 
