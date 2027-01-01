@@ -25,21 +25,23 @@
         <div class="hud-value"><span id="speedVal">840</span><span class="hud-unit">KM/H</span></div>
         <div class="hud-sub">ALT <span id="altVal">4968</span> M <span id="abTag" class="hud-ab"></span></div>
         <div class="hud-flare" id="flareTag">FLARES READY [F]</div>
+        <div class="hud-intercept" id="interceptTag">ANTI-MISSILE READY [X]</div>
     </div>
 
     <div class="mobile-throttle" id="mobileThrottle">
-        <button class="touch-btn flare" id="touchFlare">FLR</button>
-        <button class="touch-btn boost" id="touchBoost">A/B</button>
-        <button class="touch-btn brake" id="touchBrake">BRK</button>
+        <button class="touch-btn intercept" id="touchIntercept">INTERCEPT</button>
+        <button class="touch-btn flare" id="touchFlare">FLARE</button>
+        <button class="touch-btn boost" id="touchBoost">BOOST</button>
+        <button class="touch-btn brake" id="touchBrake">BRAKE</button>
     </div>
 
     <div id="overlay" class="overlay">
         <div class="card">
             <img id="jetBanner" class="jet-banner" src="jf17_card.jpg" alt="JF-17 Thunder">
             <h1 id="overlayTitle">JF-17 THUNDER</h1>
-            <p id="overlayDesc">Dynamic 3D flight across the Himalayas synced to your real-time local sky. Clear mountain ridges and evade ridge-launched SAM missiles with sharp maneuvers or countermeasure flares.</p>
+            <p id="overlayDesc">Dynamic 3D flight across the Himalayas synced to your real-time local sky. Heat-seeking SAM rockets lock onto your engine burner—deploy Flares or fire Anti-Missile Interceptors to survive.</p>
             <button id="actionBtn">LAUNCH SORTIE</button>
-            <div class="controls-hint">WASD / Arrows: Fly &bull; Shift: Afterburner &bull; Ctrl: Airbrake &bull; F: Flares &bull; P: Pause</div>
+            <div class="controls-hint">WASD / Arrows: Fly &bull; Shift: Boost &bull; Ctrl: Brake &bull; F: Flares &bull; X: Anti-Missile &bull; P: Pause</div>
         </div>
     </div>
 
@@ -57,6 +59,7 @@
             var altEl = document.getElementById("altVal");
             var abEl = document.getElementById("abTag");
             var flareEl = document.getElementById("flareTag");
+            var interceptEl = document.getElementById("interceptTag");
             var warnEl = document.getElementById("hudWarn");
             var phaseEl = document.getElementById("timePhase");
             var clockEl = document.getElementById("timeClock");
@@ -64,6 +67,7 @@
             var titleEl = document.getElementById("overlayTitle");
             var descEl = document.getElementById("overlayDesc");
             var btnEl = document.getElementById("actionBtn");
+            var interceptBtn = document.getElementById("touchIntercept");
             var flareBtn = document.getElementById("touchFlare");
             var boostBtn = document.getElementById("touchBoost");
             var brakeBtn = document.getElementById("touchBrake");
@@ -86,6 +90,10 @@
             window.addEventListener("touchmove", bindTouchSteer, { passive: true });
             window.addEventListener("touchend", function () { touchX = 0; touchY = 0; }, { passive: true });
 
+            if (interceptBtn) {
+                interceptBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 4; }, { passive: true });
+                interceptBtn.addEventListener("click", function (e) { e.stopPropagation(); pendingAction = 4; });
+            }
             if (flareBtn) {
                 flareBtn.addEventListener("touchstart", function (e) { e.stopPropagation(); pendingAction = 3; }, { passive: true });
                 flareBtn.addEventListener("click", function (e) { e.stopPropagation(); pendingAction = 3; });
@@ -111,10 +119,10 @@
                 getTouchThrottle: function () { return touchThrottle; },
                 setDebugHour: function (h) { debugHour = (h === null || h === undefined) ? null : Number(h); },
                 getDebugHour: function () { return debugHour; },
-                update: function (kmh, alt, state, ab, hour, minute, phase, warnFlags, flareReady, crashReason) {
+                update: function (kmh, alt, state, ab, hour, minute, phase, warnFlags, flareReady, interceptorReady, crashReason) {
                     speedEl.textContent = kmh;
                     altEl.textContent = alt;
-                    abEl.textContent = ab ? " • A/B" : "";
+                    abEl.textContent = ab ? " • BOOST" : "";
                     if (phaseEl) phaseEl.textContent = phases[phase] || "NOON";
                     if (clockEl) {
                         var hh = (hour < 10 ? "0" : "") + hour;
@@ -125,9 +133,13 @@
                         flareEl.textContent = flareReady ? "FLARES READY [F]" : "FLARES RELOADING";
                         flareEl.className = flareReady ? "hud-flare ready" : "hud-flare";
                     }
+                    if (interceptEl) {
+                        interceptEl.textContent = interceptorReady ? "ANTI-MISSILE READY [X]" : "ANTI-MISSILE RELOADING";
+                        interceptEl.className = interceptorReady ? "hud-intercept ready" : "hud-intercept";
+                    }
                     if (warnEl) {
                         if (state === 1 && (warnFlags & 2)) {
-                            warnEl.textContent = "MISSILE LOCK • DEPLOY FLARES";
+                            warnEl.textContent = "HEAT-SEEKER LOCK • FLARE [F] / INTERCEPT [X]";
                             warnEl.className = "hud-warn missile";
                         } else if (state === 1 && (warnFlags & 1)) {
                             warnEl.textContent = "TERRAIN • PULL UP";
@@ -146,8 +158,8 @@
                     } else if (state === 3) {
                         overlay.classList.remove("hidden");
                         if (crashReason === 2) {
-                            titleEl.textContent = "SAM INTERCEPTED";
-                            descEl.textContent = "Struck by surface-to-air missile. Bank sharply or deploy flares (F / FLR) to break radar lock.";
+                            titleEl.textContent = "HEAT-SEEKER IMPACT";
+                            descEl.textContent = "A heat-seeking SAM locked onto your engine burner. Deploy Flares (F / FLARE) or launch Anti-Missiles (X / INTERCEPT) to destroy incoming rockets.";
                         } else {
                             titleEl.textContent = "TERRAIN IMPACT (CFIT)";
                             descEl.textContent = "Controlled flight into Himalayan terrain. Pull up on GPWS warnings and follow the canyon pass.";
@@ -156,7 +168,7 @@
                     } else {
                         overlay.classList.remove("hidden");
                         titleEl.textContent = "JF-17 THUNDER";
-                        descEl.textContent = "Dynamic 3D flight across the Himalayas synced to your real-time local sky. Clear mountain ridges and evade ridge-launched SAM missiles with sharp maneuvers or countermeasure flares.";
+                        descEl.textContent = "Dynamic 3D flight across the Himalayas synced to your real-time local sky. Heat-seeking SAM rockets lock onto your engine burner—deploy Flares or fire Anti-Missile Interceptors to survive.";
                         btnEl.textContent = "LAUNCH SORTIE";
                     }
                 }
@@ -165,9 +177,9 @@
 
         var Module = {
             canvas: document.getElementById("canvas"),
-            locateFile: function (path) { return path + "?v=6"; }
+            locateFile: function (path) { return path + "?v=7"; }
         };
     </script>
-    <script async type="text/javascript" src="index.js?v=6"></script>
+    <script async type="text/javascript" src="index.js?v=7"></script>
 </body>
 </html>
