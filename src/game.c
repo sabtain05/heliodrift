@@ -142,6 +142,8 @@ static void FireAntiMissile(GameWorld *w) {
         CounterMissile *cm = &w->interceptors[i];
         if (cm->active) continue;
         float wingSign = (w->interceptorWingSide == 0) ? -1.0f : 1.0f;
+        w->interceptorWingSide = 1 - w->interceptorWingSide;
+
     }
 }
 
