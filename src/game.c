@@ -407,7 +407,7 @@ void GameUpdate(GameWorld *w, float dt) {
         SpawnParticle(w, f->pos, (Vector3){ RandRange(-1.5f, 1.5f), RandRange(-1.5f, 1.5f), 4.0f }, 0.28f, 0.36f, (Color){ 255, 226, 150, 175 });
     }
 
-    // Spawn & update ridge-launched SAM missiles
+    // Update JF-17 anti-missile interceptors
     w->missileSpawnTimer -= dt;
     if (w->missileSpawnTimer <= 0.0f) {
         SpawnSamMissile(w);
